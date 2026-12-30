@@ -65,7 +65,7 @@ export function PlanViewer({ plans }: { plans: PlanData[] }) {
           plan.source.label
         )}
         {' · '}
-        {t('Redessiné par La Citadelle : les pièces sont déduites de l’image, à vérifier sur place.')}
+        {t('Redessiné par Citadel : les pièces sont déduites de l’image, à vérifier sur place.')}
       </p>
     </div>
   )

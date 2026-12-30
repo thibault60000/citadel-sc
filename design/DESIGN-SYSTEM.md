@@ -1,4 +1,4 @@
-# La Citadelle: design system
+# Citadel SC: design system
 
 The components, page patterns and conventions of the site. Colors, fonts and shapes are in `HANGAR.md`, the light theme
 in `theme-light.md`. The source of truth is the CSS (`app/src/app/[lang]/globals.css` and `app/src/styles/*.css`).
@@ -138,7 +138,7 @@ Reference: `app/src/app/[lang]/(site)/ships/page.tsx`.
 | `.eyebrow`, `.muted`, `.mono`, `.sr-only` | text utilities |
 | `Icon` + `icon-sprite.tsx` | SVG glyphs `i-*`, 1.8–2 px stroke, `currentColor`; to add one, add a `<symbol>` **and** its `IconName` entry (`icon.tsx`) |
 | `Pic` | picture with an icon as fallback; **always** give `alt` |
-| `SourceLinks` | discreet links to outside sources (UTM `lacitadelle`), under the header of an item page |
+| `SourceLinks` | discreet links to outside sources (UTM `citadelsc`), under the header of an item page |
 | Site guide | `GUIDE_VERSION` (`app/src/lib/guide-version.ts`): raise it **only when asked**, it shows the guide again to everyone |
 | Theme | `html[data-theme='light']` (light, by choice), dark by default; `ThemeSwitch` in the footer; `app/src/lib/theme.ts` |
 

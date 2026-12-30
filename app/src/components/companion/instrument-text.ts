@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
-import { translate, type T } from 'citadelle-app/core/i18n'
+import { translate, type T } from 'citadel-app/core/i18n'
 import { useLang } from '@/i18n/client'
 
 // The instruments come with their own translations, keyed by the English text.

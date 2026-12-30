@@ -56,7 +56,7 @@ export function InstallApp() {
   return (
     <div className="wrap ftr-mode">
       <div>
-        <b>{t('La Citadelle, en application')}</b>
+        <b>{t('Citadel, en application')}</b>
         <p>
           {how === 'prompt'
             ? t(

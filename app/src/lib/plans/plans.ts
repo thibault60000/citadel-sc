@@ -50,7 +50,7 @@ const a18 = pin(1600, 900)
 
 const WIKI = 'https://starcitizen.tools/File:'
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export const PLANS: PlanDef[] = [
   {
     id: 'brushwood',

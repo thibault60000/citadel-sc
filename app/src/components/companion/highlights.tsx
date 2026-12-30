@@ -6,10 +6,10 @@
 // 3. Multi-Contracts Tracker & Com-Links (Contract + ShipWheel + EventLog)
 // 4. Dedicated Ground Vehicle Mode (Cyclone km/h, Blindage, Commandes, Console ROC)
 import { useState } from 'react'
-import { Glyph } from 'citadelle-app/core/components/cockpit/glyphs'
+import { Glyph } from 'citadel-app/core/components/cockpit/glyphs'
 import { useT } from '@/i18n/client'
 import { msg } from '@/i18n/runtime'
-import type { DesktopShip } from 'citadelle-app/core/lib/pack'
+import type { DesktopShip } from 'citadel-app/core/lib/pack'
 import { Cockpit, useRoom, Widget } from './cockpit'
 
 import '@/styles/companion-highlights.css'

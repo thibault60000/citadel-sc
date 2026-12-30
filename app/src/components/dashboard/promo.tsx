@@ -23,14 +23,14 @@ export function DashPromo() {
         <i />
       </Link>
       <div className="dpromo-text">
-        <p className="eyebrow">{n ? t('Ton espace perso') : t('Nouveau sur La Citadelle ? Commence par là')}</p>
+        <p className="eyebrow">{n ? t('Ton espace perso') : t('Nouveau sur Citadel ? Commence par là')}</p>
         <p className="dpromo-title" id="dpromo-title">
           {t('Ton tableau de bord perso')}
         </p>
         <p className="dpromo-lead">
           {n
             ? t('{n} blocs, disposés comme tu veux. Tu peux en faire ta page de démarrage.', { n })
-            : t('Tes événements, tes prix, tes chronos et ta flotte sur une seule page, disposés comme tu veux. Et si tu veux, La Citadelle s’ouvre dessus.')}
+            : t('Tes événements, tes prix, tes chronos et ta flotte sur une seule page, disposés comme tu veux. Et si tu veux, Citadel s’ouvre dessus.')}
         </p>
       </div>
       <Link className="btn dpromo-btn" href={DASH_PATH}>

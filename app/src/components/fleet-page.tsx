@@ -314,7 +314,7 @@ function Backup() {
           (chains ? ` ${t('{n} chaînes CCU.', { n: chains.chains.length })}` : ''),
       )
     } catch {
-      setMsg(t('Ce fichier n’est pas une sauvegarde de La Citadelle.'))
+      setMsg(t('Ce fichier n’est pas une sauvegarde de Citadel.'))
     }
     if (file.current) file.current.value = ''
   }

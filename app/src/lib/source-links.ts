@@ -9,7 +9,7 @@ export interface SourceLink {
   href: string
 }
 
-const UTM = { utm_source: 'lacitadelle', utm_medium: 'referral', utm_campaign: 'fiche' }
+const UTM = { utm_source: 'citadelsc', utm_medium: 'referral', utm_campaign: 'fiche' }
 
 function tag(url: string, content: string): string {
   const u = new URL(url)

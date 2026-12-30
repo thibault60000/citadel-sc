@@ -1,6 +1,6 @@
 # Fankit rules (agreement of 19 November 2025 and style guide)
 
-La Citadelle uses the Fankit's "Made by the Community" logo. In return, the site follows the rules below.
+Citadel SC uses the Fankit's "Made by the Community" logo. In return, the site follows the rules below.
 Sources: `06_Fankit_Agreement_2025_11_19.pdf`, `08_Fankit_Guidelines.pdf` (read them again at each Fankit update).
 
 | Obligation | Where it is applied |

@@ -59,7 +59,7 @@ export function Install({ win, linux }: { win: Setup | null; linux: Setup | null
           </li>
           <li>{t('Dis oui ou non à l’overlay, puis ajoute jusqu’à 4 écrans en choisissant le moniteur de chacun.')}</li>
           <li>{t('Joue en fenêtré sans bordure pour garder l’overlay par-dessus le jeu.')}</li>
-          <li>{t('Réglages › Démarrage : « Lancer Citadelle avec Windows » si tu la veux prête à chaque partie.')}</li>
+          <li>{t('Réglages › Démarrage : « Lancer Citadel avec Windows » si tu la veux prête à chaque partie.')}</li>
         </Platform>
         <Platform os="linux" s={linux} title="Linux" needs={t('Bazzite, SteamOS, Fedora… (AppImage)')} missing={t('L’AppImage arrive très bientôt.')}>
           <li>

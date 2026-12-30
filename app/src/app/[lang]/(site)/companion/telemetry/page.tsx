@@ -36,7 +36,7 @@ const DESCRIPTION = () =>
     'Allumer la télémétrie officielle de Star Citizen (options du jeu et passphrase) et voir ton vaisseau en direct : vitesse, cap, altitude, boucliers, voyants, en widgets par-dessus le jeu et sur jusqu’à 4 écrans en plus.',
   )
 
-// the app's first launch, in order (src/screens/Setup.tsx in citadelle-app)
+// the app's first launch, in order (src/screens/Setup.tsx in citadel-app)
 const STEPS: [string, string][] = [
   [
     msg('Dans le jeu'),
@@ -82,7 +82,7 @@ export default async function TelemetryGuidePage() {
     <div className="tlm">
       <Breadcrumbs
         trail={[
-          [t('Citadelle MFD'), '/companion'],
+          [t('Citadel MFD'), '/companion'],
           [t('Télémétrie'), '/companion/telemetry'],
         ]}
       />
@@ -99,20 +99,20 @@ export default async function TelemetryGuidePage() {
               mainEntityOfPage: url,
               author: publisher,
               publisher,
-              about: { '@type': 'SoftwareApplication', name: t('Citadelle MFD'), url: `${SITE_URL}${localePath(lang, '/companion')}` },
+              about: { '@type': 'SoftwareApplication', name: t('Citadel MFD'), url: `${SITE_URL}${localePath(lang, '/companion')}` },
             },
             {
               '@type': 'HowTo',
               name: t('Allumer la télémétrie de SC'),
               description: clip(DESCRIPTION()),
-              tool: { '@type': 'HowToTool', name: t('Citadelle MFD') },
+              tool: { '@type': 'HowToTool', name: t('Citadel MFD') },
               step: STEPS.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name: t(name), text: t(text), url: `${url}#setup` })),
             },
           ],
         }}
       />
       <nav className="tlm-crumbs" aria-label={t('Fil d’Ariane')}>
-        <Link href="/companion">{t('Citadelle MFD')}</Link>
+        <Link href="/companion">{t('Citadel MFD')}</Link>
         <span aria-hidden="true">/</span>
         <span>{t('Télémétrie')}</span>
       </nav>
@@ -123,7 +123,7 @@ export default async function TelemetryGuidePage() {
           <h1>{t('La télémétrie de SC')}</h1>
           <p className="tlm-lead">
             {t(
-              'Le jeu ouvre sur ton PC un petit service qui donne, en direct, l’état de ton personnage et de ton vaisseau, et qui accepte quelques commandes. Citadelle le lit et en fait des widgets, par-dessus le jeu et sur tes écrans en plus.',
+              'Le jeu ouvre sur ton PC un petit service qui donne, en direct, l’état de ton personnage et de ton vaisseau, et qui accepte quelques commandes. Citadel le lit et en fait des widgets, par-dessus le jeu et sur tes écrans en plus.',
             )}
           </p>
           <div className="tlm-cta">
@@ -195,7 +195,7 @@ export default async function TelemetryGuidePage() {
                 <i className="tlm-wire-line" aria-hidden="true" />
                 <span className="tlm-wire-back">{t('touches')}</span>
               </div>
-              <Node glyph="g-plug" title="Citadelle" sub={t('sur le même PC')} tone="blue" />
+              <Node glyph="g-plug" title="Citadel" sub={t('sur le même PC')} tone="blue" />
               <div className="tlm-wire tlm-wire--fan" aria-hidden="true">
                 <i className="tlm-wire-line" />
               </div>

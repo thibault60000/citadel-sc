@@ -5,9 +5,9 @@
 // 2. Real Star Citizen 3D Modular Pilot + Worn Gear + T2 Injury Highlight
 // 3. Context-adaptive Salvage / Mining (switch Ship -> ROC -> On-Foot and see widgets morph in place)
 import { useState } from 'react'
-import { Glyph } from 'citadelle-app/core/components/cockpit/glyphs'
+import { Glyph } from 'citadel-app/core/components/cockpit/glyphs'
 import { useT } from '@/i18n/client'
-import type { DesktopShip } from 'citadelle-app/core/lib/pack'
+import type { DesktopShip } from 'citadel-app/core/lib/pack'
 import { Cockpit, useRoom, Widget } from './cockpit'
 
 function Slot({ id, h, interactive = false }: { id: Parameters<typeof Widget>[0]['id']; h: number; interactive?: boolean }) {

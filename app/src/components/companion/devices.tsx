@@ -6,16 +6,16 @@
 // - PC Case USB display / Trofeo Vision (4:1)
 // - Wi-Fi Tablet & Phone side by side
 import { useState, type ReactNode } from 'react'
-import { ThemePick } from 'citadelle-app/core/components/cockpit/ThemePick'
-import { themeOf } from 'citadelle-app/core/components/cockpit/themes'
+import { ThemePick } from 'citadel-app/core/components/cockpit/ThemePick'
+import { themeOf } from 'citadel-app/core/components/cockpit/themes'
 import { Icon, type IconName } from '@/components/icon'
 import { useT } from '@/i18n/client'
 import { useInstrumentT } from './instrument-text'
 import { msg } from '@/i18n/runtime'
-import type { Skin } from 'citadelle-app/core/lib/board'
-import type { DesktopShip } from 'citadelle-app/core/lib/pack'
-import { MAKER_ACCENTS, SCREEN_PRESETS } from 'citadelle-app/core/lib/scene'
-import type { Template } from 'citadelle-app/core/components/cockpit/scenes'
+import type { Skin } from 'citadel-app/core/lib/board'
+import type { DesktopShip } from 'citadel-app/core/lib/pack'
+import { MAKER_ACCENTS, SCREEN_PRESETS } from 'citadel-app/core/lib/scene'
+import type { Template } from 'citadel-app/core/components/cockpit/scenes'
 import { Cockpit, LiveScreen } from './cockpit'
 
 import '@/styles/companion-devices.css'

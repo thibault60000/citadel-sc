@@ -9,7 +9,7 @@ import { siteOwner } from '@/lib/site-rules'
 
 export const generateMetadata = staticMeta(() => ({
   title: t('Mentions légales'),
-  description: t('Éditeur, hébergeur, propriété intellectuelle et marques : les mentions légales de La Citadelle, site de fans non officiel.'),
+  description: t('Éditeur, hébergeur, propriété intellectuelle et marques : les mentions légales de Citadel, site de fans non officiel.'),
   path: '/legal',
 }))
 
@@ -21,11 +21,11 @@ export default async function LegalNoticePage() {
       path="/legal"
       eyebrow={t('Informations légales')}
       title={t('Mentions légales')}
-      lead={t('Qui publie La Citadelle, qui l’héberge, et à qui appartiennent les noms et les images du jeu.')}
+      lead={t('Qui publie Citadel, qui l’héberge, et à qui appartiennent les noms et les images du jeu.')}
     >
       <LegalSection title={t('Éditeur du site')}>
         <p>
-          {t('La Citadelle ({site}) est un site gratuit, non commercial, édité à titre personnel par un joueur, avec l’aide bénévole de quelques passionnés.', {
+          {t('Citadel ({site}) est un site gratuit, non commercial, édité à titre personnel par un joueur, avec l’aide bénévole de quelques passionnés.', {
             site: SITE_URL.replace(/^https?:\/\//, ''),
           })}
         </p>
@@ -85,7 +85,7 @@ export default async function LegalNoticePage() {
       <LegalSection title={t('Le jeu, ses marques et ses contenus')}>
         <p>
           {t(
-            'Le jeu, ses noms, logos, images, données et textes appartiennent à leurs propriétaires respectifs, le groupe Cloud Imperium (Cloud Imperium Rights LLC et ses sociétés liées), et sont utilisés ici dans le cadre des règles prévues par l’éditeur du jeu pour les contenus de fans. La Citadelle n’est ni approuvée ni soutenue par l’éditeur du jeu.',
+            'Le jeu, ses noms, logos, images, données et textes appartiennent à leurs propriétaires respectifs, le groupe Cloud Imperium (Cloud Imperium Rights LLC et ses sociétés liées), et sont utilisés ici dans le cadre des règles prévues par l’éditeur du jeu pour les contenus de fans. Citadel n’est ni approuvé ni soutenu par l’éditeur du jeu.',
           )}
         </p>
         <p className="legal-quote" lang="en">
@@ -106,7 +106,7 @@ export default async function LegalNoticePage() {
         </p>
         <p>
           {t(
-            'Discord et son logo sont des marques de Discord Inc. Ils ne servent qu’au bouton de connexion : La Citadelle n’est ni approuvée ni parrainée par Discord.',
+            'Discord et son logo sont des marques de Discord Inc. Ils ne servent qu’au bouton de connexion : Citadel n’est ni approuvé ni parrainé par Discord.',
           )}
         </p>
       </LegalSection>

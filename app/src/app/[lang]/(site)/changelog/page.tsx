@@ -9,7 +9,7 @@ import '@/styles/changelog.css'
 
 export const generateMetadata = staticMeta(() => ({
   title: t('Nouveautés du site : notes de version'),
-  description: t('Ce qui change sur La Citadelle : les nouveautés, les améliorations et les corrections, version après version.'),
+  description: t('Ce qui change sur Citadel : les nouveautés, les améliorations et les corrections, version après version.'),
   path: '/changelog',
 }))
 

@@ -16,7 +16,7 @@ export interface LayoutPrefs {
 
 export const LAYOUT_KEY = 'citadelle:layout:'
 // sent on window when a page's arrangement changes, for the other parts of the page
-export const LAYOUT_EVENT = 'citadelle-layout'
+export const LAYOUT_EVENT = 'citadel-layout'
 
 const clean = (s: string) => s.replace(/[^a-z0-9_-]/gi, '')
 

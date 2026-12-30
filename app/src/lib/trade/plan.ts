@@ -64,7 +64,7 @@ const autoHandling = (load: number) => 1 + Math.ceil(load / 250)
 const UNKNOWN_SCU: Record<SpotKind, number> = { outpost: 100, city: 500, station: 500, gateway: 1000 }
 const FILL = [1, 1, 1, 0.6, 0.6, 0.3, 0.3, 0]
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function capacity(s: TradeSpot, side: 'buy' | 'sell'): { scu: number; guess: boolean } {
   if (s.scu) return { scu: s.scu, guess: false }
   const base = UNKNOWN_SCU[s.kind ?? 'outpost']

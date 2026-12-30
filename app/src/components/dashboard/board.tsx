@@ -127,7 +127,7 @@ export function DashBoard({ blocks, home }: { blocks: BoardBlock[]; home: boolea
               <h2>{t('Compose ton tableau de bord')}</h2>
               <p>
                 {t(
-                  'Rassemble sur une seule page ce que tu regardes à chaque session : événements, prix de tes minerais, tes chronos, ta flotte… Tu le disposes comme tu veux, et La Citadelle peut s’ouvrir dessus.',
+                  'Rassemble sur une seule page ce que tu regardes à chaque session : événements, prix de tes minerais, tes chronos, ta flotte… Tu le disposes comme tu veux, et Citadel peut s’ouvrir dessus.',
                 )}
               </p>
             </div>
@@ -143,7 +143,7 @@ export function DashBoard({ blocks, home }: { blocks: BoardBlock[]; home: boolea
             </li>
             <li>
               <b>{t('Fais-en ta page de démarrage')}</b>
-              <small>{t('Si tu veux : La Citadelle s’ouvre alors sur ton tableau')}</small>
+              <small>{t('Si tu veux : Citadel s’ouvre alors sur ton tableau')}</small>
             </li>
           </ol>
           <div className="dash-empty-cta">

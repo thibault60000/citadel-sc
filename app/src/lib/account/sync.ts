@@ -35,8 +35,8 @@ export function useAccountOn(): boolean | null {
   useEffect(() => {
     setOn(accountOn())
     const again = () => setOn(accountOn())
-    window.addEventListener('citadelle:account', again)
-    return () => window.removeEventListener('citadelle:account', again)
+    window.addEventListener('citadel:account', again)
+    return () => window.removeEventListener('citadel:account', again)
   }, [])
   return on
 }
@@ -313,14 +313,14 @@ export function startSync(): () => void {
   const visible = () => document.visibilityState === 'visible' && void syncNow()
   const hide = () => document.visibilityState === 'hidden' && void syncNow()
   void syncNow()
-  window.addEventListener('citadelle:write', soon)
+  window.addEventListener('citadel:write', soon)
   document.addEventListener('visibilitychange', visible)
   document.addEventListener('visibilitychange', hide)
   const every = setInterval(() => document.visibilityState === 'visible' && void syncNow(), 60_000)
   return () => {
     clearTimeout(timer)
     clearInterval(every)
-    window.removeEventListener('citadelle:write', soon)
+    window.removeEventListener('citadel:write', soon)
     document.removeEventListener('visibilitychange', visible)
     document.removeEventListener('visibilitychange', hide)
   }

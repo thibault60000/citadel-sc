@@ -91,7 +91,7 @@ export default async function Alpha5Page() {
         from="alpha-5"
         title={t('La 5.0 ouvre la télémétrie du jeu')}
         lead={t(
-          'Un service local que Citadelle lit déjà : widgets, voyants et touches pour piloter ton vaisseau, par-dessus le jeu et sur tes écrans. Il s’active dans les options du jeu, rubrique FOIP, avec sa phrase de passe.',
+          'Un service local que Citadel lit déjà : widgets, voyants et touches pour piloter ton vaisseau, par-dessus le jeu et sur tes écrans. Il s’active dans les options du jeu, rubrique FOIP, avec sa phrase de passe.',
         )}
       />
 

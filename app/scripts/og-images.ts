@@ -7,7 +7,7 @@ import { FONTS, LOGO } from './lib/hangar-og'
 
 const TEXTS: Record<string, { name: string; kicker: string; lead: string; zones: [string, string, string, string] }> = {
   fr: {
-    name: 'La Citadelle',
+    name: 'Citadel',
     kicker: 'SC · en français',
     lead: 'Événements, contrats, Wikelo, vaisseaux, minage et routes commerciales, à jour chaque jour.',
     zones: ['Jouer', 'Vaisseaux', 'Équipement', 'Économie'],

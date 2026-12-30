@@ -1,4 +1,4 @@
-// Citadelle MFD Social Relay API (friends by code, presence, party invites, shard-scoped beacons, danger reports)
+// Citadel MFD Social Relay API (friends by code, presence, party invites, shard-scoped beacons, danger reports)
 import { NextResponse } from 'next/server'
 
 interface PlayerRecord {

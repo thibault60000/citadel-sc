@@ -29,7 +29,7 @@ export function AccountPanel() {
     rememberUser(id)
     setForeign(false)
     setAccountOn(true)
-    window.dispatchEvent(new Event('citadelle:account'))
+    window.dispatchEvent(new Event('citadel:account'))
     // signed in from another page: go back there (only a path of this site)
     const back = new URLSearchParams(location.search).get('back')
     track('discord_signin_completed', { from: back && /^\/(?!\/)/.test(back) ? pageType(stripLang(back.split('?')[0])) : 'account' })
@@ -61,7 +61,7 @@ export function AccountPanel() {
   const signOut = async (erase = false) => {
     await authClient.signOut()
     setAccountOn(false)
-    window.dispatchEvent(new Event('citadelle:account'))
+    window.dispatchEvent(new Event('citadel:account'))
     if (erase) {
       wipeSynced()
       location.reload()
@@ -73,7 +73,7 @@ export function AccountPanel() {
     const res = await authClient.deleteUser()
     if (res.error) return setMsg(t('Suppression impossible pour l’instant : reconnecte-toi puis réessaie.'))
     setAccountOn(false)
-    window.dispatchEvent(new Event('citadelle:account'))
+    window.dispatchEvent(new Event('citadel:account'))
     setMsg(t('Compte supprimé, avec sa copie en ligne. Tes données restent dans ce navigateur.'))
   }
 

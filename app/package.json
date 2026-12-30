@@ -1,5 +1,5 @@
 {
-  "name": "la-citadelle",
+  "name": "citadel-sc",
   "version": "0.1.0",
   "private": true,
   "license": "SEE LICENSE IN ../LICENSE.md",
@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "better-auth": "^1.7.13",
-    "citadelle-app": "https://codeload.github.com/thibault60000/citadelle-app/tar.gz/d7ba72b5299372aa1c211c9c21cb70925263b6cf",
+    "citadel-app": "https://codeload.github.com/thibault60000/citadel-app/tar.gz/5a4f3ffd017177aa7382028000de1fed0c0f2a32",
     "html-to-image": "1.11.13",
     "next": "16.4.6",
     "pg": "^8.23.1",

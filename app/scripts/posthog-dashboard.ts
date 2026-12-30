@@ -81,7 +81,7 @@ async function main() {
       body: {
         name: NAME,
         description:
-          'Audience, joueurs qui reviennent, comptes Discord, créations, pages juridiques, flottes, routes, événements, Citadle et outils de La Citadelle (scripts/posthog-dashboard.ts).',
+          'Audience, joueurs qui reviennent, comptes Discord, créations, pages juridiques, flottes, routes, événements, Citadle et outils de Citadel (scripts/posthog-dashboard.ts).',
         pinned: true,
       },
     }))

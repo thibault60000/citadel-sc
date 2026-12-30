@@ -257,7 +257,7 @@ html.dash-dragging * {
   }
 }
 
-/* --------------------------------------------------- what La Citadelle opens on -- */
+/* --------------------------------------------------- what Citadel opens on -- */
 .dash-start {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

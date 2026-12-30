@@ -17,11 +17,11 @@ const dirOf = (env: NodeJS.ProcessEnv, cwd = process.cwd()) =>
   ).stdout.trim()
 
 describe('data-dir', () => {
-  it('reads the folder CITADELLE_DATA_DIR names', () => {
-    assert.equal(DATA_DIR, path.resolve(process.env.CITADELLE_DATA_DIR!))
+  it('reads the folder CITADEL_DATA_DIR names', () => {
+    assert.equal(DATA_DIR, path.resolve(process.env.CITADEL_DATA_DIR!))
     assert.equal(dataPath('l10n', 'de.json'), path.join(DATA_DIR, 'l10n', 'de.json'))
     assert.ok(Array.isArray(readData<unknown[]>('ships.json')))
-    assert.equal(dirOf({ ...process.env, CITADELLE_DATA_DIR: '/tmp/citadelle-data' }), path.resolve('/tmp/citadelle-data'))
+    assert.equal(dirOf({ ...process.env, CITADEL_DATA_DIR: '/tmp/citadel-data' }), path.resolve('/tmp/citadel-data'))
   })
 
   it('gives the fallback for a missing file, throws without one', () => {
@@ -30,7 +30,7 @@ describe('data-dir', () => {
   })
 
   it('finds the data next to the site, else its mocks', () => {
-    const { CITADELLE_DATA_DIR: _, ...env } = process.env
-    assert.match(dirOf(env), /(la-citadelle-donnees[/\\]data|[/\\]mocks)$/)
+    const { CITADEL_DATA_DIR: _, ...env } = process.env
+    assert.match(dirOf(env), /[/\\]mocks$/)
   })
 })

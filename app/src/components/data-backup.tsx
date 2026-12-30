@@ -26,7 +26,7 @@ export function FileBackup({ groups, what, bare }: { groups: BackupGroup[]; what
     if (isEmpty(file)) return setMsg({ text: t('Rien à enregistrer pour l’instant.') })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: 'application/json' }))
-    link.download = `la-citadelle-${groups.length === 1 ? groups[0] : 'donnees'}-${new Date().toISOString().slice(0, 10)}.json`
+    link.download = `la-citadel-${groups.length === 1 ? groups[0] : 'donnees'}-${new Date().toISOString().slice(0, 10)}.json`
     link.click()
     URL.revokeObjectURL(link.href)
     setMsg({ text: t('Fichier enregistré.') })
@@ -41,7 +41,7 @@ export function FileBackup({ groups, what, bare }: { groups: BackupGroup[]; what
       // not json
     }
     if (pick.current) pick.current.value = ''
-    if (!n) return setMsg({ text: t('Fichier non reconnu : il faut un fichier exporté depuis La Citadelle.'), bad: true })
+    if (!n) return setMsg({ text: t('Fichier non reconnu : il faut un fichier exporté depuis Citadel.'), bad: true })
     setMsg({ text: t('Importé : {n} éléments. La page se recharge…', { n }) })
     setTimeout(() => location.reload(), 900)
   }

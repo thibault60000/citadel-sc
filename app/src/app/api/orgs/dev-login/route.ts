@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   if (!name || !NAMES.includes(name)) return json({ error: 'name' }, 400)
   await ensureReady()
   const email = `${name.toLowerCase().replace(/[^a-z]/g, '')}@dev.local`
-  const password = 'citadelle-dev-password'
+  const password = 'citadel-dev-password'
   const signIn = () => auth().api.signInEmail({ body: { email, password }, asResponse: true, headers: req.headers })
   let res = await signIn()
   if (!res.ok) {

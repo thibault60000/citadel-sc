@@ -7,7 +7,7 @@ import { shipUrlSlug } from '../ships/url'
 import { gameName } from '../game-name'
 import { t } from '@/i18n/runtime'
 
-import type { QuickFact, QuickSheet } from 'citadelle-app/core/lib/pack'
+import type { QuickFact, QuickSheet } from 'citadel-app/core/lib/pack'
 
 // same words as src/components/crafting.tsx
 export const CRAFT_KIND: Record<string, string> = {

@@ -26,7 +26,7 @@ import { catalogVersion, initLang } from '@/i18n/server'
 
 const DESCRIPTION_FR =
   'Star Citizen en français : vaisseaux, armures et armes, routes commerciales, minage, contrats, fabrication, Wikelo et événements, mis à jour chaque jour.'
-const TITLE_FR = 'La Citadelle — Star Citizen en français : vaisseaux, commerce, minage et guides'
+const TITLE_FR = 'Citadel — Star Citizen en français : vaisseaux, commerce, minage et guides'
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await initLang()

@@ -143,7 +143,7 @@ ${el?.html ? `<p style="margin:14px 0 4px;color:#667;font-size:12px">HTML de l�
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM || 'La Citadelle <onboarding@resend.dev>',
+      from: process.env.RESEND_FROM || 'Citadel <onboarding@resend.dev>',
       to: to.split(',').map((x) => x.trim()),
       subject: `[${feedback ? `Avis · ${mood}` : 'Bug'}] ${cut(title, 80)} · ${cut(path, 80)}`,
       html,

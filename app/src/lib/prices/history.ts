@@ -146,6 +146,6 @@ export function terminalKey(commodity: string, side: Side, terminal: string, pla
 }
 
 // ship is its in-game price, rent its daily rental price
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export type ItemKind = 'component' | 'gear' | 'mining' | 'ship' | 'rent'
 export const itemKey = (kind: ItemKind, slug: string) => `${kind}.${slug}`

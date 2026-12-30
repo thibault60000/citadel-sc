@@ -7,7 +7,7 @@ import { staticMeta } from '@/lib/static-meta'
 export const generateMetadata = staticMeta(() => ({
   title: t('Confidentialité et cookies'),
   description: t(
-    'Ce que La Citadelle mesure (une audience sans cookie ni profil), ce qui reste dans ton navigateur, les quelques cookies techniques et tes droits.',
+    'Ce que Citadel mesure (une audience sans cookie ni profil), ce qui reste dans ton navigateur, les quelques cookies techniques et tes droits.',
   ),
   path: '/privacy',
 }))
@@ -180,7 +180,7 @@ export default async function PrivacyPage() {
           </li>
           <li>
             {t(
-              'Les images sont servies par La Citadelle elle-même. Les maquettes 3D sont chargées depuis FleetYards : ce site reçoit alors ta requête comme pour n’importe quelle ressource du web.',
+              'Les images sont servies par Citadel. Les maquettes 3D sont chargées depuis FleetYards : ce site reçoit alors ta requête comme pour n’importe quelle ressource du web.',
             )}
           </li>
           <li>{t('Un lien vers un site externe (boutique, outil, site de la communauté) t’emmène chez lui, sous ses propres règles.')}</li>

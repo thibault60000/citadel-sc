@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { APP_HEADER, appSignature, canonical, SIG_HEADER, TIME_HEADER } from 'citadelle-app/core/lib/sign'
+import { APP_HEADER, appSignature, canonical, SIG_HEADER, TIME_HEADER } from 'citadel-app/core/lib/sign'
 import {
   addressKey,
   appCall,

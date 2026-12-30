@@ -3,7 +3,7 @@
 // (the site lives from them). Best effort on one server, with counters in process memory
 import fs from 'node:fs'
 import { siteRules, type LongLimits, type SiteRulesFile } from './site-rules'
-import { APP_HEADER, appSignature, canonical, SIG_HEADER, TIME_HEADER } from 'citadelle-app/core/lib/sign'
+import { APP_HEADER, appSignature, canonical, SIG_HEADER, TIME_HEADER } from 'citadel-app/core/lib/sign'
 
 type AgentRules = { refused: RegExp | null; paced: RegExp | null; scripts: RegExp | null; welcome: RegExp | null }
 

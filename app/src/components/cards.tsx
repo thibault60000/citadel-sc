@@ -217,7 +217,7 @@ function calendarFile(e: DatedEvent) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//La Citadelle//FR',
+    'PRODID:-//Citadel//FR',
     'BEGIN:VEVENT',
     `UID:${icsDay(e.startsAt)}-${encodeURIComponent(e.name)}@citadelsc.com`,
     `DTSTAMP:${icsDay(new Date())}T000000Z`,

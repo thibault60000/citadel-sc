@@ -5,15 +5,10 @@ import path from 'node:path'
 const here = process.cwd()
 // data-snapshot is where the deploy copies them, then the data repository cloned next to this one (run from app/) or
 // that repository itself (run from its root); without it, the tiny fake set of mocks/
-const CANDIDATES = [
-  path.join(here, 'data-snapshot'),
-  path.join(here, 'data'),
-  path.join(here, '..', '..', 'la-citadelle-donnees', 'data'),
-  path.join(here, 'mocks'),
-]
+const CANDIDATES = [path.join(here, 'data-snapshot'), path.join(here, 'data'), path.join(here, 'mocks')]
 
 // turbopackIgnore: the folder is shipped by next.config.ts outputFileTracingIncludes, not traced file by file
-export const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.env.CITADELLE_DATA_DIR || CANDIDATES.find((d) => fs.existsSync(d)) || CANDIDATES[0])
+export const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.env.CITADEL_DATA_DIR || CANDIDATES.find((d) => fs.existsSync(d)) || CANDIDATES[0])
 
 export const dataPath = (...parts: string[]): string => path.join(/* turbopackIgnore: true */ DATA_DIR, ...parts)
 

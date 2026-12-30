@@ -32,7 +32,7 @@ export default async function OrgsPage() {
   const head = (
     <PageHead eyebrow={t('Communauté')} title={t('Organisations')}>
       <p className="lead">
-        {t('Ton orga sur la Citadelle : ses membres et leurs rangs, la flotte et les plans qu’ils partagent, ses sorties et ce dont elle a besoin.')}
+        {t('Ton orga sur Citadel : ses membres et leurs rangs, la flotte et les plans qu’ils partagent, ses sorties et ce dont elle a besoin.')}
       </p>
     </PageHead>
   )

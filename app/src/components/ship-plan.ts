@@ -154,7 +154,7 @@ export async function drawPlan(THREE: Three, gltf: GLTF, ship: PlanShip, stop: (
 <text x="${tx + 233}" y="${ty + 176}" class="s">${xml((t(ship.role) ?? '').toUpperCase().slice(0, 26))}</text>
 <text x="${tx + 18}" y="${ty + 232}" class="s">${xml(t("PLAN TRACÉ D'APRÈS LA MAQUETTE HOLOVIEWER RSI"))}</text>
 <text x="${tx + 18}" y="${ty + 252}" class="s">${xml(t('(VIA FLEETYARDS) · TRAITS MESURÉS SUR LA MAQUETTE'))}</text>
-<text class="cap" x="${tx + 18}" y="${ty + 282}" style="font-size:12px">${xml(t('LA CITADELLE · PLANCHE 01'))}</text>
+<text class="cap" x="${tx + 18}" y="${ty + 282}" style="font-size:12px">${xml(t('CITADEL · PLANCHE 01'))}</text>
 <text x="${tx + tw - 18}" y="${ty + 282}" text-anchor="end" class="s">${new Date().toISOString().slice(0, 10)}</text>`
 
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(t('Plan du {name}', { name: ship.name }))}">

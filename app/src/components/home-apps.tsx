@@ -15,7 +15,7 @@ export function HomeApps() {
       aria-labelledby="home-apps-title"
       className="home-apps"
       titleId="home-apps-title"
-      eyebrow={t('Bienvenue dans la Citadelle')}
+      eyebrow={t('Bienvenue dans Citadel')}
       title={t('Ce que tu peux faire ici')}
       intro={t('{n} pages pour préparer tes sessions, choisir tes vaisseaux et faire des aUEC.', { n: APPS.length })}
       aside={

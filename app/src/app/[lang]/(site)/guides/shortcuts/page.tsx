@@ -61,7 +61,7 @@ export default async function KeybindsPage() {
         from="shortcuts"
         title={t('Ces touches, d’un clic sur tes écrans')}
         lead={t(
-          'Citadelle envoie au jeu le train, le mode NAV ou SCM, l’alimentation ou les portes depuis un widget, par-dessus le jeu ou sur un écran tactile, et l’allume quand le jeu confirme.',
+          'Citadel envoie au jeu le train, le mode NAV ou SCM, l’alimentation ou les portes depuis un widget, par-dessus le jeu ou sur un écran tactile, et l’allume quand le jeu confirme.',
         )}
       />
     </>

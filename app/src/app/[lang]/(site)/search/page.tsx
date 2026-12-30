@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...pageMeta({
       title: t('Recherche'),
-      description: t('Recherche dans tout La Citadelle : vaisseaux, armures, armes, lieux, minerais, marchandises, plans, contrats et échanges Wikelo.'),
+      description: t('Recherche dans tout Citadel : vaisseaux, armures, armes, lieux, minerais, marchandises, plans, contrats et échanges Wikelo.'),
       path: '/search',
     }),
     // result pages are endless variations of the same content

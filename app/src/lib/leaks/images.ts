@@ -3,7 +3,7 @@ import type { LeakItem } from './types'
 
 // reddit thumbnails (preview.redd.it/<id>.png?width=140…) are tiny and signed for that size; the full picture
 // of the same id lives on i.redd.it
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function fullImage(url: string): string {
   const u = url.replace(/&amp;/g, '&')
   const r = u.match(/^https:\/\/preview\.redd\.it\/([\w-]+\.(?:png|jpe?g|gif|webp))\?/i)

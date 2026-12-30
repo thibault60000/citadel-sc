@@ -7,7 +7,7 @@ import { createOrg, joinByCode, orgAction } from '../src/lib/orgs/actions'
 import { ensureOrgTables, type Viewer } from '../src/lib/orgs/db'
 import { DEV_NAMES } from '../src/lib/orgs/dev'
 
-const PASSWORD = 'citadelle-dev-password'
+const PASSWORD = 'citadel-dev-password'
 const FLEETS: Record<string, [string[], string[]]> = {
   Kael_Voss: [
     ['drak-cutlass-black', 'anvl-carrack', 'aegs-gladius', 'aegs-gladius', 'misc-prospector'],

@@ -6,7 +6,7 @@ type T = (text: string, vars?: Record<string, string | number>) => string
 
 type PriceState = 'free' | 'paid' | 'unknown'
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function priceState(p?: ModulePrice): PriceState {
   if (p?.stock) return 'free'
   if (p?.auec || p?.usd) return 'paid'

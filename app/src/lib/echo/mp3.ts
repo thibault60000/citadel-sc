@@ -41,7 +41,7 @@ const isInfoFrame = (buf: Uint8Array, at: number, size: number) => {
   return text.includes('Xing') || text.includes('Info')
 }
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function frames(buf: Uint8Array): { at: number; size: number; seconds: number }[] {
   const out: { at: number; size: number; seconds: number }[] = []
   let i = audioStart(buf)
@@ -56,7 +56,7 @@ export function frames(buf: Uint8Array): { at: number; size: number; seconds: nu
   return out
 }
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export const durationOf = (buf: Uint8Array) => frames(buf).reduce((s, f) => s + f.seconds, 0)
 
 // rounds up to the next frame; null when there is no frame

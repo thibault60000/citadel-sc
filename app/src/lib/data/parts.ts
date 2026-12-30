@@ -100,7 +100,7 @@ export function supplyPrices(): PriceBook {
 }
 // missiles are bought one by one, at the cheapest shop
 let missilePrices: Map<string, SupplyPrice> | null = null
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function missilePrice(uuid: string | null): SupplyPrice | null {
   if (!missilePrices) {
     missilePrices = new Map()

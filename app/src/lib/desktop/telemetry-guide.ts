@@ -1,5 +1,5 @@
 import { msg } from '@/i18n/runtime'
-import type { GlyphName } from 'citadelle-app/core/lib/glyphs'
+import type { GlyphName } from 'citadel-app/core/lib/glyphs'
 
 // the game's local telemetry by station, for /companion/telemetry.
 // `key` means the app can also send it to the game; `heavy` means held down, and only from the game's PC

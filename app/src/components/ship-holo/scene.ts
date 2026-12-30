@@ -260,9 +260,9 @@ export function openScene(view: SceneView): () => void {
     } else
       apply.current = (look) => {
         // the paint look shows the textured model; the hidden plain one keeps the site's look
-        const l = look === 'paint' ? 'citadelle' : look
-        for (const m of meshes) m.mesh.material = l === 'holo' ? glow : l === 'citadelle' ? (m.glass ? tinted : gunmetal) : m.glass ? glass : paint
-        for (const e of edges) e.visible = l === 'citadelle'
+        const l = look === 'paint' ? 'citadel' : look
+        for (const m of meshes) m.mesh.material = l === 'holo' ? glow : l === 'citadel' ? (m.glass ? tinted : gunmetal) : m.glass ? glass : paint
+        for (const e of edges) e.visible = l === 'citadel'
         lookNow = l
       }
     let lookNow: Look = lookRef.current
@@ -339,7 +339,7 @@ export function openScene(view: SceneView): () => void {
       const line = new THREE.LineSegments(eg, edgeMat)
       mesh.add(line)
       edges.push(line)
-      line.visible = lookNow === 'citadelle'
+      line.visible = lookNow === 'citadel'
     }
   })()
   return () => {

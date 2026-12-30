@@ -6,7 +6,8 @@ export const DEFAULT_LANG: Lang = 'fr'
 // kept a year, read by src/proxy.ts
 export const LANG_COOKIE = 'lc-lang'
 
-export const siteName = (lang: Lang): string => (lang === 'fr' ? 'La Citadelle' : 'Citadel')
+const SITE_NAMES: Record<Lang, string> = { fr: 'Citadel', en: 'Citadel', de: 'Citadel', es: 'Citadel', it: 'Citadel' }
+export const siteName = (lang: Lang): string => SITE_NAMES[lang]
 
 export const LANG_INFO: Record<Lang, { native: string; short: string; intl: string; og: string; flag: string }> = {
   fr: { native: 'Français', short: 'FR', intl: 'fr-FR', og: 'fr_FR', flag: '🇫🇷' },

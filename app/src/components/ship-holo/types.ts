@@ -1,6 +1,6 @@
 import type { StatIcon } from '@/components/stat-glyph'
 
-export type Look = 'hull' | 'holo' | 'citadelle' | 'paint'
+export type Look = 'hull' | 'holo' | 'citadel' | 'paint'
 export type Mode = '3d' | 'plan'
 export type State = 'loading' | 'ready' | 'error'
 

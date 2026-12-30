@@ -12,4 +12,4 @@ export function relayHosts(env = process.env.RELAY_HOSTS): Set<string> {
   )
 }
 
-export const relayAgent = () => siteRules().relais?.agent ?? 'LaCitadelle (+https://www.citadelsc.com)'
+export const relayAgent = () => siteRules().relais?.agent ?? 'CitadelSC (+https://www.citadelsc.com)'

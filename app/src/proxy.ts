@@ -167,7 +167,7 @@ async function route(request: NextRequest, path: string, lang: Lang) {
   const inside = (p: string) => new URL(`/${lang}${p === '/' ? '' : p}${request.nextUrl.search}`, request.url)
   const host = hostNameOf(request.headers)
 
-  // Dedicated Citadelle MFD subdomain (mfd.citadelsc.com / mfd.localhost):
+  // Dedicated Citadel MFD subdomain (mfd.citadelsc.com / mfd.localhost):
   // "/" serves the standalone MFD landing page, "/download" streams the installer, "/telemetry" serves the guide,
   // and encyclopedia paths redirect cleanly to www.citadelsc.com to avoid duplicate indexing.
   if (isMfdHost(host)) {

@@ -12,9 +12,9 @@ export function AccountSync() {
       stop()
       stop = startSync()
     }
-    window.addEventListener('citadelle:account', restart)
+    window.addEventListener('citadel:account', restart)
     return () => {
-      window.removeEventListener('citadelle:account', restart)
+      window.removeEventListener('citadel:account', restart)
       stop()
     }
   }, [])

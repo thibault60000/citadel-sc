@@ -42,7 +42,7 @@ interface PowerUnit {
   added?: boolean
 }
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function powerUnits(d: BuildData, picks: Picks, off?: Off, bays?: Bays): PowerUnit[] {
   const out: PowerUnit[] = []
   const add = (key: string, sys: string | undefined, count: number, now: BuildPart['pw'], stock: BuildPart['pw'], added?: boolean) => {

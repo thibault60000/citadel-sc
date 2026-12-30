@@ -1,4 +1,4 @@
-Required Notice: Copyright 2025-2026 La Citadelle (https://www.citadelsc.com)
+Required Notice: Copyright 2025-2026 Citadel SC (https://www.citadelsc.com)
 
 # PolyForm Strict License 1.0.0
 

@@ -4,7 +4,7 @@ import { nb } from '@/lib/ui'
 import { useT } from '@/i18n/client'
 import { Icon } from '@/components/icon'
 
-export const OPEN = 'citadelle:upgrade'
+export const OPEN = 'citadel:upgrade'
 
 // dialog slot, the build slot it changes (lib/ships/builder.ts), and for a slot split by mount, the mount
 export type At = { id: string; slot: number | null; unit?: number | null }

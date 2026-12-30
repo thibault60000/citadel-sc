@@ -35,7 +35,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ key: str
   const headers = {
     'content-type': 'image/webp',
     'cache-control': YEAR,
-    'content-disposition': `inline; filename="citadelle-${key}.webp"`,
+    'content-disposition': `inline; filename="citadel-${key}.webp"`,
     'x-content-type-options': 'nosniff',
   }
   try {

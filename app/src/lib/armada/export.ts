@@ -61,7 +61,7 @@ export const fileName = (name: string, type: PictureType) =>
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
       .slice(0, 40) || 'flotte'
-  }-citadelle.${type === 'image/png' ? 'png' : 'jpg'}`
+  }-citadel.${type === 'image/png' ? 'png' : 'jpg'}`
 
 export function download(blob: Blob, name: string) {
   const a = document.createElement('a')

@@ -26,7 +26,7 @@ export const STEPS: Step[] = [
     tone: 'ink',
     icon: 'i-logo',
     kicker: 'Bienvenue à bord',
-    title: 'La Citadelle, ton compagnon SC',
+    title: 'Citadel, ton compagnon SC',
     text: 'Événements, achats, commerce, vaisseaux : tout pour préparer tes sessions, en français et à jour chaque jour.',
     Scene: Welcome,
   },

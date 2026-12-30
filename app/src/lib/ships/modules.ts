@@ -202,7 +202,7 @@ export function shownFigures(ship: ModularShip, totals: BayTotals): { figure: Fi
   return (Object.keys(FIGURE_LABEL) as Figure[]).filter((k) => keys.has(k)).map((k) => ({ figure: k, value: totals[k] }))
 }
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function validPick(ship: ModularShip, pick: Record<string, string>): boolean {
   return ship.slots.every((s) => {
     const m = ship.modules.find((x) => x.id === pick[s.id])

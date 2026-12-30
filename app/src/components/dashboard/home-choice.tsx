@@ -6,7 +6,7 @@ import { readDashHome, setDashHome, SITE_HOME } from '@/lib/dashboard/model'
 import { useHref, useT } from '@/i18n/client'
 import { Icon } from '../icon'
 
-// what La Citadelle opens on ("/", the logo, the Home button): the site's home or this board, said as a choice of
+// what Citadel opens on ("/", the logo, the Home button): the site's home or this board, said as a choice of
 // two rather than a switch whose « on » nobody could guess
 
 const SAID = 'lc-accueil-dit'
@@ -63,11 +63,11 @@ export function HomeChoice({ home: atFirst }: { home: boolean }) {
         <p>
           {said && home ? (
             <>
-              <Icon name="i-check" size={13} /> {t('C’est fait : La Citadelle s’ouvre maintenant sur ton tableau.')}{' '}
+              <Icon name="i-check" size={13} /> {t('C’est fait : Citadel s’ouvre maintenant sur ton tableau.')}{' '}
             </>
           ) : said ? (
             <>
-              <Icon name="i-check" size={13} /> {t('C’est fait : La Citadelle s’ouvre de nouveau sur l’accueil du site.')}{' '}
+              <Icon name="i-check" size={13} /> {t('C’est fait : Citadel s’ouvre de nouveau sur l’accueil du site.')}{' '}
             </>
           ) : null}
           {home ? (
@@ -75,7 +75,7 @@ export function HomeChoice({ home: atFirst }: { home: boolean }) {
               {t('L’adresse du site, le logo et le bouton Accueil mènent ici.')} <Link href={SITE_HOME}>{t('Voir l’accueil du site')}</Link>
             </>
           ) : (
-            t('Quand tu ouvres La Citadelle, tu arrives sur l’accueil du site. Choisis ton tableau pour arriver directement ici.')
+            t('Quand tu ouvres Citadel, tu arrives sur l’accueil du site. Choisis ton tableau pour arriver directement ici.')
           )}
         </p>
       </div>

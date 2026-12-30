@@ -13,7 +13,7 @@ import { PatchNotes, type PatchRelease } from '@/components/companion/patch-note
 import { TelemetryLink } from '@/components/telemetry-link'
 import { JsonLd } from '@/components/json-ld'
 import { KIND_LABEL, mfdChangelog, releaseVersion } from '@/lib/changelog'
-import { arrivalCard } from 'citadelle-app/core/lib/arrival'
+import { arrivalCard } from 'citadel-app/core/lib/arrival'
 import { desktopPlaces, desktopShip } from '@/lib/desktop/bundle'
 import { starPlace } from '@/lib/data'
 import { setup, type Os, type Setup } from '@/lib/desktop/setup'
@@ -43,13 +43,13 @@ function mfdPatchLink(rawHref: string, lang: Lang): string | null {
 
 const DESCRIPTION = () =>
   t(
-    'Citadelle MFD : cockpit temps réel officiel pour Star Citizen. 7 onglets swipables, carte stellaire 3D (Stanton, Pyro, Nyx), mode Quantum 3D, personnage 3D équipé, mode véhicule terrestre, multi-contrats & notifications, sur tous tes écrans.',
+    'Citadel MFD : cockpit temps réel officiel pour Star Citizen. 7 onglets swipables, carte stellaire 3D (Stanton, Pyro, Nyx), mode Quantum 3D, personnage 3D équipé, mode véhicule terrestre, multi-contrats & notifications, sur tous tes écrans.',
   )
 
 export async function generateMetadata(): Promise<Metadata> {
   await initLang()
   const lang = currentLang()
-  const title = t('Citadelle MFD — Ton cockpit Star Citizen en direct sur tous tes écrans')
+  const title = t('Citadel MFD — Ton cockpit Star Citizen en direct sur tous tes écrans')
   const description = clip(DESCRIPTION(), 155)
   const languages: Record<string, string> = {}
   for (const l of LANGS) languages[LANG_INFO[l].intl] = mfdUrl(l)
@@ -64,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: mfdUrl(lang),
-      siteName: t('Citadelle MFD'),
+      siteName: t('Citadel MFD'),
       locale: LANG_INFO[lang].og,
       alternateLocale: LANGS.filter((l) => l !== lang).map((l) => LANG_INFO[l].og),
       type: 'website',
@@ -87,7 +87,7 @@ export default async function MfdLandingPage() {
   const mainOs: Os = sets[first] ? first : second
   const otherOs: Os = mainOs === 'windows' ? 'linux' : 'windows'
   const other = main ? sets[otherOs] : null
-  const appName = t('Citadelle MFD')
+  const appName = t('Citadel MFD')
   const ship = desktopShip(DEMO_SHIP)
   const port = desktopPlaces().find((p) => p.slug === ARRIVAL) ?? desktopPlaces()[0]
   const dateFmt = new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -331,7 +331,7 @@ export default async function MfdLandingPage() {
           <div className="mfd-wrap">
             <header className="mfd-sec-head">
               <p className="eyebrow">{t('Patch notes')}</p>
-              <h2 id="mfd-patch-h">{t('Les dernières modifications de Citadelle MFD')}</h2>
+              <h2 id="mfd-patch-h">{t('Les dernières modifications de Citadel MFD')}</h2>
               <p>{t('Toutes les nouveautés, améliorations et corrections apportées à l’app desktop, version après version.')}</p>
             </header>
             <PatchNotes releases={patchReleases} />
@@ -391,7 +391,7 @@ export default async function MfdLandingPage() {
 
             <section className="cmp-end">
               <div>
-                <h2>{t('Ta prochaine session, avec Citadelle MFD')}</h2>
+                <h2>{t('Ta prochaine session, avec Citadel MFD')}</h2>
                 <p>{t('Gratuite, sans compte, Windows et Linux, faite par des joueurs.')}</p>
               </div>
               <div className="cmp-cta">

@@ -2,7 +2,7 @@
 // '4.10.2' (the version alone), 'Alpha 4.10.2' (patch notes). Two builds compare on the version first,
 // then on the build number when both carry one; '4.10.2' never says which hotfix it is, so it ties with any 4.10.2
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export interface Build {
   major: number
   minor: number
@@ -16,7 +16,7 @@ export interface Build {
 
 const RE = /(?:^|\s|v)(\d+)\.(\d+)(?:\.(\d+))?(?:[-\s.]?([a-z][a-z-]*))?(?:[-.\s]+(\d{5,}))?/i
 
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function parseBuild(raw: string | null | undefined): Build | null {
   if (!raw || typeof raw !== 'string') return null
   const m = raw.trim().match(RE)
@@ -33,7 +33,7 @@ export function parseBuild(raw: string | null | undefined): Build | null {
 }
 
 // < 0 when a is older, > 0 when newer, 0 when the same or when only one of them names its build number
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function compareBuilds(a: Build | null, b: Build | null): number {
   if (!a || !b) return 0
   const d = a.major - b.major || a.minor - b.minor || a.patch - b.patch

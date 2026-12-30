@@ -6,15 +6,15 @@
 // - Full-screen touch/mouse horizontal swipe between the 7 default tabs + directional preview pill
 // - Smart auto-context: switches Vaisseau/Véhicule/À pied automatically, while Salvage & Minage morph in-place!
 import { useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
-import { Glyph, type GlyphName } from 'citadelle-app/core/components/cockpit/glyphs'
-import type { Template } from 'citadelle-app/core/components/cockpit/scenes'
-import { THEMES } from 'citadelle-app/core/components/cockpit/themes'
-import { WIDGETS } from 'citadelle-app/core/components/cockpit/widgets'
-import type { DemoOpts } from 'citadelle-app/core/components/cockpit/demo'
+import { Glyph, type GlyphName } from 'citadel-app/core/components/cockpit/glyphs'
+import type { Template } from 'citadel-app/core/components/cockpit/scenes'
+import { THEMES } from 'citadel-app/core/components/cockpit/themes'
+import { WIDGETS } from 'citadel-app/core/components/cockpit/widgets'
+import type { DemoOpts } from 'citadel-app/core/components/cockpit/demo'
 import { useT } from '@/i18n/client'
 import { msg } from '@/i18n/runtime'
-import type { DesktopShip } from 'citadelle-app/core/lib/pack'
-import { SCREEN_PRESETS } from 'citadelle-app/core/lib/scene'
+import type { DesktopShip } from 'citadel-app/core/lib/pack'
+import { SCREEN_PRESETS } from 'citadel-app/core/lib/scene'
 import { Cockpit, LiveScreen } from './cockpit'
 
 type ModeId = 'ship' | 'quantum' | 'ground' | 'foot'
@@ -183,7 +183,7 @@ export function HeroStage({ ship }: { ship: DesktopShip | null }) {
             )}
           </div>
           <div className="mhs-chin" aria-hidden="true">
-            <span className="mhs-chin-mark">{t('Citadelle MFD · 7 onglets')}</span>
+            <span className="mhs-chin-mark">{t('Citadel MFD · 7 onglets')}</span>
             <span className="mhs-led" />
           </div>
         </div>

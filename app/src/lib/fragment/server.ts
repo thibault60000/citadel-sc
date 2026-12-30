@@ -150,7 +150,7 @@ export const itemBySlug = (mode: FragmentMode, slug: unknown) => (typeof slug ==
 
 // one answer per picture (the shortest slug, the base model rather than a variant sharing it). Keyed by slug, never
 // by name, since names change with the language and the day's answer must not
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function answerPool(mode: FragmentMode): FragmentItem[] {
   const seen = new Map<string, FragmentItem>()
   for (const s of [...itemsOf(mode)]

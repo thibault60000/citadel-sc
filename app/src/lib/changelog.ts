@@ -81,7 +81,7 @@ export const CHANGELOG: Release[] = [
       [
         'new',
         msg(
-          'Onglet Patch notes dédié sur mfd.citadelsc.com pour suivre toutes les dernières modifications de Citadelle MFD, et guide Raspberry Pi (mode kiosque réseau) ajouté dans la FAQ.',
+          'Onglet Patch notes dédié sur mfd.citadelsc.com pour suivre toutes les dernières modifications de Citadel MFD, et guide Raspberry Pi (mode kiosque réseau) ajouté dans la FAQ.',
         ),
         { href: '/companion/telemetry#faq', label: msg('Lire la FAQ') },
       ],
@@ -90,7 +90,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-29-citadelle-mfd-1-5-3',
     date: '2026-12-29',
-    title: msg('Citadelle MFD 1.5.3 : raccourcis SC 4.x corrigés, commandes télémétrie prioritaires et Salvage/Minage adaptatifs'),
+    title: msg('Citadel MFD 1.5.3 : raccourcis SC 4.x corrigés, commandes télémétrie prioritaires et Salvage/Minage adaptatifs'),
     changes: [
       [
         'fix',
@@ -108,7 +108,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-29-citadelle-mfd-1-5-2',
     date: '2026-12-29',
-    title: msg('Citadelle MFD 1.5.2 : 7 onglets par défaut, swipe plein écran et tailles prédéfinies'),
+    title: msg('Citadel MFD 1.5.2 : 7 onglets par défaut, swipe plein écran et tailles prédéfinies'),
     changes: [
       [
         'new',
@@ -128,7 +128,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-29-citadelle-mfd-1-5-1',
     date: '2026-12-29',
-    title: msg('Citadelle MFD 1.5.1 : mode véhicule terrestre et carte 3D accélérée'),
+    title: msg('Citadel MFD 1.5.1 : mode véhicule terrestre et carte 3D accélérée'),
     changes: [
       [
         'new',
@@ -154,7 +154,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-29-citadelle-mfd-1-5',
     date: '2026-12-29',
-    title: msg('Citadelle MFD 1.5 : carte stellaire 3D, routes Quantum et stations 3D'),
+    title: msg('Citadel MFD 1.5 : carte stellaire 3D, routes Quantum et stations 3D'),
     changes: [
       [
         'new',
@@ -248,7 +248,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-23-mfd-gear',
     date: '2026-12-23',
-    title: msg('Citadelle MFD 1.4.0 : ton équipement sous les yeux'),
+    title: msg('Citadel MFD 1.4.0 : ton équipement sous les yeux'),
     changes: [
       [
         'new',
@@ -287,7 +287,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-23-mfd-passphrase',
     date: '2026-12-23',
-    title: msg('Citadelle MFD 1.3.1 : la passphrase retenue'),
+    title: msg('Citadel MFD 1.3.1 : la passphrase retenue'),
     changes: [
       ['fix', msg('L’app de bureau ne redemande plus à son ouverture une passphrase déjà enregistrée.'), { href: '/companion', label: msg('Voir l’app') }],
     ],
@@ -295,7 +295,7 @@ export const CHANGELOG: Release[] = [
   {
     id: '2026-12-23-citadel-mfd',
     date: '2026-12-23',
-    title: msg('L’app de bureau devient Citadelle MFD'),
+    title: msg('L’app de bureau devient Citadel MFD'),
     changes: [
       [
         'new',
@@ -326,9 +326,7 @@ export const CHANGELOG: Release[] = [
       ['new', msg('Deux dispositions de départ, « Tableau à cadrans » et « Pupitre de commandes », et un thème commun à toutes les pages du téléphone.')],
       [
         'better',
-        msg(
-          'Citadelle Compagnon s’appelle désormais Citadelle MFD, et sa page montre l’app sur un moniteur, une tablette, un bandeau tactile et un téléphone.',
-        ),
+        msg('Citadel Compagnon s’appelle désormais Citadel MFD, et sa page montre l’app sur un moniteur, une tablette, un bandeau tactile et un téléphone.'),
       ],
     ],
   },
@@ -496,13 +494,13 @@ export const CHANGELOG: Release[] = [
         msg(
           'Écrans en plus : un bandeau tactile comme le Xeneon Edge, un deuxième moniteur ou un petit écran reçoit sa propre disposition, affichée en même temps que l’overlay.',
         ),
-        { href: '/companion#ecrans', label: msg('Citadelle Compagnon') },
+        { href: '/companion#ecrans', label: msg('Citadel Compagnon') },
       ],
       ['new', msg('Configurations : garde une disposition sous un nom et recharge-la sur l’overlay ou sur n’importe quel écran, adaptée à sa forme.')],
       ['better', msg('Une échelle pour tout l’écran, et une taille par élément qui va maintenant de 50 à 200 %.')],
       [
         'better',
-        msg('La page Citadelle Compagnon montre l’app selon ta façon de jouer : en vol, en combat, en stream, sur un bandeau tactile ou un deuxième écran.'),
+        msg('La page Citadel Compagnon montre l’app selon ta façon de jouer : en vol, en combat, en stream, sur un bandeau tactile ou un deuxième écran.'),
         { href: '/companion', label: msg('Voir la page') },
       ],
     ],
@@ -517,7 +515,7 @@ export const CHANGELOG: Release[] = [
         msg(
           'Overlay « Écran entier » : une grille couvre tout ton écran, et chaque instrument se pose où tu veux, à la taille que tu veux. Par-dessus le jeu, les clics le traversent.',
         ),
-        { href: '/companion', label: msg('Citadelle Compagnon') },
+        { href: '/companion', label: msg('Citadel Compagnon') },
       ],
       ['new', msg('Il s’arrange dans l’app sur une copie fidèle de ton écran, ou directement par-dessus le jeu avec « Modifier sur l’écran ».')],
       [
@@ -701,7 +699,7 @@ export const CHANGELOG: Release[] = [
       [
         'better',
         msg(
-          'La page Citadelle Compagnon refaite : l’app sur tes trois écrans en un coup d’œil, un tableau de démonstration qui se recompose sous tes yeux, et des captures de la version 0.8.',
+          'La page Citadel Compagnon refaite : l’app sur tes trois écrans en un coup d’œil, un tableau de démonstration qui se recompose sous tes yeux, et des captures de la version 0.8.',
         ),
       ],
     ],
@@ -743,7 +741,7 @@ export const CHANGELOG: Release[] = [
       [
         'new',
         msg(
-          'Une page explique la télémétrie du jeu dans Citadelle : ce qu’elle donne en LIVE 4.10 et en 5.0, une feuille de réglage qui écrit les étapes pour ton PC, chaque donnée et le dépannage.',
+          'Une page explique la télémétrie du jeu dans Citadel : ce qu’elle donne en LIVE 4.10 et en 5.0, une feuille de réglage qui écrit les étapes pour ton PC, chaque donnée et le dépannage.',
         ),
       ],
       [
@@ -968,7 +966,7 @@ export const CHANGELOG: Release[] = [
       [
         'new',
         msg(
-          'Citadelle Compagnon, l’app de bureau pour Windows et Linux, est ouverte à tous : aide aux contrats dans le jeu, contrats en direct, journal de bord, plans et overlay. Sa page présente l’app en images, avec ses téléchargements et son guide d’installation.',
+          'Citadel Compagnon, l’app de bureau pour Windows et Linux, est ouverte à tous : aide aux contrats dans le jeu, contrats en direct, journal de bord, plans et overlay. Sa page présente l’app en images, avec ses téléchargements et son guide d’installation.',
         ),
       ],
     ],
@@ -2208,6 +2206,6 @@ export function mfdChangelog(): Release[] {
 }
 
 export function releaseVersion(title: string): string | null {
-  const m = title.match(/(?:Citadelle MFD|App de bureau)\s+(\d+\.\d+(?:\.\d+)?)/i)
+  const m = title.match(/(?:Citadel MFD|App de bureau)\s+(\d+\.\d+(?:\.\d+)?)/i)
   return m ? m[1] : null
 }

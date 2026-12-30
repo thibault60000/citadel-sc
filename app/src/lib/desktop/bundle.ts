@@ -16,7 +16,7 @@ import {
   type DesktopPlace,
   type DesktopShip,
   type Kind,
-} from 'citadelle-app/core/lib/pack'
+} from 'citadel-app/core/lib/pack'
 
 // on foot or in a ship first, else the activity
 function mode(m: Mission): string | null {

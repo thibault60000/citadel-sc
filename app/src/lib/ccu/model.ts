@@ -111,7 +111,7 @@ interface Estimate {
 }
 
 // listed price of the new ship minus the value of `from`
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function stepEstimate(from: string, step: { slug: string; warbond: boolean }, p: Prices): Estimate {
   const a = worth(from, p)
   const b = worth(step.slug, p)

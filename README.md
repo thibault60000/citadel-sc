@@ -1,4 +1,4 @@
-# La Citadelle
+# Citadel SC
 
 A companion site for SC in French, English, German, Spanish and Italian: ships, components, gear, trading, mining, the
 star map, contracts, events and guides. Live at https://www.citadelsc.com. It is an unofficial fan site (see
@@ -8,8 +8,8 @@ This repository holds the code of the site (`app/`, Next.js), without a few part
 not here: there is only a tiny set of fake data (`app/mocks/`), just enough to run the site and its tests. Models and
 pictures taken from the game are not included either: those places stay empty or show a placeholder.
 
-The desktop app has its own repository, [citadelle-app](https://github.com/thibault60000/citadelle-app) (MIT). The site
-draws the same instruments as the app, through the `citadelle-app` npm dependency (see `CONTRIBUTING.md`).
+The desktop app has its own repository, [citadel-app](https://github.com/thibault60000/citadel-app) (MIT). The site
+draws the same instruments as the app, through the `citadel-app` npm dependency (see `CONTRIBUTING.md`).
 
 ## License
 
@@ -28,7 +28,7 @@ npm run check     # types, lint, formatting, dead code, tests
 npm run build
 ```
 
-Set `CITADELLE_DATA_DIR=<folder>` to read another data folder of the same shape (`app/src/lib/data-dir.ts`).
+Set `CITADEL_DATA_DIR=<folder>` to read another data folder of the same shape (`app/src/lib/data-dir.ts`).
 
 ## Where things are
 

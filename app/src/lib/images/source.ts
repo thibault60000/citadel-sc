@@ -6,7 +6,7 @@ import { IMAGE_WIDTHS } from './key'
 import { readGraded, readSized, saveGraded, saveSized, storing } from './store'
 
 // some image hosts refuse clients with no way to reach their author
-const UA = 'LaCitadelle/0.3 (+https://www.citadelsc.com; fan site)'
+const UA = 'CitadelSC/0.3 (+https://www.citadelsc.com; fan site)'
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 

@@ -18,7 +18,7 @@ metadata) ships with its translation in the other four languages:
    rest.
 
 Exceptions: the private pages, and the texts `i18n:extract` skips. The instruments shared with the desktop app carry
-their own translations in the `citadelle-app` package: fix them there, not in the site's catalogs.
+their own translations in the `citadel-app` package: fix them there, not in the site's catalogs.
 
 ## Release notes
 
@@ -39,8 +39,8 @@ cut text, broken images and French left in another language (`qa-report.md`).
 
 ## Shared instruments
 
-The site takes the instruments of the desktop app from the `citadelle-app` dependency in `app/package.json`, pinned to a
-commit of https://github.com/thibault60000/citadelle-app. To update it, change the commit SHA in that URL and run
+The site takes the instruments of the desktop app from the `citadel-app` dependency in `app/package.json`, pinned to a
+commit of https://github.com/thibault60000/citadel-app. To update it, change the commit SHA in that URL and run
 `npm install` in `app/`.
 
 ## Data

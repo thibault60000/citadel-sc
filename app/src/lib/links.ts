@@ -44,7 +44,7 @@ let built: Index | null = null
 const index = () => (built ??= build())
 
 // every name a place or world goes by -> its page, built from the site's star map or the one a fetch script writes
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function placeIndex(map: Pick<StarmapFile, 'bodies' | 'places'>): (name: string | null | undefined, system?: string | null) => PlaceRef | null {
   // places and worlds can share a key ("Nyx Gateway" exists in two systems), so keep every candidate
   const places = new Map<string, PlaceRef[]>()

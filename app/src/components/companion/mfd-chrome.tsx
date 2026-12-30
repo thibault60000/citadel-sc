@@ -37,7 +37,7 @@ export function MfdHeader({ version, downloadHref, os }: { version: string | nul
         <a href="#top" className="mfd-brand">
           <Icon name="i-logo" size={24} className="mfd-brand-ico" />
           <span className="mfd-brand-name">
-            {t('Citadelle MFD')}
+            {t('Citadel MFD')}
             {version && <em>v{version}</em>}
           </span>
         </a>
@@ -70,7 +70,7 @@ export function MfdHeader({ version, downloadHref, os }: { version: string | nul
           </div>
 
           <a className="mfd-site-link" href={mainSiteHref} rel="noopener">
-            {t('La Citadelle')} <span aria-hidden="true">↗</span>
+            {t('Citadel')} <span aria-hidden="true">↗</span>
           </a>
 
           {downloadHref ? (
@@ -100,7 +100,7 @@ export function MfdFooter({ version }: { version: string | null }) {
       <div className="mfd-wrap mfd-ft-in">
         <div className="mfd-ft-brand">
           <Icon name="i-logo" size={20} />
-          <strong>{t('Citadelle MFD')}</strong>
+          <strong>{t('Citadel MFD')}</strong>
           {version && <span className="mfd-ft-ver">v{version}</span>}
           <span className="mfd-ft-sep" aria-hidden="true">
             ·
@@ -112,7 +112,7 @@ export function MfdFooter({ version }: { version: string | null }) {
           <a href={telemetryHref}>{t('Le guide de la télémétrie')}</a>
           <a href="#install">{t('Empreintes SHA-256')}</a>
           <a href={mainSiteHref} rel="noopener">
-            {t('Encyclopédie La Citadelle')} ↗
+            {t('Encyclopédie Citadel')} ↗
           </a>
         </div>
       </div>

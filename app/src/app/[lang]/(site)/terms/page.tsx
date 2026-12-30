@@ -7,7 +7,7 @@ import { staticMeta } from '@/lib/static-meta'
 export const generateMetadata = staticMeta(() => ({
   title: t('Conditions d’utilisation'),
   description: t(
-    'Les règles d’usage de La Citadelle : un site gratuit et non officiel, des informations données à titre indicatif, et ce que chacun peut en faire.',
+    'Les règles d’usage de Citadel : un site gratuit et non officiel, des informations données à titre indicatif, et ce que chacun peut en faire.',
   ),
   path: '/terms',
 }))
@@ -19,12 +19,12 @@ export default async function TermsPage() {
       path="/terms"
       eyebrow={t('Informations légales')}
       title={t('Conditions d’utilisation')}
-      lead={t('En utilisant La Citadelle, tu acceptes ces quelques règles. Elles sont courtes et pensées pour un site de joueurs.')}
+      lead={t('En utilisant Citadel, tu acceptes ces quelques règles. Elles sont courtes et pensées pour un site de joueurs.')}
     >
       <LegalSection title={t('Le service')}>
         <p>
           {t(
-            'La Citadelle est un compagnon de jeu gratuit pour SC : fiches de vaisseaux et d’équipement, prix, routes, guides, outils personnels (flotte, panier, minuteurs, calculateurs, tableau de bord). Il s’utilise sans compte : un compte facultatif, avec Discord, garde tes données sur tous tes appareils. C’est un site de fans, sans lien avec l’éditeur du jeu.',
+            'Citadel est un compagnon de jeu gratuit pour SC : fiches de vaisseaux et d’équipement, prix, routes, guides, outils personnels (flotte, panier, minuteurs, calculateurs, tableau de bord). Il s’utilise sans compte : un compte facultatif, avec Discord, garde tes données sur tous tes appareils. C’est un site de fans, sans lien avec l’éditeur du jeu.',
           )}
         </p>
       </LegalSection>
@@ -58,7 +58,7 @@ export default async function TermsPage() {
               'Le compte est facultatif et gratuit. Il se crée en te connectant avec Discord, et tu dois respecter les règles de Discord, notamment son âge minimum.',
             )}
           </li>
-          <li>{t('Tu es responsable de ton accès à Discord : La Citadelle ne connaît ni ton mot de passe ni tes messages.')}</li>
+          <li>{t('Tu es responsable de ton accès à Discord : Citadel ne connaît ni ton mot de passe ni tes messages.')}</li>
           <li>{t('Tu peux supprimer ton compte quand tu veux, depuis « Mon compte » : ses données en ligne sont alors effacées.')}</li>
           <li>
             {t(

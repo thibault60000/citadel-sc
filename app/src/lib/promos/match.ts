@@ -11,7 +11,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 // the store puts the insurance length in some names, upgrades included ("Galaxy - 10 Year",
 // "600i Touring Upgrade - 10 Year" -> "Galaxy", "600i Touring")
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export const storeShipName = (name: string) =>
   name
     .trim()

@@ -1,5 +1,5 @@
 // minimal service worker: makes the site installable and keeps the home page for offline starts
-const CACHE = 'citadelle-v2'
+const CACHE = 'citadel-v2'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add('/')).catch(() => null))

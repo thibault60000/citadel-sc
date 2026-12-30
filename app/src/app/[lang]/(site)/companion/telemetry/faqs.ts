@@ -37,14 +37,14 @@ export const FAQS: [string, string][] = [
   [
     msg('Peut-on utiliser un Raspberry Pi (Linux ARM64) comme écran MFD dédié ?'),
     msg(
-      'Oui, sans même installer l’app sur le Raspberry Pi : lance Citadelle MFD sur ton PC de jeu, active l’écran réseau (Téléphone / Tablette) et ouvre simplement l’adresse locale dans Chromium en plein écran (mode kiosque) sur le Raspberry Pi. Le rendu se fait côté Raspberry Pi, sans charger le PC de jeu. Une AppImage Linux ARM64 native n’est pas encore packagée.',
+      'Oui, sans même installer l’app sur le Raspberry Pi : lance Citadel MFD sur ton PC de jeu, active l’écran réseau (Téléphone / Tablette) et ouvre simplement l’adresse locale dans Chromium en plein écran (mode kiosque) sur le Raspberry Pi. Le rendu se fait côté Raspberry Pi, sans charger le PC de jeu. Une AppImage Linux ARM64 native n’est pas encore packagée.',
     ),
   ],
   [msg('Je peux régler le port ?'), msg('Celui du jeu se règle dans son user.cfg (2942 par défaut) ; l’app le lit tout seul dans Game.log.')],
   [
     msg('À quoi sert la passphrase ?'),
     msg(
-      'Le jeu ne répond qu’aux apps qui la connaissent. Copie-la dans ses options (FOIP, Game Telemetry Passphrase) et colle-la dans Citadelle, qui la garde sur ton PC et ne l’envoie qu’au jeu. En la régénérant, tu déconnectes toutes les apps d’un coup.',
+      'Le jeu ne répond qu’aux apps qui la connaissent. Copie-la dans ses options (FOIP, Game Telemetry Passphrase) et colle-la dans Citadel, qui la garde sur ton PC et ne l’envoie qu’au jeu. En la régénérant, tu déconnectes toutes les apps d’un coup.',
     ),
   ],
   [

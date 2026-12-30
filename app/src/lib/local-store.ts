@@ -33,7 +33,7 @@ export function localStore<T>(key: string, empty: T, clean: (v: unknown) => T, m
     }
     listeners.forEach((l) => l())
     // the account's sync (src/lib/account/sync.ts) saves a few seconds after a change
-    window.dispatchEvent(new Event('citadelle:write'))
+    window.dispatchEvent(new Event('citadel:write'))
   }
   const subscribe = (l: () => void) => {
     listeners.add(l)

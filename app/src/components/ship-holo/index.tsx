@@ -78,7 +78,7 @@ export function ShipHolo({
   // the dimension labels, measured on the model once it is in
   const [dimText, setDimText] = useState<string[]>([])
   const [shared, setShared] = useState(false)
-  const [look, setLook] = useState<Look>('citadelle')
+  const [look, setLook] = useState<Look>('citadel')
   // paint in the « Peinture » look; null for the factory livery
   const [paint, setPaint] = useState<string | null>(null)
   const [skinLoad, setSkinLoad] = useState<SkinLoad>({ state: 'idle' })
@@ -292,7 +292,7 @@ export function ShipHolo({
                     {mode === '3d' ? (
                       <div className="holo-looks" role="group" aria-label={t('Rendu')}>
                         {(
-                          [['hull', 'Coque'], ['holo', 'Hologramme'], ['citadelle', 'Citadelle'], ...(skins ? ([['paint', 'Peinture']] as const) : [])] as const
+                          [['hull', 'Coque'], ['holo', 'Hologramme'], ['citadel', 'Citadel'], ...(skins ? ([['paint', 'Peinture']] as const) : [])] as const
                         ).map(([l, label]) => (
                           <button
                             key={l}
@@ -308,7 +308,7 @@ export function ShipHolo({
                                 }
                               : {})}
                           >
-                            {l === 'citadelle' ? label : t(label)}
+                            {l === 'citadel' ? label : t(label)}
                           </button>
                         ))}
                       </div>

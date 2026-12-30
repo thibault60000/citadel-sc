@@ -8,7 +8,7 @@ import { FONTS, LOGO } from './lib/hangar-og'
 type Copy = { kicker: string; lead: string; tags: string[] }
 type Lang = 'fr' | 'en' | 'de' | 'es' | 'it'
 
-const BY: Record<Lang, string> = { fr: 'par La Citadelle', en: 'by Citadel', de: 'von Citadel', es: 'por Citadel', it: 'da Citadel' }
+const BY: Record<Lang, string> = { fr: 'par Citadel', en: 'by Citadel', de: 'von Citadel', es: 'por Citadel', it: 'da Citadel' }
 
 const CITADLE: Record<Lang, Copy> = {
   fr: {

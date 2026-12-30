@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   await initLang()
   return {
     title: t('Mon tableau de bord'),
-    description: t('Ton tableau de bord Star Citizen : les blocs de La Citadelle qui te servent, disposés comme tu veux.'),
+    description: t('Ton tableau de bord Star Citizen : les blocs de Citadel qui te servent, disposés comme tu veux.'),
     robots: { index: false, follow: false },
   }
 }

@@ -52,7 +52,7 @@ export function SiteFooter() {
           <b>{t('App de bureau')}</b>
           <p>
             {t(
-              'Citadelle MFD pour Windows et Linux : ton vaisseau en direct, en widgets et en 3D, par-dessus le jeu et sur jusqu’à 4 écrans en plus, et la recherche du site.',
+              'Citadel MFD pour Windows et Linux : ton vaisseau en direct, en widgets et en 3D, par-dessus le jeu et sur jusqu’à 4 écrans en plus, et la recherche du site.',
             )}{' '}
             <TelemetryLink from="footer">{t('Le guide de la télémétrie')} →</TelemetryLink>
           </p>
@@ -79,7 +79,7 @@ export function SiteFooter() {
       </div>
       <div className="wrap ftr-inner">
         <span>
-          {t('La Citadelle — compagnon de jeu non officiel, fait par des fans, sans lien avec l’éditeur du jeu.')}
+          {t('Citadel — compagnon de jeu non officiel, fait par des fans, sans lien avec l’éditeur du jeu.')}
           {/* analytics disclosure (src/lib/analytics), shown to every visitor */}
           <small className="ftr-privacy">{t('Mesure d’audience sans cookie ni profil, données hébergées en Europe.')}</small>
         </span>

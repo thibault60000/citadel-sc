@@ -20,7 +20,7 @@ export function SiteGuard({ notes }: { notes: { style: string; texte: string }[]
       const text = document.getSelection()?.toString() ?? ''
       if (text.length < 280 || !e.clipboardData) return
       const url = `${location.origin}${location.pathname}`
-      e.clipboardData.setData('text/plain', `${text}\n\n${t('— Source : La Citadelle, {url}. Reproduction et réutilisation interdites sans accord.', { url })}`)
+      e.clipboardData.setData('text/plain', `${text}\n\n${t('— Source : Citadel, {url}. Reproduction et réutilisation interdites sans accord.', { url })}`)
       e.preventDefault()
     }
     document.addEventListener('contextmenu', block)

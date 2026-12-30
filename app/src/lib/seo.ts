@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import { LANGS, LANG_INFO, localePath, siteName, type Lang } from '@/i18n/config'
 import { currentLang } from '@/i18n/runtime'
 
-// the French name; siteName(lang) for the name in a language ("Citadel" outside French)
+// the name in French; siteName(lang) for the other languages
 export const SITE_NAME = siteName('fr')
 // canonical host, override it with NEXT_PUBLIC_SITE_URL once a custom domain is set
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.citadelsc.com').replace(/\/$/, '')
 
 // share pictures (public/og/<name>-<lang>.png, scripts/og-images.ts and games-og.ts). Apps (Discord, WhatsApp,
 // Facebook, X…) cache a picture for weeks under the same url, so bump OG_VERSION whenever one is redrawn
-const OG_VERSION = 2
+const OG_VERSION = 3
 type ShareName = 'site' | 'citadle' | 'echo' | 'fragment'
 export const shareImage = (name: ShareName, lang: Lang, alt: string) => ({
   url: `/og/${name}-${lang}.png?v=${OG_VERSION}`,

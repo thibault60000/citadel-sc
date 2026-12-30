@@ -52,7 +52,7 @@ const accountsOpen =
 
 const nextConfig: NextConfig = {
   // the instruments shared with the desktop app, published as TypeScript
-  transpilePackages: ['citadelle-app'],
+  transpilePackages: ['citadel-app'],
   env: { NEXT_PUBLIC_ACCOUNTS: accountsOpen ? '1' : '' },
   // the docker image: one folder with the server and what it reads, no node_modules to install
   ...(process.env.STANDALONE ? { output: 'standalone' as const } : {}),

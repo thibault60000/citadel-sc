@@ -8,7 +8,7 @@ import { Breadcrumbs, JsonLd } from '@/components/json-ld'
 import { DeviceStage, ThemeStage } from '@/components/companion/devices'
 import { FeatureHighlights } from '@/components/companion/highlights'
 import { ArrivalShowcase } from '@/components/companion/arrival'
-import { arrivalCard } from 'citadelle-app/core/lib/arrival'
+import { arrivalCard } from 'citadel-app/core/lib/arrival'
 import { desktopPlaces, desktopShip } from '@/lib/desktop/bundle'
 import { starPlace } from '@/lib/data'
 import { setup, type Os, type Setup } from '@/lib/desktop/setup'
@@ -28,7 +28,7 @@ import '@/styles/companion-home.css'
 export const dynamic = 'force-dynamic'
 
 export const generateMetadata = staticMeta(() => ({
-  title: t('Citadelle MFD : la télémétrie de SC en direct, sur tous tes écrans'),
+  title: t('Citadel MFD : la télémétrie de SC en direct, sur tous tes écrans'),
   description: DESCRIPTION(),
   path: '/companion',
 }))
@@ -55,7 +55,7 @@ export default async function CompanionPage() {
   const mainOs: Os = sets[first] ? first : second
   const otherOs: Os = mainOs === 'windows' ? 'linux' : 'windows'
   const other = main ? sets[otherOs] : null
-  const appName = t('Citadelle MFD')
+  const appName = t('Citadel MFD')
   const ship = desktopShip(DEMO_SHIP)
   const port = desktopPlaces().find((p) => p.slug === ARRIVAL)
 
@@ -84,7 +84,7 @@ export default async function CompanionPage() {
           ].join(', '),
           subjectOf: {
             '@type': 'TechArticle',
-            name: t('La télémétrie de SC dans Citadelle : le guide'),
+            name: t('La télémétrie de SC dans Citadel : le guide'),
             url: `${SITE_URL}${localePath(lang, '/companion/telemetry')}`,
           },
         }}
@@ -281,7 +281,7 @@ export default async function CompanionPage() {
 
       <section className="section cmp-end">
         <div>
-          <h2>{t('Ta prochaine session, avec Citadelle MFD')}</h2>
+          <h2>{t('Ta prochaine session, avec Citadel MFD')}</h2>
           <p>{t('Gratuite, sans compte, Windows et Linux, faite par des joueurs.')}</p>
         </div>
         <div className="cmp-cta">

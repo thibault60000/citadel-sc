@@ -1,10 +1,10 @@
-# La Citadelle: the Hangar visual direction
+# Citadel SC: the Hangar visual direction
 
 The look of the site: colors, type, shapes, navigation. `DESIGN-SYSTEM.md` covers the components and page patterns,
 `theme-light.md` the light theme. The token values live in `app/src/app/[lang]/globals.css` (`:root`); if this file and
 the CSS disagree, the CSS wins.
 
-Reference mockups: the design canvas « La Citadelle — pistes de DA », pages « Hangar v2 », « Vraies données »,
+Reference mockups: the design canvas, pages « Hangar v2 », « Vraies données »,
 « Accueil réel » and « Navigation mobile ».
 
 ## 1. The five rules

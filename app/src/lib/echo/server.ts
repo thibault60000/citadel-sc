@@ -80,7 +80,7 @@ const forget = () => {
   days.clear()
   clips.clear()
 }
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export const resetBank = () => {
   bank = null
   forget()

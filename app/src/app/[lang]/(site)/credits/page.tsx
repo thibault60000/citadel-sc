@@ -9,7 +9,7 @@ import { PageHead } from '@/components/page-head'
 export const generateMetadata = staticMeta(() => ({
   title: t('Remerciements, sources et méthode'),
   description: t(
-    'Les sites sur lesquels La Citadelle s’appuie, d’où viennent les photos des vaisseaux, comment on vérifie les données, et merci à celles et ceux qui font vivre le projet.',
+    'Les sites sur lesquels Citadel s’appuie, d’où viennent les photos des vaisseaux, comment on vérifie les données, et merci à celles et ceux qui font vivre le projet.',
   ),
   path: '/credits',
 }))
@@ -129,7 +129,7 @@ export default async function ThanksPage() {
       <PageHead eyebrow={t('Merci')} title={t('Remerciements')}>
         <p>
           {t(
-            'La Citadelle est un projet de fans, gratuit et non officiel. On essaie simplement de rester le plus à jour possible, en s’appuyant sur plus de dix ans d’expérience de jeu, sur la communauté, sur les outils et les communications officielles, et sur une belle équipe de développeurs talentueux, passionnés par le jeu comme par le développement web.',
+            'Citadel est un projet de fans, gratuit et non officiel. On essaie simplement de rester le plus à jour possible, en s’appuyant sur plus de dix ans d’expérience de jeu, sur la communauté, sur les outils et les communications officielles, et sur une belle équipe de développeurs talentueux, passionnés par le jeu comme par le développement web.',
           )}
         </p>
       </PageHead>

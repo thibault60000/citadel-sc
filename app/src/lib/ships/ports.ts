@@ -140,7 +140,7 @@ const BLAND = /^(turret|remote turret|manned turret|missile rack|<= placeholder 
 
 // the mount of a port from its chain: the kind is read on the whole chain (a gimbal inside a manned turret is a
 // manned turret), the name on the closest mount that has one
-/** @public used by the data repo (la-citadelle-donnees) */
+/** @public used by the data repo */
 export function mountOf(chain: PortMount[]): Omit<SlotMount, 'n'> | null {
   if (!chain.length) return null
   const inner = chain[chain.length - 1]

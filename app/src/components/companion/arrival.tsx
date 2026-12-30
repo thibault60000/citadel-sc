@@ -4,13 +4,13 @@
 // (components/cockpit/Arrival.tsx), and the choices the app's settings give. It plays again and again while on screen;
 // with less motion asked for, the station and its title just stay there
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrivalTitle, type ArrivalShow } from 'citadelle-app/core/components/cockpit/Arrival'
-import { THEMES } from 'citadelle-app/core/components/cockpit/themes'
+import { ArrivalTitle, type ArrivalShow } from 'citadel-app/core/components/cockpit/Arrival'
+import { THEMES } from 'citadel-app/core/components/cockpit/themes'
 import { Icon } from '@/components/icon'
 import { Pic } from '@/components/pic'
 import { useT } from '@/i18n/client'
 import { useInstrumentT } from './instrument-text'
-import type { Skin } from 'citadelle-app/core/lib/board'
+import type { Skin } from 'citadel-app/core/lib/board'
 import {
   APPROACH_MS,
   ARRIVAL_AT,
@@ -20,10 +20,10 @@ import {
   type ArrivalCard,
   type ArrivalColor,
   type ArrivalPrefs,
-} from 'citadelle-app/core/lib/arrival'
+} from 'citadel-app/core/lib/arrival'
 
 import '@/styles/cockpit-fonts.css'
-import 'citadelle-app/core/styles/cockpit/index.css'
+import 'citadel-app/core/styles/cockpit/index.css'
 import '@/styles/companion-arrival.css'
 
 const JUMP_MS = 2600

@@ -9,7 +9,7 @@ import '@/styles/companion-band.css'
 
 export function CompanionBand() {
   return (
-    <aside className="cmpb" aria-label={t('Citadelle MFD')}>
+    <aside className="cmpb" aria-label={t('Citadel MFD')}>
       <Link className="cmpb-shot" href="/companion" tabIndex={-1} aria-hidden="true">
         <Cockpit ship={null} t0={18}>
           <LiveScreen kind="display" w={1600} h={450} light />
@@ -17,7 +17,7 @@ export function CompanionBand() {
       </Link>
       <div className="cmpb-text">
         <p className="eyebrow">{t('La télémétrie officielle de SC · App de bureau Windows et Linux')}</p>
-        <p className="cmpb-title">{t('Citadelle MFD')}</p>
+        <p className="cmpb-title">{t('Citadel MFD')}</p>
         <p className="cmpb-lead">
           {t('Ton vaisseau en direct, en widgets et en 3D, par-dessus le jeu et sur jusqu’à 4 écrans en plus. Gratuite, sans compte.')}
         </p>
