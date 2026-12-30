@@ -1,0 +1,165 @@
+{
+  "build": "12913470",
+  "note": "Les données factices gardent la forme des vraies données, pas leur contenu.",
+  "editions": [
+    {
+      "className": "DRAK_Vulture_Teach",
+      "base": "DRAK_Vulture",
+      "nameEn": "Drake Vulture Teach's Special",
+      "components": [
+        {
+          "type": "Générateurs",
+          "items": [
+            {
+              "name": "Fortitude",
+              "size": 1,
+              "grade": "C",
+              "class": "Industriel",
+              "uuid": "a1108d40-080d-4087-b5e2-5030336ee180",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "Refroidisseurs",
+          "items": [
+            {
+              "name": "Thermax",
+              "size": 1,
+              "grade": "C",
+              "class": "Industriel",
+              "uuid": "bba050c3-1348-45a8-91c6-73e4ecf5082f",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "utility": [
+        {
+          "name": "Baler Salvage Head",
+          "size": 2,
+          "grade": "A",
+          "class": null,
+          "count": 2,
+          "uuid": "f8aabcb1-83b9-4b08-8846-acc77082cd4d",
+          "need": ["salvageMount"]
+        },
+        {
+          "name": "Cinch Scraper Module",
+          "size": 1,
+          "grade": "A",
+          "class": null,
+          "count": 2,
+          "uuid": "81d7c828-42b2-46e8-b2e3-6798bdc32c23",
+          "need": ["salvageMount"]
+        }
+      ],
+      "shield": {
+        "hp": 3780,
+        "regen": 503.56,
+        "full": 7
+      },
+      "power": {
+        "gen": 18,
+        "systems": {
+          "FlightController": 4,
+          "WeaponGun": 1,
+          "Radar": 3,
+          "SalvageHead": 2,
+          "Shield": 6,
+          "Cooler": 6,
+          "LifeSupportGenerator": 1
+        },
+        "scm": 25.3,
+        "nav": 17.2
+      },
+      "quantum": {
+        "speed": 243400020,
+        "range": 163984572470,
+        "spool": 4.9,
+        "fuel": 0.8
+      },
+      "signature": {
+        "ir": 7030,
+        "em": 47960,
+        "emIdle": 25050
+      },
+      "mass": 183530
+    },
+    {
+      "className": "DRAK_Golem_Teach",
+      "base": "DRAK_Golem",
+      "nameEn": "Drake Golem Teach's Special",
+      "components": [
+        {
+          "type": "Générateurs",
+          "items": [
+            {
+              "name": "Endurance",
+              "size": 1,
+              "grade": "B",
+              "class": "Industriel",
+              "uuid": "49d355d9-b5a5-454a-a6e8-dedb4bdffa02",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "type": "Refroidisseurs",
+          "items": [
+            {
+              "name": "Thermax",
+              "size": 1,
+              "grade": "C",
+              "class": "Industriel",
+              "uuid": "bba050c3-1348-45a8-91c6-73e4ecf5082f",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "utility": [
+        {
+          "name": "Pitman Mining Laser",
+          "size": 1,
+          "grade": "A",
+          "class": null,
+          "count": 1,
+          "uuid": "5a704f96-c339-43e7-b918-7fc9957673ed",
+          "need": ["miningMount"]
+        }
+      ],
+      "shield": {
+        "hp": 2200,
+        "regen": 370,
+        "full": 5
+      },
+      "power": {
+        "gen": 15,
+        "systems": {
+          "Radar": 3,
+          "Cooler": 3,
+          "Shield": 3,
+          "LifeSupportGenerator": 1,
+          "FlightController": 4,
+          "WeaponMining": 1,
+          "WeaponGun": 0.8
+        },
+        "scm": 14,
+        "nav": 13.8
+      },
+      "quantum": {
+        "speed": 240568720,
+        "range": 141946919520,
+        "spool": 4.4,
+        "fuel": 1
+      },
+      "signature": {
+        "ir": 6110,
+        "em": 37350,
+        "emIdle": 14650
+      },
+      "mass": 81540
+    }
+  ]
+}

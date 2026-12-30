@@ -1,0 +1,88 @@
+/* the player's organisations at a glance (components/orgs/my-orgs.tsx): dashboard block and account page */
+.my-orgs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.my-org {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel-hi);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.my-org:hover {
+  border-color: var(--cyan);
+}
+.my-org-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  clip-path: var(--cut-s, var(--cut));
+}
+.my-org-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.my-org-logo b {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--cyan);
+}
+.my-org-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.my-org-body b {
+  font-family: var(--font-display);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.my-org-body small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.my-org-body .my-org-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink);
+}
+.my-org-next svg {
+  flex: none;
+  color: var(--ink-2);
+}
+.my-org-next > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.my-org-next > b {
+  flex: none;
+  font: 600 12.5px var(--font-body);
+}
+.account-orgs {
+  max-width: 720px;
+  margin-top: 16px;
+}
+.account-orgs > h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}

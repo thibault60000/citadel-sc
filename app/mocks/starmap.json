@@ -1,0 +1,181 @@
+{
+  "systems": [
+    {
+      "slug": "stanton",
+      "name": "Stanton",
+      "live": true,
+      "description": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "color": "#f2b84b"
+    },
+    {
+      "slug": "pyro",
+      "name": "Pyro",
+      "live": true,
+      "description": "Les données factices gardent la forme des vraies données, pas leur contenu. Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur.",
+      "color": "#f87171"
+    }
+  ],
+  "bodies": [
+    {
+      "slug": "hurston",
+      "name": "Hurston",
+      "system": "Stanton",
+      "kind": "planet",
+      "parent": null,
+      "description": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+      "image": "https://example.com/mock/96ctr2.webp",
+      "angle": 0,
+      "ring": 1,
+      "ores": [
+        {
+          "slug": "quantainium-raw",
+          "name": "Quantainium",
+          "rarity": "legendary",
+          "methods": ["ship"]
+        },
+        {
+          "slug": "ouratite-raw",
+          "name": "Ouratite",
+          "rarity": "epic",
+          "methods": ["ship"]
+        }
+      ],
+      "aliases": [
+        "Comm Array ST1-61",
+        "HDSF Ishmael",
+        "HDSF-Adlai",
+        "HDSF-Barnabas",
+        "HDSF-Breckinridge",
+        "HDSF-Colfax",
+        "HDSF-Damaris",
+        "HDSF-Elbridge",
+        "HDSF-Hendricks",
+        "HDSF-Hiram",
+        "HDSF-Hobart",
+        "HDSF-Tompkins",
+        "HDSF-Millerand",
+        "HDSF-Rufus",
+        "HDSF-Sherman",
+        "HDSF-Tamar",
+        "HDSF-Zacharias"
+      ]
+    },
+    {
+      "slug": "arial",
+      "name": "Arial",
+      "system": "Stanton",
+      "kind": "moon",
+      "parent": "hurston",
+      "description": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "image": "https://example.com/mock/3hatxz.webp",
+      "angle": -37,
+      "ring": 2,
+      "ores": [
+        {
+          "slug": "quantainium-raw",
+          "name": "Quantainium",
+          "rarity": "legendary",
+          "methods": ["ship"]
+        },
+        {
+          "slug": "ouratite-raw",
+          "name": "Ouratite",
+          "rarity": "epic",
+          "methods": ["ship"]
+        }
+      ],
+      "aliases": ["Comm Array ST1-13"]
+    }
+  ],
+  "places": [
+    {
+      "slug": "area-18",
+      "name": "Area 18",
+      "kind": "city",
+      "system": "Stanton",
+      "body": "arccorp",
+      "where": "ArcCorp",
+      "description": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+      "image": "https://example.com/mock/209b51.webp",
+      "services": {
+        "hab": true,
+        "refinery": false,
+        "cargo": false,
+        "clinic": true,
+        "food": true,
+        "shops": true,
+        "refuel": true,
+        "repair": true,
+        "trade": true,
+        "freight": true,
+        "armistice": true
+      },
+      "pads": [],
+      "claim": "large",
+      "home": true,
+      "shipShop": {
+        "name": "Astro Armada",
+        "ships": [
+          {
+            "slug": "grin-ptv",
+            "name": "Greycat PTV",
+            "price": 27580
+          },
+          {
+            "slug": "cnou-hoverquad",
+            "name": "C.O. HoverQuad",
+            "price": 51010
+          }
+        ]
+      },
+      "rentals": true,
+      "shops": ["Casaba Outlet", "CenterMass", "Cubby Blast", "Dumper's Depot", "ArcCorp", "Kel-To Constores"],
+      "gear": 330,
+      "aliases": ["Riker Memorial Spaceport"]
+    },
+    {
+      "slug": "levski",
+      "name": "Levski",
+      "kind": "city",
+      "system": "Nyx",
+      "body": "delamar",
+      "where": "Delamar",
+      "description": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+      "image": "https://example.com/mock/3ee5tz.webp",
+      "services": {
+        "hab": true,
+        "refinery": true,
+        "cargo": true,
+        "clinic": true,
+        "food": true,
+        "shops": true,
+        "refuel": true,
+        "repair": true,
+        "trade": true,
+        "freight": true,
+        "armistice": true
+      },
+      "pads": [],
+      "claim": "large",
+      "home": true,
+      "shipShop": {
+        "name": "Teach's Ship Shop - Levski",
+        "ships": [
+          {
+            "slug": "grin-ptv",
+            "name": "Greycat PTV",
+            "price": 31760
+          },
+          {
+            "slug": "drak-mule",
+            "name": "Drake Mule",
+            "price": 69390
+          }
+        ]
+      },
+      "rentals": true,
+      "shops": ["Conscientious Objects", "Teach's Ship Shop"],
+      "gear": 180
+    }
+  ]
+}

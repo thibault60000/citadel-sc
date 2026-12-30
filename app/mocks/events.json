@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Festival Rouge",
+    "text": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+    "start": {
+      "month": 1,
+      "day": 25
+    },
+    "end": null,
+    "days": 14,
+    "image": "https://example.com/mock/cytxzj.jpg",
+    "colors": ["#FF3B30", "#D4AF37"],
+    "missionsEvent": null
+  },
+  {
+    "name": "Coramor",
+    "text": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+    "start": {
+      "month": 2,
+      "day": 12
+    },
+    "end": {
+      "month": 2,
+      "day": 23
+    },
+    "days": null,
+    "image": "https://example.com/mock/bkp3al.jpg",
+    "colors": ["#FF0055", "#000000"],
+    "missionsEvent": null
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "ships": {
+    "aegs-avenger-titan": {
+      "sizes": [1, 2, 4],
+      "counts": {
+        "1": 8,
+        "2": 4,
+        "4": 2
+      },
+      "source": "both"
+    },
+    "drak-caterpillar": {
+      "sizes": [1, 2, 4, 8, 16, 24],
+      "counts": {
+        "1": 520,
+        "2": 250,
+        "4": 100,
+        "8": 54,
+        "16": 27,
+        "24": 16
+      },
+      "source": "both"
+    }
+  }
+}

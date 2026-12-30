@@ -1,0 +1,266 @@
+/* Light theme. Dark is the base and the default (globals.css): nothing here applies without <html data-theme="light">,
+   set by src/lib/theme.ts. Reasons and contrasts: design/theme-light.md.
+   Change tokens, not rules. Pictures, 3D scenes and maps stay dark ("islands"). */
+
+/* ---- 1. Islands: what stays dark in the light theme ----
+   Pictures, 3D scenes, holo viewers and maps are screens: they get the dark tokens back, so the text and chips inside
+   look as designed. Mirrors :root (globals.css). */
+/* GEN:islands */
+:root[data-theme='light']
+  :is(
+    .card-media,
+    .showcase,
+    .mg-showcase,
+    .gear-showcase,
+    .gear-media,
+    .hero-bg,
+    .df,
+    .ship-hero,
+    .fs-hero,
+    .past-hero,
+    .sm-sketch-wrap,
+    .rmap-stage,
+    .z3d-stage,
+    .shp-stage,
+    .ore3d-stage,
+    .emi-lab-stage,
+    .kb,
+    .avatar,
+    .past-strip li
+  ) {
+  color-scheme: dark;
+  color: var(--ink);
+  --bg: #12110e;
+  --bg-2: #0b0a08;
+  --panel: #1c1a16;
+  --panel-solid: #1c1a16;
+  --panel-hi: #25221d;
+  --line: rgba(var(--line-rgb), 0.12);
+  --line-2: rgba(var(--line-rgb), 0.24);
+  --ink: #ece6d8;
+  --ink-2: #b3ac9c;
+  --ink-3: #948d7f;
+  --cyan: #f2c230;
+  --cyan-soft: rgba(var(--cyan-rgb), 0.12);
+  --amber: #ee8d45;
+  --amber-soft: rgba(var(--amber-rgb), 0.13);
+  --violet: #a890e8;
+  --green: #74c27a;
+  --blue: #55b4e0;
+  --red: #e5574a;
+  --sand: #d9b98a;
+  --teal: #3fc1b0;
+  --pink: #ec86b0;
+  --slate: #b4c3da;
+  --lime: #c0d65c;
+  --shadow: 0 14px 34px -14px rgba(var(--shadow-rgb), calc(0.7 * var(--shadow-k)));
+  --cyan-rgb: 242, 194, 48;
+  --amber-rgb: 238, 141, 69;
+  --violet-rgb: 168, 144, 232;
+  --green-rgb: 116, 194, 122;
+  --blue-rgb: 85, 180, 224;
+  --red-rgb: 229, 87, 74;
+  --wash-rgb: 255, 255, 255; /* a neutral veil: white on dark, ink on light */
+  --line-rgb: 236, 230, 216;
+  --bg-rgb: 18, 17, 14;
+  --sunk-rgb: 11, 10, 8; /* an inset field or picture well */
+  --shadow-rgb: 0, 0, 0;
+  --panel-rgb: 28, 26, 22; /* the panel's colour, for a gradient or a fill that matches --panel */
+  --float-tint-rgb: 37, 34, 29; /* the start of a floating plate's gradient */
+  --float-rgb: 28, 26, 22; /* a menu, popover or HUD plate floating over the page */
+  --shadow-k: 1; /* how strong a drop shadow reads: every alpha is multiplied by it */
+  --cyan-ink: #f2c230;
+  --amber-ink: #ee8d45;
+  --green-ink: #74c27a;
+  --blue-ink: #55b4e0;
+  --red-ink: #ef7a6f;
+  --violet-ink: #a890e8;
+  --mix-white: #fff;
+  --hue-keep: 100%;
+  --hue-base: #000;
+  --cyan-ink-hi: #f7d774;
+  --amber-ink-hi: #f5b583;
+  --green-ink-hi: #a6dca9;
+  --blue-ink-hi: #95d0ec;
+  --red-ink-hi: #f29a91;
+  --violet-ink-hi: #cbbdf2;
+  /* the pale text colours written in the CSS, at their own value on a dark island */
+  --p-a7f3c4: #a7f3c4;
+  --p-b6f1fa: #b6f1fa;
+  --p-b9c0ff: #b9c0ff;
+  --p-b9f8cf: #b9f8cf;
+  --p-bbf7d0: #bbf7d0;
+  --p-c4a5f5: #c4a5f5;
+  --p-d4c8fe: #d4c8fe;
+  --p-ddd6fe: #ddd6fe;
+  --p-e879f9: #e879f9;
+  --p-f0a26e: #f0a26e;
+  --p-f2a7b8: #f2a7b8;
+  --p-f472b6: #f472b6;
+  --p-f6e3bb: #f6e3bb;
+  --p-f9dc9c: #f9dc9c;
+  --p-fcb4b4: #fcb4b4;
+  --p-fdba74: #fdba74;
+  --p-fde68a: #fde68a;
+  --p-ffc7d3: #ffc7d3;
+}
+/* END:islands */
+
+/* ---- 2. The light theme ---- */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eeebe3;
+  --bg-2: #e4e0d5;
+  --panel: #f7f5f0;
+  --panel-solid: #f7f5f0;
+  --panel-hi: #e4e0d5;
+  --line-rgb: 20, 20, 20;
+  --line: rgba(var(--line-rgb), 0.16);
+  --line-2: rgba(var(--line-rgb), 0.4);
+
+  --ink: #141414;
+  --ink-2: #3e3b35;
+  --ink-3: #5c584f;
+
+  /* flat fills: on paper, actions turn to black ink and yellow is only a button background */
+  --cyan: #e3ad12;
+  --amber: #c9641b;
+  --violet: #7a5bd1;
+  --green: #3f8f46;
+  --blue: #2a7fb0;
+  --red: #c63b2f;
+  --sand: #a87f3a;
+  --teal: #1f9384;
+  --pink: #c95486;
+  --slate: #6a80a3;
+  --lime: #83992a;
+  --cyan-rgb: 227, 173, 18;
+  --amber-rgb: 201, 100, 27;
+  --violet-rgb: 122, 91, 209;
+  --green-rgb: 63, 143, 70;
+  --blue-rgb: 42, 127, 176;
+  --red-rgb: 198, 59, 47;
+  --cyan-soft: rgba(var(--cyan-rgb), 0.16);
+  --amber-soft: rgba(var(--amber-rgb), 0.14);
+
+  /* accents as text (at least 5:1 on --bg): the same dark shade for text and chip text */
+  --cyan-ink: #7a5800;
+  --amber-ink: #8d4210;
+  --green-ink: #2b6a31;
+  --blue-ink: #1d5f86;
+  --red-ink: #a52a20;
+  --violet-ink: #5536a8;
+  --cyan-ink-hi: var(--cyan-ink);
+  --amber-ink-hi: var(--amber-ink);
+  --green-ink-hi: var(--green-ink);
+  --blue-ink-hi: var(--blue-ink);
+  --red-ink-hi: var(--red-ink);
+  --violet-ink-hi: var(--violet-ink);
+
+  --wash-rgb: 20, 20, 20;
+  --bg-rgb: 238, 235, 227;
+  --sunk-rgb: 228, 224, 213;
+  --float-rgb: 247, 245, 240;
+  --panel-rgb: 247, 245, 240;
+  --float-tint-rgb: 238, 235, 227;
+  --surface-rgb: 247, 245, 240;
+  --shadow-rgb: 20, 20, 20;
+  --shadow-k: 0.4;
+  --mix-white: #141414; /* text tinted « hue mixed with white » on dark: mixed with the ink on light */
+  --hue-keep: 36%;
+  --hue-base: #141414;
+  /* the pale text colours written in the CSS (#bbf7d0…): the same hue pulled towards the ink. Generated from the CSS */
+  /* GEN:pale */
+  --p-a7f3c4: #43665c;
+  --p-b6f1fa: #496570;
+  --p-b9c0ff: #4a5372;
+  --p-b9f8cf: #4a6760;
+  --p-bbf7d0: #4a6761;
+  --p-c4a5f5: #4e496e;
+  --p-d4c8fe: #535671;
+  --p-ddd6fe: #575b71;
+  --p-e879f9: #5b3a6f;
+  --p-f0a26e: #5d483d;
+  --p-f2a7b8: #5e4a58;
+  --p-f472b6: #5f3757;
+  --p-f6e3bb: #606059;
+  --p-f9dc9c: #615d4e;
+  --p-fcb4b4: #624f57;
+  --p-fdba74: #625140;
+  --p-fde68a: #626147;
+  --p-ffc7d3: #635662;
+  /* END:pale */
+}
+
+/* yellow only reaches 1.7:1 on paper, so the focus ring turns to ink (WCAG 1.4.11) */
+:root[data-theme='light'] :focus-visible {
+  outline-color: #141414;
+}
+
+/* page background: paper, no gradient */
+:root[data-theme='light'] body {
+  background: var(--bg);
+}
+
+/* ---- 3. What tokens alone cannot fix ---- */
+/* text faded with `opacity`: faded less here, to keep 4.5:1 */
+:root[data-theme='light'] :is(.sf-chips a span, .sm-need-n) {
+  opacity: 0.95;
+}
+/* the live label: a green tint instead of a dark green */
+:root[data-theme='light'] .chip--live {
+  background: rgba(var(--green-rgb), 0.14);
+}
+/* the star map is a screen, dark in both themes, on a solid fill */
+:root[data-theme='light'] .sm-sketch-wrap {
+  background: var(--bg-2);
+}
+
+/* bottom of card pictures: a shorter and lighter fade than in dark */
+:root[data-theme='light'] .card-media::after {
+  background: linear-gradient(0deg, rgba(var(--surface-rgb), 0.6), transparent 32%);
+}
+
+/* floating buttons and the bug button: light pills */
+:root[data-theme='light'] .bug-pill:is(:hover, .is-open) {
+  background: color-mix(in srgb, var(--red) 10%, #fff);
+}
+:root[data-theme='light'] .card-cmp .cmp-toggle.is-in {
+  background: color-mix(in srgb, var(--violet) 14%, #fff);
+}
+
+/* foot of the guide: the card goes on, in light */
+:root[data-theme='light'] .gt-foot {
+  background: rgba(var(--float-rgb), 0.97);
+}
+:root[data-theme='light'] .gt-lang-pills button.is-on b {
+  color: color-mix(in srgb, var(--gt) 45%, var(--ink));
+}
+
+/* the 3D cargo hold: a light scene on paper, the crates keep their colours */
+:root[data-theme='light'] .ch3d-stage {
+  background: var(--panel-hi);
+}
+
+/* active choice of a switch: a shade darker to keep 4.5:1 on its tint */
+:root[data-theme='light'] .mode-switch button.is-on {
+  color: color-mix(in srgb, var(--cyan-ink) 80%, var(--ink));
+}
+
+/* the small print of a ship header sits on the dark of the photo, not on a glass: it keeps its light text */
+:root[data-theme='light'] .ship-hero-body .ship-fine :is(.src-link, .game-version) {
+  background: none;
+  border: 0;
+  color: inherit;
+}
+:root[data-theme='light'] .ship-hero-body .ship-meta-line {
+  --ink-2: #d3ccbd;
+  --ink-3: #a9a293;
+  --cyan-ink: #f2c230;
+}
+
+/* text on a flat colour stays in ink, never in the background colour, which is light on paper */
+:root[data-theme='light'] :is(.sf-count, .sf-pill:hover span, .cart-pin.is-on, .ctd-go, .ctd-sign-go, .rmap-key-stop, .fab.is-bump, .ldr-notches i) {
+  color: #141414;
+}

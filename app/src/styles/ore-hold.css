@@ -1,0 +1,131 @@
+/* the styles of components/ore-hold.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.ore3d {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.ore3d-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.ore3d-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ore3d-total b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--amber-ink);
+}
+
+.ore3d-stage {
+  overflow: hidden;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.ore3d-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ore3d-stage path,
+.ore3d-stage polygon,
+.ore3d-stage ellipse {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+.ore3d-plate {
+  fill: rgba(var(--amber-rgb), 0.06);
+  stroke: rgba(var(--amber-rgb), 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.ore3d-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+}
+
+.ore3d-shell {
+  fill: rgba(var(--float-rgb), 0.9);
+}
+
+.ore3d-surface {
+  fill: var(--amber);
+  stroke: color-mix(in srgb, var(--amber) 45%, #000);
+  stroke-width: 0.6;
+}
+
+.ore3d--fuel .ore3d-surface {
+  fill: var(--blue);
+  stroke: color-mix(in srgb, var(--blue) 45%, #000);
+}
+
+.ore3d-glass {
+  stroke: rgba(var(--line-rgb), 0.45);
+  stroke-width: 1;
+}
+
+.ore3d-hoop {
+  fill: none;
+  stroke: rgba(var(--line-rgb), 0.45);
+  stroke-width: 1.2;
+}
+
+.ore3d-shine {
+  fill: none;
+  stroke: rgba(var(--wash-rgb), 0.28);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ore3d-lid {
+  fill: rgba(var(--line-rgb), 0.06);
+  stroke: rgba(var(--line-rgb), 0.45);
+  stroke-width: 1;
+}
+
+.ore3d-sum {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.ore3d-sum b {
+  color: var(--ink);
+}
+
+/* one ore pod alone, drawn in a card or a showcase: no caption, no frame */
+.ore3d--bare {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.ore3d--bare .ore3d-stage {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.ore3d--bare .ore3d-stage svg {
+  height: 100%;
+}

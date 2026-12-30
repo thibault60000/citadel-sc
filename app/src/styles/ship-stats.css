@@ -1,0 +1,211 @@
+/* the styles of components/ship-stats.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ship page stat blocks: glyph, exact number, and a bar placing it among its kind */
+.sst-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sst {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  border-radius: 0;
+}
+
+.sst-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 2px;
+  border-radius: 0;
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+}
+
+.sst-ico--red {
+  background: rgba(var(--red-rgb), 0.12);
+  color: var(--red-ink);
+}
+
+.sst-ico--amber {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+
+.sst-ico--green {
+  background: rgba(var(--green-rgb), 0.12);
+  color: var(--green-ink);
+}
+
+.sst-ico--violet {
+  background: rgba(var(--violet-rgb), 0.13);
+  color: var(--violet-ink);
+}
+
+.sst-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.sst-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+}
+
+.sst-value {
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.sst-value small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.sst-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.meter-track {
+  height: 5px;
+  border-radius: 0;
+  background: var(--line-2);
+  overflow: hidden;
+}
+
+/* a gauge informs, it is never yellow (design/HANGAR.md §4): ink on the empty line */
+.meter-track i {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: var(--ink-2);
+}
+
+.meter small {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.resist-track {
+  height: 4px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.07);
+  overflow: hidden;
+}
+
+.resist-track i {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: var(--amber);
+}
+
+/* speeds from standstill: cruise, boost, top speed, in the ships' blue; LADDER (ship-stats.tsx) keys them */
+.ladder {
+  position: relative;
+  height: 12px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.04);
+  overflow: hidden;
+}
+
+.ladder i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0;
+}
+
+.ladder-max {
+  background: rgba(var(--blue-rgb), 0.22);
+}
+
+.ladder-boost {
+  background: rgba(var(--blue-rgb), 0.6);
+}
+
+.ladder-scm {
+  background: var(--blue);
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .sst {
+    padding: 10px 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sst-label {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 640px) {
+  .sst-value {
+    font-size: 20px;
+  }
+}
+
+/* Hangar (design/HANGAR.md): the side tiles read like the glance plates — no coloured squares, the glyph in ink,
+   the label in mono, the figure large; the tiles sit on 2px seams */
+.sstats {
+  gap: 2px;
+  background: var(--line);
+  border: 2px solid var(--line);
+}
+.sst {
+  padding: 12px 14px;
+  border: 0;
+  background: var(--panel);
+}
+.sst-ico,
+.sst-ico--red,
+.sst-ico--amber,
+.sst-ico--green,
+.sst-ico--violet {
+  width: auto;
+  height: auto;
+  margin-right: 0;
+  background: none;
+  color: var(--ink-2);
+}
+.sst-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.sst-swatch {
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.sst-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}

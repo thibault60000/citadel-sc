@@ -1,0 +1,31 @@
+{
+  "etag": "W/\"fccc2d8218c198b8d447ef271122cf81d38f5003c8aaad8132b373523840c8fb\"",
+  "ships": [
+    {
+      "className": "AEGS_Avenger_Titan",
+      "makerCode": "AEGS",
+      "name": "Aegis Avenger Titan",
+      "scmSpeed": 230,
+      "maxSpeed": 1550,
+      "width": 15,
+      "length": 20,
+      "height": 6.5,
+      "mass": 50520,
+      "cargo": 8,
+      "crew": 1
+    },
+    {
+      "className": "AEGS_Gladius",
+      "makerCode": "AEGS",
+      "name": "Aegis Gladius",
+      "scmSpeed": 230,
+      "maxSpeed": 1340,
+      "width": 17.5,
+      "length": 21,
+      "height": 5.5,
+      "mass": 43490,
+      "cargo": 0,
+      "crew": 1
+    }
+  ]
+}

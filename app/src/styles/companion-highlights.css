@@ -1,0 +1,227 @@
+/* Curated Best-of Feature Highlights on /companion (components/companion/highlights.tsx) */
+
+.cmf {
+  display: grid;
+  gap: 20px;
+}
+.cmf-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.cmf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  min-width: 0;
+}
+.cmf-card--ground {
+  border-top: 3px solid var(--amber);
+}
+.cmf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 28px;
+}
+.cmf-head h3 {
+  margin: 6px 0 8px;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 900;
+  line-height: 1;
+}
+.cmf-head p:not(.eyebrow) {
+  max-width: 680px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.cmf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmf-tags li {
+  padding: 5px 10px;
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
+  background: rgba(var(--cyan-rgb), 0.08);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.cmf-tags--amber li {
+  border-color: rgba(var(--amber-rgb), 0.45);
+  background: rgba(var(--amber-rgb), 0.1);
+}
+
+.cmf-stage {
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #060b11;
+}
+.cmf-box {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.cmf-stack {
+  display: grid;
+  gap: 12px;
+}
+
+/* ---- Notification & ThreatBanner interactive showcase ---- */
+.cmf-notif-stage {
+  display: grid;
+  gap: 14px;
+}
+.cmf-alert-bar {
+  display: grid;
+  gap: 10px;
+}
+.cmf-alert-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cmf-alert-tabs button {
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 20, 30, 0.9);
+  color: #a4b7ca;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cmf-alert-tabs button.is-on {
+  border-color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.16);
+  color: #fff;
+}
+.cmf-threat-preview {
+  min-height: 46px;
+  padding: 10px 14px;
+}
+.cmf-toasts {
+  display: grid;
+  gap: 10px;
+}
+.cmf-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(var(--cyan-rgb), 0.42);
+  border-left: 3px solid var(--cyan);
+  background: rgba(10, 18, 28, 0.92);
+  color: #eaf2fa;
+}
+.cmf-toast.is-warn {
+  border-color: rgba(var(--amber-rgb), 0.45);
+  border-left-color: var(--amber);
+}
+.cmf-toast.is-danger {
+  border-color: rgba(var(--red-rgb), 0.48);
+  border-left-color: var(--red);
+}
+.cmf-toast > svg {
+  flex: none;
+  color: var(--cyan);
+}
+.cmf-toast.is-warn > svg {
+  color: var(--amber);
+}
+.cmf-toast.is-danger > svg {
+  color: var(--red);
+}
+.cmf-toast-txt {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cmf-toast-txt small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: #8da5bc;
+}
+.cmf-toast-txt b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #f4f8fc;
+}
+.cmf-toast-txt span {
+  display: block;
+  font-size: 12.5px;
+  color: #a4b7c9;
+}
+.cmf-toast-acts {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.cmf-toast-acts button,
+.cmf-toast-done,
+.cmf-toast .is-warn-btn {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 24, 36, 0.9);
+  color: #d7e4f0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cmf-toast-acts .is-yes {
+  border-color: rgba(var(--green-rgb), 0.7);
+  background: rgba(var(--green-rgb), 0.18);
+  color: var(--green);
+}
+.cmf-toast .is-warn-btn {
+  border-color: rgba(var(--amber-rgb), 0.7);
+  background: rgba(var(--amber-rgb), 0.16);
+  color: var(--amber);
+}
+.cmf-toast-done {
+  border-color: rgba(var(--green-rgb), 0.55);
+  color: var(--green);
+}
+
+/* ---- Ground Vehicle 4-widget grid ---- */
+.cmf-ground-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cmf-ground-top {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 960px) {
+  .cmf-pair,
+  .cmf-ground-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .cmf-card {
+    padding: 18px 14px;
+  }
+  .cmf-toast {
+    flex-wrap: wrap;
+  }
+}

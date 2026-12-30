@@ -1,0 +1,45 @@
+/* the confirmation before an erasure (components/confirm-dialog.tsx) */
+.cfd {
+  margin: auto;
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(var(--shadow-rgb), calc(0.8 * var(--shadow-k)));
+}
+.cfd::backdrop {
+  background: rgba(var(--float-rgb), 0.7);
+}
+.cfd[open] {
+  animation: sp-pop 0.18s ease-out;
+}
+.cfd-box {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+}
+.cfd-box h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.cfd-box p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.cfd-act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+.cfd-yes {
+  background: var(--red);
+  border-color: var(--red);
+  color: #12110e;
+}
+.cfd-yes:hover {
+  filter: brightness(1.08);
+}

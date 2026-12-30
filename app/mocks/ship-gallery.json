@@ -1,0 +1,42 @@
+{
+  "aegs-avenger-titan": [
+    {
+      "src": "https://example.com/mock/coiw02.webp",
+      "page": "https://example.com/mock/dciyys",
+      "author": "Weehamster",
+      "authorUrl": "https://example.com/mock/ikkon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "caption": "Avenger Titan in space - Above"
+    },
+    {
+      "src": "https://example.com/mock/d8yp8f.webp",
+      "page": "https://example.com/mock/35jtie",
+      "author": "Weehamster",
+      "authorUrl": "https://example.com/mock/5efhya",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "caption": "Avenger Titan in space - Below"
+    }
+  ],
+  "aegs-gladius": [
+    {
+      "src": "https://example.com/mock/dte32.webp",
+      "page": "https://example.com/mock/7hknzh",
+      "author": "Weehamster",
+      "authorUrl": "https://example.com/mock/cc9jtk",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "caption": "Gladius Invictus BG in space - Isometric"
+    },
+    {
+      "src": "https://example.com/mock/9uo27w.webp",
+      "page": "https://example.com/mock/603mse",
+      "author": "Weehamster",
+      "authorUrl": "https://example.com/mock/bmxze7",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "caption": "Gladius flying in space - Above"
+    }
+  ]
+}

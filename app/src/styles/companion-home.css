@@ -1,0 +1,141 @@
+/* ----------------------------------------------------------------------------------------------------- hero -- */
+.cmh-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px 48px;
+  align-items: end;
+  padding: 36px 0 24px;
+}
+.cmh-hero h1 {
+  margin: 10px 0 0;
+  font-size: clamp(44px, 5.8vw, 88px);
+  font-weight: 900;
+  line-height: 0.92;
+}
+.cmh-hi {
+  color: var(--blue);
+}
+.cmh-lead {
+  max-width: 560px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.cmh-rig {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 24px;
+}
+
+/* --------------------------------------------------------------------------------------------------- steps -- */
+.cmh-step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.cmh-step {
+  position: relative;
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.cmh-step:first-child {
+  border-color: rgba(var(--cyan-rgb), 0.5);
+}
+.cmh-step > svg {
+  color: var(--blue);
+}
+.cmh-step:first-child > svg {
+  color: var(--cyan);
+}
+.cmh-step-n {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  color: var(--ink-3);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.35;
+}
+.cmh-step h3 {
+  margin: 12px 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.cmh-step p {
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.cmh-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.cmh-path span {
+  padding: 4px 8px;
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+}
+.cmh-path b {
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------------------------------- on the screen -- */
+.cmh-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
+  align-items: center;
+}
+.cmh-edit h2 {
+  margin: 8px 0 18px;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 900;
+  line-height: 0.95;
+}
+.cmh-points {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmh-points li {
+  padding-left: 16px;
+  border-left: 2px solid var(--line-2);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.cmh-points b {
+  display: block;
+  color: var(--ink);
+}
+.cmh-edit-stage .cmc-screen {
+  border: 1px solid var(--line-2);
+}
+
+@media (max-width: 1000px) {
+  .cmh-hero,
+  .cmh-edit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .cmh-step-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .cmh-step-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

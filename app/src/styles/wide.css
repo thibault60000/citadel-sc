@@ -1,0 +1,114 @@
+/* the extended display (src/lib/wide.ts): on a wide screen the pages that carry <WidePage /> take more room and a
+   third column, and the header keeps that width throughout. The footer keeps its own; « Standard » in the footer
+   (html[data-wide='off']) brings the usual two columns back */
+
+/* the switch of the footer: only where the screen is wide enough for it to do something */
+.ftr-wide {
+  display: none;
+}
+
+@media (min-width: 1600px) {
+  .ftr-wide {
+    display: flex;
+  }
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) {
+    --wrap: 1760px;
+    /* where a column sticks: under the site header */
+    --wide-top: 86px;
+  }
+
+  /* the header and the news banner keep the extended width on every page, the few that stay narrow included: they no
+     longer follow the page under them, so going from one page to the next never resizes them */
+  html:not([data-wide='off']) :is(.hdr, .wn-banner) .wrap {
+    --wrap: 1760px;
+  }
+  /* seven systems side by side in a power screen a little narrower than on the standard page */
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .pw-cols {
+    grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  }
+
+  /* a ship's sheet: the power screen leaves the side column and stands beside the weapons and components, in view
+     while their switches are pressed; travel, stealth and the rest make the third column */
+  html:not([data-wide='off']) [data-lay='ship'] .ship-grid {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  }
+  /* under the loadout, the main column in two: hold, modules and prices on the left, combat and flight on the right */
+  html:not([data-wide='off']) [data-lay='ship'] .ship-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sheet-gap);
+    min-width: 0;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-col--top {
+    grid-column: 1 / -1;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-col--wide {
+    order: 1;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-col--narrow {
+    order: 2;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-col:empty {
+    display: none;
+  }
+  /* a vehicle without a power screen: combat and flight take its place beside the loadout */
+  html:not([data-wide='off']) [data-lay='ship'] .ship-main:not(:has(.ship-fit-side--narrow)) {
+    grid-template-rows: auto 1fr;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-main:not(:has(.ship-fit-side--narrow)) .ship-col--top {
+    grid-area: 1 / 1;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-main:not(:has(.ship-fit-side--narrow)) .ship-col--wide {
+    grid-area: 2 / 1;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-main:not(:has(.ship-fit-side--narrow)) .ship-col--narrow {
+    grid-area: 1 / 2 / span 2;
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-fit.is-single:has(.ship-fit-side--narrow) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  html:not([data-wide='off']) [data-lay='ship'] .ship-fit-side--narrow {
+    display: flex;
+    top: var(--wide-top);
+  }
+  html:not([data-wide='off']) [data-lay='ship']:has(.ship-fit-side--narrow) [data-block='modes'] {
+    display: none;
+  }
+
+  /* a blueprint: the card of what the materials give takes more room beside the recipe, the item's figures in one row */
+  html:not([data-wide='off']) [data-lay='craft'] .bpx-grid {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: var(--sheet-gap) 40px;
+  }
+  html:not([data-wide='off']) [data-lay='craft'] .glance-grid {
+    grid-template-columns: repeat(var(--nw, 4), minmax(0, 1fr));
+  }
+}
+
+/* the floating buttons would cover the third column: their icon alone (and its count), until the margin holds them */
+@media (min-width: 1600px) and (max-width: 2159px) {
+  html:not([data-wide='off']) body:has(.page [data-wide-page]) .fabs .fab {
+    padding: 8px;
+  }
+  html:not([data-wide='off']) body:has(.page [data-wide-page]) .fabs .fab-text {
+    display: none;
+  }
+}
+
+/* the whole width: a ship's key figures in one row */
+@media (min-width: 1760px) {
+  html:not([data-wide='off']) [data-lay='ship'] .glance-grid {
+    grid-template-columns: repeat(var(--nw, 4), minmax(0, 1fr));
+  }
+}
+/* with the pages panel docked, that row only fits further on: two rows of four until then */
+@media (min-width: 1760px) and (max-width: 2127px) {
+  html:not([data-nav='off'], [data-wide='off']) [data-lay='ship'] .glance-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

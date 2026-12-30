@@ -1,0 +1,606 @@
+/* the styles of app/routes/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ------------------------------------------- routes : the setup bar -- */
+
+/* three fields on 2px seams, as the choices of « Ma session »: label in mono, value in display capitals; a field opens
+   its panel the whole width of the bar, under it */
+.rs-field {
+  position: static;
+  min-width: 0;
+  background: var(--panel);
+}
+
+.rs-field summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: 0;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.12s;
+}
+
+.rs-field summary::-webkit-details-marker {
+  display: none;
+}
+
+.rs-field summary:hover {
+  background: var(--panel-hi);
+}
+
+/* the open field: a yellow edge under it, what you touch */
+.rs-field[open] summary {
+  background: var(--panel-hi);
+  box-shadow: inset 0 -3px 0 var(--cyan);
+}
+
+.rs-ico {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  background: var(--bg);
+}
+
+.rs-ico--pic {
+  width: 64px;
+}
+
+.rs-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.rs-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.rs-text b {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rs-text small {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rs-caret {
+  margin-left: auto;
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 0.18s;
+}
+
+.rs-field[open] .rs-caret {
+  transform: rotate(180deg);
+}
+
+/* the panel of the open field, the width of the bar */
+.rs-pop {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: -2px;
+  right: -2px;
+  z-index: 40;
+  max-height: min(72vh, 560px);
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 0;
+  border: 2px solid var(--line);
+  border-top: 0;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  animation: pw-in 0.18s ease-out both;
+}
+
+.rs-pop--wide {
+  overflow: visible;
+  max-height: none;
+}
+
+/* the departures: « everywhere », then one column per system */
+.rs-pop--cols {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+}
+
+.rs-pop--cols > .chip {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.rs-group {
+  display: grid;
+  gap: 8px;
+}
+
+.rs-group-head {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.rs-group-head:hover,
+.rs-group-head.is-on {
+  color: var(--cyan-ink);
+}
+
+/* under the filters: what automatic loading means */
+.rs-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 14px;
+  font-size: 13px;
+  color: var(--green-ink-hi);
+}
+
+@media (max-width: 860px) {
+  .rs-field {
+    position: relative;
+  }
+
+  /* the panel opens in the field: a full-height summary would push it out of sight */
+  .rs-field summary {
+    height: auto;
+  }
+
+  .rs-pop {
+    position: static;
+    margin: 0;
+    padding: 14px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+  }
+}
+
+.budget-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-form input {
+  width: 150px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: inherit;
+}
+
+.rs-crates {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* the 3d hold inside the route ship picker: as on the ship page, sized to the menu */
+.rs-crates-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rs-crates-link {
+  font-size: 12.5px;
+  color: var(--cyan-ink);
+  white-space: nowrap;
+}
+
+.rs-crates-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------ routes : the header -- */
+
+/* how the routes are ranked, folded under the intro */
+
+/* the sort, a switch beside cards / lines */
+.rt-sort a {
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .rt-sort a {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------- routes : the cards -- */
+
+/* a route: the commodity, four numbers on seams, the two stops on a rail, then what to know */
+.rt-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px;
+}
+
+.rt-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-right: 18px;
+  color: var(--ink);
+}
+
+.rt-name h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  transition: color 0.12s;
+}
+
+.rt-name:hover h3 {
+  color: var(--cyan-ink);
+}
+
+/* the four numbers size on the width of their half card: 2 × 2 when narrow, never cut */
+.rt-a {
+  container-type: inline-size;
+}
+
+.rt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  background: var(--line);
+  border: 2px solid var(--line);
+}
+
+@container (max-width: 520px) {
+  .rt-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rt-stats div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  background: var(--panel);
+}
+
+.rt-stats dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rt-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: min(19px, calc(9cqi - 4px));
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.rt-stats .is-good dd {
+  color: var(--green-ink);
+}
+
+/* the number the list is sorted by */
+.rt-stats .is-on {
+  background: var(--panel-hi);
+}
+
+.rt-stats .is-on dt {
+  color: var(--ink);
+}
+
+.rt-stats .is-on dd {
+  font-size: min(23px, calc(10cqi - 4px));
+  color: var(--ink);
+}
+
+/* four in a row: a quarter of the width each */
+@container (min-width: 521px) {
+  .rt-stats dd {
+    font-size: min(19px, calc(4.4cqi - 4px));
+  }
+
+  .rt-stats .is-on dd {
+    font-size: min(23px, calc(5cqi - 4px));
+  }
+}
+
+.rt-stats .is-on.is-good dd {
+  color: var(--green-ink);
+}
+
+/* the two stops, one under the other on a rail */
+.rt-path {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rt-path::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--line-2);
+}
+
+.rt-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'verb verb'
+    'place price';
+  column-gap: 12px;
+  padding-left: 22px;
+  min-width: 0;
+}
+
+/* a square on the rail: open where you buy, full where you sell */
+.rt-stop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  background: var(--panel);
+  border: 2px solid var(--ink-2);
+}
+
+.rt-stop--sell::before {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.rt-verb {
+  grid-area: verb;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.rt-place {
+  grid-area: place;
+  display: grid;
+  min-width: 0;
+}
+
+.rt-place b {
+  font-size: 15.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rt-place small {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rt-price {
+  grid-area: price;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rt-price small {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.rt-price .pc-btn {
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+}
+
+/* load, stake, distance from the start: small print in mono */
+.rt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* the state of a route (design/HANGAR.md rule 3): neutral by default, attention = yellow outline, danger = red plate,
+   uncertain = dotted outline */
+.rt-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rt-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--panel-hi);
+}
+
+.rt-lab--warn {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--cyan);
+  color: var(--cyan-ink);
+}
+
+/* fixed red and ink: the plate reads the same in both themes */
+.rt-lab--danger {
+  background: #e5574a;
+  color: #12110e;
+}
+
+.rt-lab--uncertain {
+  padding: 1px 7px;
+  border: 1px dotted var(--ink-2);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.rt-acts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* a card holds one route of many: its button stays secondary, the yellow comes on the pointer */
+.rt-acts .route-go:not(.is-in) {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--line-2);
+}
+
+.rt-acts .route-go:not(.is-in):hover {
+  filter: none;
+  background: var(--cyan);
+  box-shadow: none;
+  color: #12110e;
+}
+
+.rt-more {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.rt-more:hover {
+  color: var(--cyan-ink);
+}
+
+@media (max-width: 420px) {
+  .rt-card {
+    padding: 14px;
+  }
+}
+
+/* the two halves of a card: what and how much, then the way. One under the other in a card, side by side in the lead */
+.rt-a,
+.rt-b {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* the lead: the first route of the sort, the whole width, an orange edge on top (D · Économie) */
+.rt-card--best {
+  grid-column: 1 / -1;
+  padding: 22px 24px;
+  box-shadow: inset 0 3px 0 var(--amber);
+}
+
+.rt-best-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.rt-card--best .rt-name h3 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 900;
+}
+
+.rt-card--best .rt-stats dd {
+  font-size: min(26px, calc(9cqi - 4px));
+}
+
+.rt-card--best .rt-stats .is-on dd {
+  font-size: min(32px, calc(10cqi - 4px));
+}
+
+@container (min-width: 521px) {
+  .rt-card--best .rt-stats dd {
+    font-size: min(26px, calc(4.4cqi - 4px));
+  }
+
+  .rt-card--best .rt-stats .is-on dd {
+    font-size: min(32px, calc(5cqi - 4px));
+  }
+}
+
+.rt-card--best .rt-place b {
+  font-size: 18px;
+}
+
+@media (min-width: 900px) {
+  .rt-card--best {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+  }
+
+  .rt-card--best .rt-acts {
+    grid-column: 1 / -1;
+  }
+}

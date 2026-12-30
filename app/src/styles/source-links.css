@@ -1,0 +1,65 @@
+.src-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.src-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+  transition:
+    opacity 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    background 0.15s;
+}
+.src-link:hover,
+.src-link:focus-visible {
+  opacity: 1;
+  color: var(--cyan-ink);
+  border-color: rgba(var(--cyan-rgb), 0.4);
+  background: var(--cyan-soft);
+}
+
+/* the badges of a sheet's header (chips, tour button, source links, part tier) share one height, whatever they hold */
+:is(.side, .ship-hero-body, .ore-hero, .page-head) :is(.chips > .chip, .chips > a.chip, .tour-btn, .src-link, .part-tier--big > span) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding-block: 0;
+  line-height: 1;
+}
+
+/* the links to other sites under a sheet's header: the quietest line, after everything else (not a row of badges) */
+:is(.side, .ore-hero, .page-head) .src-links {
+  gap: 4px 14px;
+  margin-top: 18px;
+}
+:is(.side, .ore-hero, .page-head) .src-links > .src-link {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  opacity: 1;
+}
+:is(.side, .ore-hero, .page-head) .src-links > .src-link:is(:hover, :focus-visible) {
+  border: 0;
+  background: none;
+  color: var(--cyan-ink);
+  text-decoration: underline;
+}

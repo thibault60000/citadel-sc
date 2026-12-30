@@ -1,0 +1,403 @@
+/* the styles of components/star-map.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.sm-systems {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sm-sys {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+
+.sm-sys b {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.sm-sys > span:last-child {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.sm-sys-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+  margin-bottom: 4px;
+}
+
+/* same chips as the listings' filters panel */
+.sm-needs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sm-needs-lead {
+  margin-right: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sm-need {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+/* how many places (or worlds, to mine) the need shows here */
+.sm-need-n {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  opacity: 0.75;
+}
+
+.sm-need:disabled {
+  cursor: default;
+}
+
+.sm-need:disabled:hover {
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.sm-sketch-wrap {
+  position: relative;
+  padding: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.sm-sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+}
+
+.sm-star {
+  cursor: pointer;
+  animation: sm-pulse 4s ease-in-out infinite;
+  transform-origin: 300px 300px;
+}
+
+.sm-world-name {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+}
+
+.sm-count {
+  fill: var(--sys);
+}
+
+.sm-count-n {
+  fill: #12110e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sm-side {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sm-side h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.sm-side-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.sm-side-pic,
+.sm-moon-pic {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--sys);
+  background: var(--panel-solid);
+}
+
+.sm-moon-pic {
+  width: 34px;
+  height: 34px;
+  border-width: 1px;
+}
+
+.sm-moons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sm-moon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel-hi);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.sm-moon:hover {
+  border-color: var(--sys);
+}
+
+.sm-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.sm-facts b {
+  color: color-mix(in srgb, var(--sys) var(--hue-keep), var(--hue-base));
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.sm-belts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sm-ores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sm-place {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.sm-place:hover {
+  border-color: var(--sys);
+  transform: translateY(-2px);
+}
+
+.sm-place-pic {
+  position: relative;
+  height: 100%;
+  min-height: 96px;
+  overflow: hidden;
+  background: var(--panel-solid);
+}
+
+.sm-kind {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 7px;
+  border-radius: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(var(--bg-rgb), 0.8);
+  color: var(--ink-2);
+}
+
+.sm-kind--city {
+  color: var(--amber-ink);
+}
+
+.sm-kind--station {
+  color: var(--cyan-ink);
+}
+
+.sm-place-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.sm-place-body b {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-place-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.sm-claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+}
+
+.sm-claim--small {
+  color: var(--ink-2);
+  border-color: var(--line-2);
+}
+
+.sm-claim--large {
+  color: var(--amber-ink-hi);
+  border-color: rgba(var(--amber-rgb), 0.45);
+}
+
+.sm-claim--capital {
+  color: var(--violet-ink-hi);
+  border-color: rgba(var(--violet-rgb), 0.5);
+  background: rgba(var(--violet-rgb), 0.12);
+}
+
+.sm-svc-more {
+  font-size: 11px;
+  width: auto !important;
+  padding: 0 4px;
+}
+
+.sm-mine {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.sm-mine-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  color: var(--ink);
+}
+
+.sm-mine-card:hover {
+  border-color: var(--sys);
+}
+
+.sm-mine-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+@media (max-width: 960px) {
+  .sm-systems {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sm-systems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sm-needs-lead {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .sm-need svg {
+    flex: none;
+  }
+}
+
+.sm-more {
+  display: block;
+  margin: 14px auto 0;
+  padding: 9px 18px;
+  border-radius: 0;
+  border: 1px dashed var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.sm-more:hover {
+  border-color: var(--sys);
+  color: var(--ink);
+}
+
+/* the places list in cards or lines: the listings' switch, as buttons since the map lives in the browser */
+.sm-head {
+  flex-wrap: wrap;
+  align-items: center;
+}

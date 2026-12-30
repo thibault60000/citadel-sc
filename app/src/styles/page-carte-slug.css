@@ -1,0 +1,193 @@
+/* the styles of app/map/[slug]/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* detail pages */
+.sm-hero {
+  min-height: 340px;
+}
+
+.sm-claim-box {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+}
+
+.sm-claim-box h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.sm-claim-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  background: var(--panel-hi);
+  color: var(--ink-3);
+}
+
+.sm-claim-box--small .sm-claim-ico {
+  color: var(--ink-3);
+}
+
+.sm-claim-box--large .sm-claim-ico {
+  color: var(--amber-ink);
+}
+
+.sm-claim-box--capital .sm-claim-ico {
+  color: var(--violet-ink);
+}
+
+.sm-pads {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.sm-pads span {
+  padding: 2px 8px;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  border: 1px solid var(--line);
+  opacity: 0.4;
+}
+
+.sm-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.sm-service {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-3);
+  opacity: 0.55;
+}
+
+.sm-service svg {
+  grid-row: span 2;
+}
+
+.sm-service b {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.sm-service span {
+  font-size: 12px;
+}
+
+.sm-ships {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.sm-ship {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.sm-ship:hover {
+  border-color: var(--sys);
+}
+
+.sm-ship-pic {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--panel-solid);
+}
+
+.sm-ship b {
+  padding: 8px 10px 0;
+  font-size: 14px;
+}
+
+.sm-price {
+  padding: 2px 10px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--amber-ink);
+}
+
+.sm-moon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.sm-moon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.sm-moon-card-pic {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--sys);
+  margin-bottom: 6px;
+}
+
+.sm-ore-table {
+  display: grid;
+  padding: 6px;
+}
+
+.sm-ore-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.sm-methods {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .sm-ore-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .sm-ore-row .sm-methods {
+    grid-column: span 2;
+  }
+}
+
+/* plants: name and where to look, side by side down to the narrowest screens */
+.sm-ore-row.sm-plant-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}

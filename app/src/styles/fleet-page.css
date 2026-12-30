@@ -1,0 +1,306 @@
+/* the styles of components/fleet-page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ============================================================ ma flotte -- */
+.flt-loading {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+
+.flt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flt-found {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 420px;
+  overflow: auto;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+
+.flt-none {
+  padding: 12px 14px;
+}
+
+.flt-found button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flt-found button > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.flt-found small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.flt-found-pic {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 42px;
+  border-radius: 0;
+  overflow: hidden;
+  background: rgba(var(--sunk-rgb), 0.6);
+}
+
+.flt-found-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--cyan-ink);
+  opacity: 0;
+}
+
+.flt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.flt-empty {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 24px;
+}
+
+.flt-empty h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.flt-empty p {
+  margin: 0 0 14px;
+  max-width: 640px;
+  line-height: 1.55;
+}
+
+.flt-backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 34px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-2);
+  border-radius: 0;
+  color: var(--ink-3);
+}
+
+.flt-backup p {
+  flex: 1 1 280px;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.flt-backup-msg {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--green-ink);
+}
+
+/* ma flotte, v2: the sort, as tall as the search beside it */
+.sel.flt-sort {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.55);
+}
+
+.flt-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.4s,
+    transform 0.2s;
+}
+
+.flt-card-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: rgba(var(--sunk-rgb), 0.6);
+}
+
+.flt-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 0;
+  background: rgba(var(--float-rgb), 0.82);
+  border: 1px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  color: var(--cyan-ink);
+  font-size: 12.5px;
+}
+
+/* a concept: sold, not in the game yet */
+.flt-badge--concept {
+  border-color: color-mix(in srgb, var(--amber) 55%, transparent);
+  color: var(--amber-ink);
+}
+.flt-concept-tag {
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, var(--amber) 50%, transparent);
+  color: var(--amber-ink);
+  font-size: 11px;
+}
+
+.flt-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px 8px;
+}
+
+.flt-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.flt-name:hover {
+  color: var(--cyan-ink);
+}
+
+.flt-nick {
+  width: calc(100% + 12px);
+  margin: 0 -6px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--amber-ink);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.flt-nick::placeholder {
+  color: var(--ink-3);
+}
+
+.flt-nick:hover,
+.flt-nick:focus {
+  border-color: var(--line-2);
+  outline: none;
+}
+
+/* where the ship comes from: a chip tinted once chosen (components/select.tsx) */
+.sel.flt-origin {
+  align-self: flex-start;
+  margin: 2px 0;
+}
+
+.flt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 8px 10px 10px 14px;
+}
+
+.flt-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 0;
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.flt-act:hover {
+  background: color-mix(in srgb, var(--cyan) 26%, transparent);
+  color: var(--ink);
+}
+
+/* configure and compare side by side, same height and the same full label; the remove button stays on the right */
+.flt-actions .cmp-toggle {
+  height: 34px;
+  padding: 0 12px;
+}
+.flt-actions .cmp-toggle.is-in :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding-block: 0;
+  padding-inline: 12px 6px;
+}
+.flt-actions > :last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+.flt-act-none {
+  font-size: 13px;
+}
+
+.flt-card-pic img,
+.flt-found-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flt-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.flt-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flt-stats svg {
+  opacity: 0.7;
+}

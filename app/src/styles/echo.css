@@ -1,0 +1,342 @@
+/* « Écho » (components/echo/): Fragment's frame (fragment.css) around a sound instead of a picture: a play button and
+   the bars of the clip over its whole length, what is not heard yet as a dotted line (design/HANGAR.md) */
+.eco-view {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+.eco-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 180px;
+  padding: 34px 40px;
+  clip-path: var(--cut, none);
+}
+.eco-play {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--panel-hi);
+  color: var(--ink);
+  cursor: pointer;
+}
+.eco-play:hover:not(:disabled),
+.eco-play.is-on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #12110e;
+}
+.eco-play:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.eco-wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 110px;
+}
+.eco-wave i {
+  flex: 1 1 0;
+  min-width: 1px;
+  background: var(--ink-2);
+  transition: height 0.3s ease-out;
+}
+.eco-wave i.is-off {
+  background: var(--line-2);
+}
+.eco-cursor {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: calc(var(--at, 0) * 100%);
+  width: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.eco-view.is-over .frg-corners {
+  display: none;
+}
+.eco-soon {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 560px);
+  margin: 8px auto 0;
+  padding: 32px 24px;
+  border: 2px dashed var(--line-2);
+  color: var(--ink-2);
+  text-align: center;
+}
+.eco-soon p {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .eco-frame {
+    gap: 12px;
+    min-height: 130px;
+    padding: 26px 28px;
+  }
+  .eco-play {
+    width: 56px;
+    height: 56px;
+  }
+  .eco-wave {
+    height: 80px;
+    gap: 1px;
+  }
+}
+
+/* the ship's sounds, one tab each: the one picked lit, the ones already heard ticked */
+.eco-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.eco-tab {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .eco-tab {
+    min-height: 40px;
+    padding-inline: 16px;
+  }
+}
+.eco-tab:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.eco-tab.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.eco-tab.is-heard:not(.is-on)::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  vertical-align: 1px;
+  background: var(--green);
+}
+
+/* the hints: hidden behind a button until the player reveals them */
+.eco-hints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 760px);
+  margin: 14px auto 4px;
+  padding: 0;
+  list-style: none;
+}
+.eco-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-2);
+  color: var(--ink-2);
+}
+.eco-hint.is-on {
+  border-style: solid;
+  border-color: rgba(var(--green-rgb), 0.55);
+  background: rgba(var(--green-rgb), 0.08);
+  color: var(--ink);
+  animation: eco-hint-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.eco-hint.is-on svg {
+  color: var(--green);
+}
+.eco-hint-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eco-hint b {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eco-hint-reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, 0.04) 6px 12px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.eco-hint-reveal:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+.eco-hint-reveal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@keyframes eco-hint-in {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--green-rgb), 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(var(--green-rgb), 0);
+  }
+}
+@media (max-width: 560px) {
+  .eco-hints {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the sound's screen as a sonar: a fine grid, a light sweeping it, the bars breathing while they wait, rings calling
+   for the play button; the bars heard light up and glow */
+.eco-frame {
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 140% at 0% 50%, rgba(var(--green-rgb), 0.1), transparent 55%), var(--bg-2);
+}
+.eco-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+.eco-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(var(--green-rgb), 0.12), transparent);
+  animation: eco-sweep 5s linear infinite;
+}
+@keyframes eco-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(560%);
+  }
+}
+.eco-play {
+  position: relative;
+  z-index: 1;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+.eco-play:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.eco-play.is-call::before,
+.eco-play.is-call::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid rgba(var(--green-rgb), 0.55);
+  pointer-events: none;
+  animation: eco-ping 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.eco-play.is-call::after {
+  animation-delay: 1.2s;
+}
+@keyframes eco-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+/* the bars breathe until the first sound is heard, then keep still (nothing runs for nothing) */
+.eco-wave i {
+  transform-origin: center;
+}
+.eco-wave.is-idle i {
+  animation: eco-breathe 1.8s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+@keyframes eco-breathe {
+  from {
+    transform: scaleY(0.55);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+/* nothing decoded yet: a bump travels along the line, as a signal being searched */
+.eco-wave i.is-off {
+  height: 4px;
+  animation: eco-search 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--n, 0) * 18ms);
+}
+@keyframes eco-search {
+  0%,
+  70%,
+  100% {
+    transform: scaleY(0.5);
+    background: var(--line-2);
+  }
+  35% {
+    transform: scaleY(5);
+    background: rgba(var(--green-rgb), 0.7);
+  }
+}
+/* playing: the page only moves --at (0 to 1); each bar lights up once the sound has reached it (72 bars) */
+.eco-wave.is-playing i {
+  animation: none;
+  background: var(--green);
+  opacity: calc(0.3 + 0.7 * clamp(0, var(--at, 0) * 72 - var(--n, 0), 1));
+}
+/* no board beside the game (no sound yet): the game alone, in the middle */
+.ctd-main.eco-solo {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 900px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-frame::after,
+  .eco-play.is-call::before,
+  .eco-play.is-call::after,
+  .eco-wave i,
+  .eco-hint.is-on {
+    animation: none;
+  }
+}

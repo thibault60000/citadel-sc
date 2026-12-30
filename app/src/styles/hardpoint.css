@@ -1,0 +1,874 @@
+/* the hardpoint cards of the ship page (components/ship-fit/) */
+
+/* ==========================================================================
+   « Armement et outils » (components/ship-fit/): one card per hardpoint, the size big on the left, the mount above
+   the part; the family colour (--fam) is set in the Hangar block at the end
+   ========================================================================== */
+.hp-block {
+  gap: 14px;
+}
+.hp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.hp-head h2 {
+  margin: 0;
+}
+/* the recommended builds: a small menu in the corner of the loadout (components/select.tsx) */
+.sel.hp-preset {
+  max-width: min(300px, 100%);
+}
+.sel.hp-preset.is-busy {
+  opacity: 0.6;
+}
+/* a changed build: the count, what it changes against the stock ship, and its actions */
+.hp-build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(var(--cyan-rgb), 0.08), transparent 70%);
+  font-size: 13px;
+}
+.hp-build-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 600;
+  color: var(--cyan-ink-hi);
+}
+.hp-build-lead small {
+  font-weight: 400;
+}
+.hp-gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hp-gaps li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.05);
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.hp-gaps b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+.hp-gaps span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.hp-gaps .is-up span {
+  color: var(--green);
+}
+.hp-gaps .is-down span {
+  color: var(--red);
+}
+.hp-build-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+.hp-build-acts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hp-build-acts button:hover:not(:disabled) {
+  border-color: rgba(var(--cyan-rgb), 0.55);
+  color: var(--cyan-ink);
+}
+.hp-build-acts button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+/* the families at a glance: a chip each, a link to its list */
+.hp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hp-chip svg {
+  color: var(--hp-ink);
+}
+.hp-chip b {
+  font-family: var(--font-display);
+}
+.hp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-margin-top: 90px;
+}
+.hp-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+.hp-ico {
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+}
+.hp-total {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.hp-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* a hardpoint: the size, the mount and the part, the button to change it */
+.hp {
+  display: grid;
+  align-items: stretch;
+  overflow: hidden;
+  border-left: 3px solid var(--hp);
+  border-radius: 0;
+}
+.hp-size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-right: 1px solid var(--line);
+  color: var(--hp-ink);
+}
+.hp-size small {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.hp-size b {
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.hp-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 12px;
+}
+.hp-mounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.hp-mount {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.hp-mount svg {
+  flex: none;
+  color: var(--hp-ink);
+}
+.hp-mount-name {
+  overflow-wrap: anywhere;
+}
+.hp-mount em {
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 10.5px;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.hp-part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.hp-thumb {
+  /* the picture's glow (Pic) stays inside the thumbnail */
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0;
+}
+.hp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hp-name {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hp-count {
+  margin-right: 6px;
+  font-family: var(--font-display);
+  color: var(--hp-ink);
+}
+.hp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 12.5px;
+}
+/* the change button: the whole height of the card, at its right (it opens the « Changer » window) */
+.hp > .lo-upgrade {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  align-self: stretch;
+  justify-content: center;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+}
+.hp > .lo-upgrade:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  /* a phone: the mount reads as one sentence, the part name takes the line, no picture */
+  .hp-mount {
+    display: inline;
+  }
+  .hp-mount svg {
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: -2px;
+  }
+  .hp-mount em {
+    display: inline-block;
+    margin-left: 4px;
+  }
+  .hp-thumb {
+    display: none;
+  }
+  .hp-name {
+    flex-basis: 100%;
+  }
+  .hp > .lo-upgrade {
+    min-height: 40px;
+    border-top: 1px dashed var(--line);
+    border-left: 0;
+  }
+}
+.hp > .lo-upgrade:hover {
+  transform: none;
+}
+
+/* a swapped part: the stock one it replaces, and the button that puts it back */
+.hp-was {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.hp-was::before {
+  content: '↳';
+}
+.hp-was button {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.hp-was button:hover {
+  border-color: rgba(var(--cyan-rgb), 0.55);
+  color: var(--cyan-ink);
+}
+.hp.is-mod .hp-size::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+.hp-size {
+  position: relative;
+}
+
+/* ==========================================================================
+   the loadout in two columns (components/ship-fit/): weapons, tools and components on the left, the power screen
+   on the right, kept in view while the switches are pressed
+   ========================================================================== */
+.ship-fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--sheet-gap, 16px);
+  align-items: start;
+}
+.ship-fit.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ship-fit-main,
+.ship-fit-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sheet-gap, 16px);
+  min-width: 0;
+}
+.ship-fit-side {
+  position: sticky;
+  top: 84px;
+}
+.hp-cut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(var(--amber-rgb), 0.35);
+  border-radius: 0;
+  background: var(--amber-soft);
+  font-size: 13px;
+  color: var(--amber-ink-hi);
+}
+.hp-cut svg {
+  flex: none;
+}
+.hp-cut span {
+  flex: 1;
+  min-width: 160px;
+}
+.hp-cut button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ship-fit-power {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* the copy of the power panel inside the cards: on a narrow screen, where the side column falls far below, and on
+   a wide one, where it stands beside the cards (wide.css) */
+.ship-fit-side--narrow {
+  display: none;
+}
+.hp-cls {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+/* the key figures of a part, one line under its name */
+.hp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.hp-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.hp-stats svg {
+  color: var(--ink-3);
+}
+/* no change button, no switch: an empty column of the same width, the cards line up */
+.hp-gap {
+  width: 104px;
+  border-left: 1px dashed var(--line);
+}
+.hp-power-gap {
+  width: 52px;
+  border-left: 1px dashed var(--line);
+}
+.hp > .lo-upgrade {
+  width: 104px;
+  min-width: 0;
+}
+/* the on/off switch of a part: the last column of its card */
+.hp-power {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 52px;
+  padding: 0 8px;
+  border: 0;
+  border-left: 1px dashed var(--line);
+  background: none;
+  color: var(--green-ink);
+  cursor: pointer;
+}
+.hp-power small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.hp-power:hover {
+  background: rgba(var(--cyan-rgb), 0.06);
+}
+.hp-power:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -3px;
+}
+.hp-power.is-part {
+  color: var(--amber-ink);
+}
+.hp-power.is-off {
+  color: var(--ink-3);
+}
+.hp.is-off > :not(.hp-power) {
+  opacity: 0.45;
+}
+.hp.is-off .hp-name {
+  text-decoration: line-through;
+}
+/* one column: the power panel between the weapons and the components, not after everything */
+@media (max-width: 960px) {
+  .ship-fit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ship-fit-main {
+    display: contents;
+  }
+  .ship-fit-side {
+    position: static;
+    order: 2;
+  }
+  .ship-fit-side--narrow {
+    display: flex;
+  }
+  [data-lay='ship'] [data-block='modes'] {
+    display: none;
+  }
+  .ship-fit #components {
+    order: 3;
+  }
+}
+@media (max-width: 640px) {
+  .hp > .lo-upgrade {
+    grid-row: 2;
+    grid-column: 1 / 3;
+  }
+  .hp > .hp-gap,
+  .hp > .hp-power-gap {
+    display: none;
+  }
+  .hp > .lo-upgrade {
+    width: auto;
+  }
+  .hp-power {
+    grid-row: 1;
+    grid-column: 3;
+    min-width: 46px;
+  }
+  .hp.has-power > .lo-upgrade {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   DA Hangar (design/HANGAR.md §4): a hardpoint reads by its shapes: the size in a square outlined in ink (thicker from
+   S1 to S10), the class A–D by its fill (.grade), the value in big figures, « Changer » as a quiet outline. The cards
+   join on a 2 px seam like every plate of the sheet. One exception to « colour = section »: each family keeps a hue of
+   its own (--fam, the stripe of a card and the icon of its title and chip), never red (danger) nor yellow (what is
+   touched), never shared by two families; flight and « other » stay ink. Icons ≥ 3:1 on the plates in both themes
+   ========================================================================== */
+:root {
+  --fam-gun: #d48f5e;
+  --fam-power: #a3d45e;
+  --fam-mining: #72d45e;
+  --fam-radar: #5ed485;
+  --fam-salvage: #5ed4b7;
+  --fam-cooler: #5ec4d4;
+  --fam-tractor: #5ea3d4;
+  --fam-shield: #7694db;
+  --fam-module: #918ae0;
+  --fam-quantum: #a882de;
+  --fam-jump: #c37adc;
+  --fam-missile: #d76ad4;
+  --fam-life: #da72b4;
+}
+:root[data-theme='light'] {
+  --fam-gun: #ab5a21;
+  --fam-power: #527c18;
+  --fam-mining: #2a8118;
+  --fam-radar: #18813b;
+  --fam-salvage: #188167;
+  --fam-cooler: #1b7e8d;
+  --fam-tractor: #2277b4;
+  --fam-shield: #224eb4;
+  --fam-module: #2e22b4;
+  --fam-quantum: #5f22b4;
+  --fam-jump: #9022b4;
+  --fam-missile: #b422af;
+  --fam-life: #b4227f;
+}
+[class*='hp--'] {
+  --hp: var(--ink-2);
+  --hp-rgb: var(--line-rgb);
+  --hp-ink: var(--ink-2);
+  --fam: var(--ink-3);
+}
+.hp--gun {
+  --fam: var(--fam-gun);
+}
+.hp--missile {
+  --fam: var(--fam-missile);
+}
+.hp--bay {
+  --fam: var(--fam-gun);
+}
+.hp--mining {
+  --fam: var(--fam-mining);
+}
+.hp--salvage {
+  --fam: var(--fam-salvage);
+}
+.hp--module {
+  --fam: var(--fam-module);
+}
+.hp--tractor {
+  --fam: var(--fam-tractor);
+}
+.hp--power {
+  --fam: var(--fam-power);
+}
+.hp--shield {
+  --fam: var(--fam-shield);
+}
+.hp--cooler {
+  --fam: var(--fam-cooler);
+}
+.hp--quantum {
+  --fam: var(--fam-quantum);
+}
+.hp--jump {
+  --fam: var(--fam-jump);
+}
+.hp--radar {
+  --fam: var(--fam-radar);
+}
+.hp--life {
+  --fam: var(--fam-life);
+}
+.hp--flight,
+.hp--other {
+  --fam: var(--ink-2);
+}
+.hp {
+  box-shadow: inset 4px 0 0 var(--fam);
+}
+.hp.is-mod {
+  box-shadow:
+    inset 4px 0 0 var(--fam),
+    inset 0 0 0 1px rgba(var(--cyan-rgb), 0.35);
+}
+.hp-chip svg,
+.hp-title .hp-ico {
+  color: var(--fam);
+}
+.hp-head h2 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 900;
+  line-height: 0.95;
+}
+.hp-chip {
+  border: 2px solid var(--line-2);
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hp-chip:hover {
+  border-color: var(--cyan);
+}
+.hp-chip b {
+  color: var(--ink);
+}
+.hp-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.hp-ico {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ink-2);
+}
+.hp-list {
+  gap: 2px;
+  border: 2px solid var(--line);
+  background: var(--line);
+}
+.hp {
+  grid-template-columns: 76px minmax(0, 1fr) auto auto;
+  border: 0;
+  background: var(--panel);
+}
+.hp-size {
+  padding: 12px 0 12px 14px;
+  border: 0;
+  background: none;
+}
+.hp-size small {
+  display: none;
+}
+.hp-size b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  /* S1 1 px to S10 about 4 px (--sz from components/ship-fit/; 2 px when the size is unknown) */
+  border: calc(1px + (var(--sz, 4) - 1) * 0.35px) solid var(--ink);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 900;
+}
+.hp-size b::before {
+  content: 'S';
+}
+.hp-mount svg,
+.hp-count {
+  color: var(--ink-2);
+}
+.hp-thumb {
+  width: 56px;
+  height: 36px;
+  background: var(--bg);
+}
+.hp-thumb img {
+  filter: var(--grade);
+}
+.hp-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+.hp-dps {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+.hp > .lo-upgrade {
+  border-left: 2px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hp > .lo-upgrade svg {
+  color: var(--ink-2);
+}
+.hp > .lo-upgrade:hover {
+  background: var(--panel-hi);
+  color: var(--cyan-ink);
+}
+@media (max-width: 640px) {
+  .hp {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+  .hp-size {
+    padding-left: 10px;
+  }
+  .hp-size b {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+  }
+  .hp-dps {
+    font-size: 22px;
+  }
+}
+
+/* a port that takes a turret the ship leaves the factory without: the turret chosen, its guns, where to buy it */
+.hp-bay-lead {
+  margin: -2px 0 8px;
+  font-size: 12.5px;
+}
+.hp-bay-gun {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.hp-bay-gun .hp-count {
+  min-width: 2ch;
+}
+.hp-bay-shops {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+}
+.hp-bay-shops details {
+  flex: 1;
+  min-width: 0;
+}
+.hp-bay-shops summary {
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.hp-bay-pick.is-busy {
+  opacity: 0.6;
+}
+
+/* a slot of several alike parts split mount by mount (« Dissocier »): the button on the grouped card, then a line with
+   what the mounts carry and « Regrouper », above one card per mount */
+.hp-split {
+  margin: 0;
+}
+.hp-split button,
+.hp-split-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hp-split button:hover,
+.hp-split-head button:hover {
+  border-color: rgba(var(--cyan-rgb), 0.55);
+  color: var(--cyan-ink);
+}
+.hp-split-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 12px 8px 14px;
+  background: var(--panel);
+  box-shadow: inset 4px 0 0 var(--fam, var(--hp));
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.hp-split-what {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.hp-split-mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.hp-split-mix b {
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+.hp-split-head button {
+  margin-left: auto;
+}
+/* one mount of a split slot: indented under its line */
+.hp.hp-unit {
+  margin-left: 18px;
+}
+.hp-unit-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .hp.hp-unit {
+    margin-left: 8px;
+  }
+}

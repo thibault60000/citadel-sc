@@ -1,0 +1,502 @@
+[
+  {
+    "slug": "aegs-avenger-titan",
+    "name": "Aegis Avenger Titan",
+    "nameEn": "Aegis Avenger Titan",
+    "className": "AEGS_Avenger_Titan",
+    "manufacturer": "Aegis Dynamics",
+    "makerCode": "AEGS",
+    "career": "Transporter",
+    "role": "Fret léger",
+    "size": 2,
+    "kind": "ship",
+    "status": "flight-ready",
+    "wikelo": false,
+    "msrp": 60,
+    "description": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+    "images": ["https://example.com/mock/g64ldz.jpg"],
+    "dims": {
+      "length": 20,
+      "beam": 15,
+      "height": 6.5
+    },
+    "mass": 50830,
+    "crew": {
+      "min": 1,
+      "max": 1,
+      "weapon": null
+    },
+    "cargo": 8,
+    "ore": null,
+    "hold": [
+      {
+        "w": 2,
+        "h": 1,
+        "l": 4,
+        "box": 4,
+        "n": 1,
+        "names": ["cargogrid"]
+      }
+    ],
+    "storage": 1146690,
+    "speed": {
+      "scm": 280,
+      "max": 1280,
+      "boost": 610,
+      "toScm": 2.22,
+      "boostBack": 260,
+      "toMax": 14.56,
+      "scmToZero": 315.74,
+      "maxToZero": 1616.56
+    },
+    "power": {
+      "gen": 15,
+      "systems": {
+        "Radar": 5,
+        "Cooler": 6,
+        "Shield": 6,
+        "WeaponGun": 3,
+        "FlightController": 4,
+        "LifeSupportGenerator": 1
+      },
+      "scm": 27.5,
+      "nav": 16.4
+    },
+    "agility": {
+      "pitch": 53,
+      "yaw": 48,
+      "roll": 180
+    },
+    "quantum": {
+      "speed": 198778360,
+      "range": 55141006830,
+      "spool": 4.3,
+      "fuel": 0.7
+    },
+    "fuel": 1.5,
+    "hull": 13610,
+    "armor": {
+      "hp": 2360,
+      "physical": 0.8,
+      "energy": 0.64,
+      "distortion": 1,
+      "deflect": {
+        "physical": 11,
+        "energy": 9
+      },
+      "resist": {
+        "physical": 0.78,
+        "energy": 1.21
+      }
+    },
+    "shield": {
+      "hp": 3840,
+      "regen": 820,
+      "faces": "Bubble",
+      "full": 4.9
+    },
+    "signature": {
+      "ir": 9210,
+      "em": 40580,
+      "emIdle": 21620,
+      "cs": 8130
+    },
+    "dps": {
+      "pilot": 2565.5,
+      "turret": null,
+      "alpha": 427.1,
+      "missiles": 5320
+    },
+    "portTags": ["AEGS_Avenger_Base"],
+    "turrets": {
+      "manned": 0,
+      "remote": 0,
+      "pdc": 0
+    },
+    "weapons": [
+      {
+        "name": "Revenant Gatling",
+        "size": 4,
+        "grade": "A",
+        "class": null,
+        "count": 1,
+        "uuid": "df89e9ca-8a11-477c-8abd-f4837a277dbe",
+        "dps": 1200
+      },
+      {
+        "name": "Omnisky IX Cannon",
+        "size": 3,
+        "grade": "A",
+        "class": null,
+        "count": 2,
+        "uuid": "95c85f25-ccd9-402e-b02a-522f5a97a654",
+        "dps": 619.1
+      }
+    ],
+    "missiles": [
+      {
+        "name": "Ignite II Missile",
+        "size": 2,
+        "grade": "A",
+        "class": null,
+        "count": 4,
+        "uuid": "d358cf84-9c78-4929-a2ad-b9caade81962"
+      }
+    ],
+    "utility": [],
+    "countermeasures": 2,
+    "decoys": 48,
+    "noise": 5,
+    "resupply": {
+      "ammo": [
+        {
+          "size": 4,
+          "rounds": 3680,
+          "uscu": 455340
+        }
+      ],
+      "decoy": 25430,
+      "noise": 2180
+    },
+    "components": [
+      {
+        "type": "Générateurs",
+        "items": [
+          {
+            "name": "Endurance",
+            "size": 1,
+            "grade": "B",
+            "class": "Industriel",
+            "count": 1,
+            "uuid": "49d355d9-b5a5-454a-a6e8-dedb4bdffa02"
+          }
+        ]
+      },
+      {
+        "type": "Refroidisseurs",
+        "items": [
+          {
+            "name": "Bracer",
+            "size": 1,
+            "grade": "C",
+            "class": "Militaire",
+            "count": 2,
+            "uuid": "4ec3037b-4b6f-4837-b00d-cd9b4836a82a"
+          }
+        ]
+      }
+    ],
+    "buy": [
+      {
+        "place": "Lorville",
+        "system": "Stanton",
+        "price": 1194770
+      },
+      {
+        "place": "Levski",
+        "system": "Nyx",
+        "price": 1170140
+      }
+    ],
+    "rent": [
+      {
+        "place": "Levski",
+        "system": "Nyx",
+        "price": 23780
+      },
+      {
+        "place": "Orison",
+        "system": "Stanton",
+        "price": 30390
+      }
+    ],
+    "insurance": {
+      "claim": 3.8,
+      "expedite": 1.2,
+      "cost": 2050
+    },
+    "release": {
+      "patch": null,
+      "pledge": "always"
+    },
+    "loaners": [],
+    "features": {
+      "beds": 1,
+      "medical": null,
+      "medicalBeds": 0,
+      "medicalTiers": {},
+      "stations": 1,
+      "ejection": 1,
+      "pods": 0,
+      "racks": null,
+      "garage": false,
+      "hangar": false,
+      "bay": {
+        "length": 6.25,
+        "width": 3.125,
+        "height": 1.5625
+      }
+    },
+    "crossCheck": {
+      "confirmed": ["scmSpeed", "maxSpeed", "length", "beam", "height", "mass", "cargo", "crew"],
+      "fields": {},
+      "agree": 7,
+      "diverge": 0,
+      "verdict": "recoupe",
+      "matched": {
+        "fleetyards": true,
+        "rsi": true,
+        "game": true
+      },
+      "tally": {
+        "fleetyards": [8, 5],
+        "rsi": [8, 8],
+        "game": [8, 8]
+      }
+    }
+  },
+  {
+    "slug": "aegs-gladius",
+    "name": "Aegis Gladius",
+    "nameEn": "Aegis Gladius",
+    "className": "AEGS_Gladius",
+    "manufacturer": "Aegis Dynamics",
+    "makerCode": "AEGS",
+    "career": "Combat",
+    "role": "Chasseur léger",
+    "size": 2,
+    "kind": "ship",
+    "status": "flight-ready",
+    "wikelo": false,
+    "msrp": 90,
+    "description": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+    "images": ["https://example.com/mock/cjpwmm.jpg"],
+    "dims": {
+      "length": 21,
+      "beam": 17.5,
+      "height": 5.5
+    },
+    "mass": 57350,
+    "crew": {
+      "min": 1,
+      "max": 1,
+      "weapon": null
+    },
+    "cargo": 0,
+    "ore": null,
+    "hold": [],
+    "storage": 649740,
+    "speed": {
+      "scm": 200,
+      "max": 1060,
+      "boost": 490,
+      "toScm": 2.66,
+      "boostBack": 250,
+      "toMax": 10.73,
+      "scmToZero": 60.91,
+      "maxToZero": 340.62
+    },
+    "power": {
+      "gen": 16,
+      "systems": {
+        "Radar": 5,
+        "Cooler": 6,
+        "Shield": 6,
+        "WeaponGun": 2.2,
+        "FlightController": 4,
+        "LifeSupportGenerator": 1
+      },
+      "scm": 24.5,
+      "nav": 17.8
+    },
+    "agility": {
+      "pitch": 68,
+      "yaw": 52,
+      "roll": 210
+    },
+    "quantum": {
+      "speed": 167498150,
+      "range": 31035367980,
+      "spool": 3.8,
+      "fuel": 0.6
+    },
+    "fuel": 1.4,
+    "hull": 5620,
+    "armor": {
+      "hp": 3640,
+      "physical": 0.66,
+      "energy": 0.6,
+      "distortion": 1,
+      "deflect": {
+        "physical": 11,
+        "energy": 9
+      },
+      "resist": {
+        "physical": 0.8,
+        "energy": 1.17
+      }
+    },
+    "shield": {
+      "hp": 5570,
+      "regen": 1330,
+      "faces": "Bubble",
+      "full": 5.1
+    },
+    "signature": {
+      "ir": 9430,
+      "em": 42380,
+      "emIdle": 19630,
+      "cs": 9360
+    },
+    "dps": {
+      "pilot": 1743.8,
+      "turret": null,
+      "alpha": 105.1,
+      "missiles": 13510
+    },
+    "portTags": ["AEGS_Gladius_Base"],
+    "turrets": {
+      "manned": 0,
+      "remote": 0,
+      "pdc": 0
+    },
+    "weapons": [
+      {
+        "name": "CF-337 Panther Repeater",
+        "size": 3,
+        "grade": "A",
+        "class": null,
+        "count": 2,
+        "uuid": "bd13235d-1261-4b71-b32f-aed1a8beb526",
+        "dps": 491
+      },
+      {
+        "name": "Mantis GT-220 Gatling",
+        "size": 3,
+        "grade": "A",
+        "class": null,
+        "count": 1,
+        "uuid": "b837397c-47b6-45e7-b409-db290a068b47",
+        "dps": 916.3
+      }
+    ],
+    "missiles": [
+      {
+        "name": "Arrester III Missile",
+        "size": 3,
+        "grade": "A",
+        "class": null,
+        "count": 2,
+        "uuid": "dee6efca-71ef-438c-b762-624f9ce649f3"
+      },
+      {
+        "name": "Ignite II Missile",
+        "size": 2,
+        "grade": "A",
+        "class": null,
+        "count": 4,
+        "uuid": "d358cf84-9c78-4929-a2ad-b9caade81962"
+      }
+    ],
+    "utility": [],
+    "countermeasures": 2,
+    "decoys": 48,
+    "noise": 5,
+    "resupply": {
+      "ammo": [
+        {
+          "size": 3,
+          "rounds": 4790,
+          "uscu": 216350
+        }
+      ],
+      "decoy": 26030,
+      "noise": 2250
+    },
+    "components": [
+      {
+        "type": "Générateurs",
+        "items": [
+          {
+            "name": "Regulus",
+            "size": 1,
+            "grade": "C",
+            "class": "Militaire",
+            "count": 1,
+            "uuid": "688aab9c-bc62-4774-be7d-065dee7e2187"
+          }
+        ]
+      },
+      {
+        "type": "Refroidisseurs",
+        "items": [
+          {
+            "name": "Bracer",
+            "size": 1,
+            "grade": "C",
+            "class": "Militaire",
+            "count": 2,
+            "uuid": "4ec3037b-4b6f-4837-b00d-cd9b4836a82a"
+          }
+        ]
+      }
+    ],
+    "buy": [
+      {
+        "place": "Lorville",
+        "system": "Stanton",
+        "price": 2083820
+      },
+      {
+        "place": "Levski",
+        "system": "Nyx",
+        "price": 2042770
+      }
+    ],
+    "rent": [],
+    "insurance": {
+      "claim": 6,
+      "expedite": 1.7,
+      "cost": 2240
+    },
+    "release": {
+      "patch": null,
+      "pledge": "always"
+    },
+    "loaners": [],
+    "features": {
+      "beds": 0,
+      "medical": null,
+      "medicalBeds": 0,
+      "medicalTiers": {},
+      "stations": 1,
+      "ejection": 1,
+      "pods": 0,
+      "racks": {
+        "count": 1,
+        "rifle": 2,
+        "pistol": 1
+      },
+      "garage": false,
+      "hangar": false,
+      "bay": null
+    },
+    "crossCheck": {
+      "confirmed": ["scmSpeed", "maxSpeed", "length", "beam", "height", "mass", "cargo", "crew"],
+      "fields": {},
+      "agree": 7,
+      "diverge": 0,
+      "verdict": "recoupe",
+      "matched": {
+        "fleetyards": true,
+        "rsi": true,
+        "game": true
+      },
+      "tally": {
+        "fleetyards": [8, 7],
+        "rsi": [8, 8],
+        "game": [8, 8]
+      }
+    }
+  }
+]

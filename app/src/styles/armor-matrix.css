@@ -1,0 +1,191 @@
+/* the styles of components/armor-matrix.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* who pierces what: guns by size down, ships by size across */
+.arm-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.arm-matrix-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.arm-matrix-seg {
+  grid-template-columns: repeat(3, auto);
+}
+
+.arm-matrix-sold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.arm-matrix-scroll {
+  overflow-x: auto;
+}
+
+.arm-grid-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+
+.arm-grid-table th {
+  font-weight: 400;
+  text-align: center;
+}
+
+.arm-grid-table thead th {
+  padding: 0 4px 4px;
+}
+
+.arm-grid-table th b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.arm-grid-table th small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--red-ink-hi);
+}
+
+.arm-grid-table tbody th small {
+  color: var(--ink-3);
+}
+
+.arm-grid-table tbody th,
+.arm-corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel-solid);
+}
+
+.arm-grid-table tbody th {
+  width: 74px;
+  text-align: left;
+  padding-left: 4px;
+}
+
+.arm-corner {
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: left !important;
+}
+
+.arm-corner svg {
+  transform: rotate(-90deg);
+  vertical-align: middle;
+}
+
+.arm-cell {
+  --c: 248, 113, 113;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--c), 0.35);
+  background: rgba(var(--c), 0.12);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.arm-cell b {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: rgb(var(--c));
+}
+
+.arm-cell small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.arm-matrix-detail h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.arm-matrix-detail h4 small {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.arm-matrix-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arm-matrix-list li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(var(--sunk-rgb), 0.5);
+}
+
+.arm-matrix-mark {
+  font-weight: 700;
+  text-align: center;
+}
+
+.arm-matrix-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.arm-matrix-name b {
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arm-matrix-name small {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.arm-matrix-hit {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+  white-space: nowrap;
+}
+
+.arm-matrix-hit small {
+  color: var(--ink-3);
+}

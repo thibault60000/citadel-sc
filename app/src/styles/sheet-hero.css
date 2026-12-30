@@ -1,0 +1,669 @@
+/* the header of a sheet (DA Hangar, design/HANGAR.md): the picture fills the right and melts into the page, the name
+   runs over it in big letters; on the left, under the coloured edge of its section, the identity, the prices and what
+   to do with it. Shared by the ship sheets and the item sheets (weapons, armour, components, mining gear) */
+.shx {
+  --shx-edge: var(--blue);
+  position: relative;
+  /* the list of hidden blocks opens over the blocks below */
+  z-index: 5;
+  display: grid;
+  min-height: 500px;
+  padding: 0 0 24px;
+}
+.shx-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  max-height: 560px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 44%), linear-gradient(180deg, transparent 0%, #000 12%, #000 60%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 44%), linear-gradient(180deg, transparent 0%, #000 12%, #000 60%, transparent 100%);
+  mask-composite: intersect;
+}
+.shx-img > * {
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+.shx-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 45%;
+  filter: var(--grade);
+}
+.shx-body {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  margin-top: 8px;
+  padding-left: 22px;
+  border-left: 6px solid var(--shx-edge);
+}
+.shx-maker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.shx-career {
+  padding: 3px 8px;
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.shx h1 {
+  margin: -6px 0 0;
+  font-size: clamp(88px, 11vw, 176px);
+  font-weight: 900;
+  line-height: 0.8;
+  white-space: nowrap;
+  text-shadow: 0 2px 30px rgba(var(--bg-rgb), 0.55);
+}
+.shx h1.is-long {
+  font-size: clamp(64px, 8vw, 128px);
+  white-space: normal;
+}
+.shx h1.is-longer {
+  font-size: clamp(48px, 5.6vw, 88px);
+  line-height: 0.86;
+  white-space: normal;
+}
+/* role, size and crew: one line of text, not a row of tags; a tag only for what needs attention (rule 3) */
+.shx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.shx-meta > .is-warn {
+  padding: 2px 8px;
+  border: 2px solid var(--cyan);
+  color: var(--cyan-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* the prices: one compact row, label over figure */
+.shx-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 2px solid var(--line);
+}
+.shx-prices > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.shx-prices dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.shx-prices dt .ilink {
+  color: inherit;
+}
+.shx-prices dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.shx-prices b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.shx-prices small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+/* one yellow button (rule 1), « Comparer » a neutral plate, the views (3D, photos) a quiet toolbar */
+.shx-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 4px;
+}
+.shx-acts > [role='group'] {
+  display: contents;
+}
+.shx-acts :is(.cmp-toggle, .shp-open) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.shx-acts :is(button.cmp-toggle, .shp-open):hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+/* « Comparer »: a secondary, outlined in 2 px like every secondary button (design/HANGAR.md §4), never yellow */
+.shx-acts > [role='group'] > .cmp-toggle {
+  height: 48px;
+  margin-right: 8px;
+  box-shadow: inset 0 0 0 2px var(--line-2);
+  color: var(--ink);
+}
+.shx-acts > [role='group'] > button.cmp-toggle:hover {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+/* already in the fleet or the comparator: a quiet state, the link takes the room and the cross stays at the end */
+.shx-acts .cmp-toggle.is-in {
+  padding: 0;
+  box-shadow: inset 0 0 0 2px var(--line-2);
+}
+.shx-acts .cmp-toggle.is-in svg {
+  color: var(--green-ink);
+}
+.shx-acts .cmp-toggle.is-in a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding: 0 12px;
+  color: var(--ink);
+}
+.shx-acts .cmp-toggle.is-in button {
+  align-self: stretch;
+  min-width: 40px;
+  border: 0;
+  border-left: 2px solid var(--line-2);
+  background: none;
+  color: var(--ink-2);
+}
+.shx-acts .shp-open span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--panel-hi);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+/* version, sources and « Personnaliser »: one line of small print */
+.shx-fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.shx-fine :is(.src-links, .game-version, .lay-bar) {
+  margin: 0;
+}
+.shx-fine .src-links {
+  display: inline-flex;
+  gap: 12px;
+}
+.shx-fine :is(.src-link, .game-version, .lay-bar button) {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.shx-fine :is(.src-link, .lay-bar button):is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+.shx-fine p.game-version {
+  text-transform: none;
+}
+/* « Personnaliser » stands out a little from the small print: an outline and a brighter ink */
+.shx-fine .lay-bar button {
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--panel) 60%, transparent);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.shx-fine .lay-bar button:is(:hover, :focus-visible) {
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+/* the photos of the ship, laid on the faded bottom of the picture; each opens the carousel at its place. Only where
+   the header has room beside the identity column: elsewhere the « Photos » button stands alone */
+.shx-thumbs {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 104px);
+  gap: 8px;
+}
+.shx-thumbs button {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 3;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: var(--cut-s);
+  background: var(--panel);
+  cursor: zoom-in;
+}
+.shx-thumbs button:hover {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+.shx-thumbs button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+@media (max-width: 1199px) {
+  .shx-thumbs {
+    display: none;
+  }
+}
+.shx-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--grade);
+}
+
+/* « Personnaliser » lives in the header: the bar under it shows only while the page is arranged */
+.shx + .lay-bar:not(.is-editing) {
+  display: none;
+}
+.shx + .lay-bar.is-editing {
+  margin: var(--sheet-gap, 16px) 0 0;
+}
+/* a tablet and a phone: the picture on top, faded towards the bottom, the name riding up over it */
+@media (max-width: 960px) {
+  .shx {
+    min-height: 0;
+    padding-top: 0;
+  }
+  .shx-img {
+    position: relative;
+    width: auto;
+    height: 320px;
+    margin: 0 -20px;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  }
+  .shx-body {
+    max-width: none;
+    margin-top: -120px;
+  }
+  /* the maker's name rides the picture: a plate keeps it readable on a bright one */
+  .shx-maker > span:not(.shx-career) {
+    padding: 3px 8px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+}
+/* a phone (375 × 812): the header is kept short so the figures start on the first screen */
+@media (max-width: 640px) {
+  .shx {
+    padding-bottom: 8px;
+  }
+  .shx-img {
+    height: 180px;
+  }
+  .shx-body {
+    gap: 10px;
+    margin-top: -64px;
+    padding-left: 14px;
+    border-left-width: 5px;
+  }
+  .shx-maker {
+    font-size: 11px;
+  }
+  .shx h1 {
+    margin-top: -2px;
+    font-size: clamp(52px, 16vw, 76px);
+  }
+  .shx h1.is-long {
+    font-size: clamp(40px, 11.5vw, 60px);
+  }
+  .shx h1.is-longer {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+  .shx-meta {
+    font-size: 14px;
+  }
+  .shx-prices {
+    gap: 6px 20px;
+    padding-top: 8px;
+  }
+  .shx-prices b {
+    font-size: 24px;
+  }
+  /* « Comparer » on its row, then the views side by side, each a labelled plate (an icon alone read as nothing) */
+  .shx-acts {
+    gap: 8px;
+  }
+  .shx-acts :is(.cmp-toggle, .shp-open) {
+    flex: none;
+    height: 44px;
+    min-width: 44px;
+    margin-right: 0;
+    padding: 0 10px;
+    font-size: 0;
+  }
+  .shx-acts > [role='group'] > .cmp-toggle {
+    height: 44px;
+    margin-right: 0;
+  }
+  .shx-acts .shp-open span {
+    font-size: 11px;
+  }
+  .shx-acts .cmp-toggle.is-in a {
+    padding: 0 12px;
+  }
+  .shx-acts .cmp-toggle.is-in button {
+    min-width: 34px;
+    font-size: 18px;
+  }
+  /* « Comparer » keeps its word and takes the rest of the row */
+  .shx-acts > [role='group'] > .cmp-toggle {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .shx-acts > [role='group'] > .cmp-toggle.is-in a {
+    font-size: 12px;
+  }
+  .shx-acts > [role='group'] > .cmp-toggle {
+    flex-basis: 100%;
+  }
+  .shx-acts .shp-open {
+    flex: 1 1 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 0 0 1px var(--line-2);
+    color: var(--ink);
+  }
+  .shx-fine {
+    gap: 2px 12px;
+    margin-top: -2px;
+    font-size: 10.5px;
+  }
+  .shx-fine .lay-bar button {
+    padding: 2px 7px;
+  }
+}
+
+/* ==========================================================================
+   the item sheets (weapons, armour, components, mining gear, Wikelo items): the same header, a shorter one, the
+   picture cropped where the item is (--shx-focus), the edge in the colour of the item's section (--shx-edge)
+   ========================================================================== */
+.shx--item {
+  min-height: 440px;
+  padding-bottom: 32px;
+}
+.shx--item .shx-img {
+  width: 62%;
+  max-height: 500px;
+}
+.shx--item .shx-img img {
+  object-position: var(--shx-focus, 50% 40%);
+}
+/* a drawing in place of a picture: whole, never cropped */
+.shx-img--art {
+  display: grid;
+  place-items: center;
+  padding: 24px 0 24px 18%;
+}
+.shx-img--art > * {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+.shx--item .shx-body {
+  max-width: 680px;
+  gap: 14px;
+}
+/* the other name (english, or the full one): small print under the title */
+.shx-sub {
+  margin: -4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.shx-meta .chip {
+  margin: 0;
+}
+.shx-meta > .is-rar {
+  padding: 2px 8px;
+  border: 2px solid var(--rar, var(--line-2));
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.shx-meta a.is-warn:hover {
+  background: var(--panel-hi);
+}
+/* the price chart button beside the price */
+.shx-prices dd {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.shx-prices dd .pc-btn {
+  align-self: center;
+  margin-left: 4px;
+}
+/* a price that is not one (« Pas en boutique »): words, not a figure */
+.shx-prices .is-none {
+  font-family: var(--font-body);
+  line-height: 1.3;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+/* the header's own links (« Tout le set », « Plan de fabrication »): the quiet plates of « Vue 3D » and « Photos » */
+.shx-acts .shx-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.shx-acts .shx-act:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+/* the first quiet action of a row sits on the edge of the text, its plate showing on hover */
+@media (min-width: 641px) {
+  .shx-acts > [role='group']:first-child > .shx-act:first-child {
+    margin-left: -12px;
+  }
+}
+.shx-act .shx-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--panel-hi);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.shx-acts .shx-act:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+/* the extra lines of the header (the tier of a component, a note): kept to the width of the text */
+.shx-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.shx-note a {
+  color: var(--ink);
+}
+
+/* the figures at a glance of an item: the same plates as the ship's, a figure made of words a little smaller */
+.glance--item {
+  margin-top: 0;
+}
+.glance--item .glance-head h2 {
+  font-size: clamp(32px, 3.2vw, 44px);
+}
+.gl-label svg {
+  flex: none;
+}
+.gl--text .gl-value b {
+  font-size: 34px;
+  line-height: 1;
+}
+.gl--red .gl-value b {
+  color: var(--red-ink);
+}
+.gl--amber .gl-value b {
+  color: var(--amber-ink);
+}
+.gl--green .gl-value b {
+  color: var(--green-ink);
+}
+.gl-value a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 960px) {
+  .shx--item {
+    min-height: 0;
+  }
+  .shx--item .shx-img {
+    width: auto;
+    height: 340px;
+    max-height: none;
+  }
+  .shx--item .shx-body {
+    max-width: none;
+    margin-top: -110px;
+  }
+  .shx-img--art {
+    padding: 16px 0 60px;
+  }
+  /* two plates a row: an odd last one takes the whole row */
+  .glance--item .gl:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .shx--item .shx-img {
+    height: 260px;
+  }
+  .shx--item .shx-body {
+    margin-top: -72px;
+  }
+  .shx-acts .shx-act {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 0 0 1px var(--line-2);
+    color: var(--ink);
+    white-space: normal;
+    text-align: center;
+  }
+  .glance--item .glance-head h2 {
+    font-size: 30px;
+  }
+  .gl--text .gl-value b {
+    font-size: 24px;
+  }
+}
+/* a guide that explains the sheet: the first thing of the small print, a little brighter */
+.shx-fine .shx-guide {
+  color: var(--ink-2);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.shx-fine .shx-guide:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+/* the specs of a Wikelo item under its header: label left, value right, in a plate */
+.item-specs {
+  max-width: 720px;
+  padding: 16px 20px;
+  font-size: 15px;
+}
+.item-specs dd {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* « Où l'obtenir » of an item sheet: each panel keeps its own height, a short one is not stretched beside a long list */
+[data-lay='gear'] .detail-cols {
+  align-items: start;
+}
+.shx--item + .lay-bar + .lay-zone .glance--item,
+.shx--item ~ .glance--item {
+  margin-top: 8px;
+}
+/* a long word never pushes the page sideways */
+.shx--item h1 {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,305 @@
+/* « Alimentation » of the ship page (components/power-lab.tsx) */
+/* the tone of the flight mode, as on the ship page: cyan in SCM, violet in NAV */
+.pw {
+  --pw: var(--cyan);
+  --pw-rgb: var(--cyan-rgb);
+  --pw-ink: var(--cyan-ink);
+  display: grid;
+  gap: 12px;
+}
+.pw--nav {
+  --pw: var(--violet);
+  --pw-rgb: var(--violet-rgb);
+  --pw-ink: var(--violet-ink-hi);
+}
+.pw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pw-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.pw-modes {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  overflow: hidden;
+}
+.pw-modes button {
+  padding: 5px 14px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pw-modes button.is-on {
+  background: rgba(var(--pw-rgb), 0.18);
+  color: var(--pw-ink);
+}
+/* the figures of the flight mode, small, one line that wraps */
+.pw-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--pw-rgb), 0.25);
+  border-radius: 0;
+  background: rgba(var(--pw-rgb), 0.05);
+}
+.pw-facts div {
+  min-width: 0;
+}
+.pw-facts dt {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.pw-facts dd {
+  margin: 1px 0 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pw-sum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pw-sum > div {
+  display: grid;
+  padding: 8px 14px;
+  border: 1px solid rgba(var(--pw-rgb), 0.3);
+  border-radius: 0;
+  background: linear-gradient(135deg, rgba(var(--pw-rgb), 0.1), transparent 70%);
+}
+.pw-sum b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+}
+.pw-sum small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.pw-sum.is-over > div:last-child {
+  border-color: var(--red);
+}
+.pw-sum.is-over > div:last-child b {
+  color: var(--red-ink);
+}
+.pw-warn {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--red-ink);
+}
+.pw-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pw-grid i {
+  width: 18px;
+  height: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  transform: skewX(-18deg);
+}
+.pw-grid i.is-used,
+.pw-grid i.is-half {
+  border-color: var(--pw);
+  background: rgba(var(--pw-rgb), 0.75);
+  box-shadow: 0 0 8px rgba(var(--pw-rgb), 0.45);
+}
+.pw-grid i.is-half {
+  background: rgba(var(--pw-rgb), 0.3);
+  box-shadow: none;
+}
+.pw-grid i.is-over {
+  border-color: var(--red);
+  background: rgba(var(--red-rgb), 0.7);
+  box-shadow: none;
+}
+/* one column per system, pips stacked from the bottom, as on the in-game power screen: flat segments in the tone of
+   the flight mode, the figure on top, the system's glyph and name under it as its switch */
+.pw-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  align-items: end;
+  gap: 12px 6px;
+  margin: 0;
+  padding: 14px 10px 10px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.02);
+}
+.pw-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pw-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pw-val small {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.pw-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 100%;
+  max-width: 34px;
+}
+.pw-pip {
+  position: relative;
+  width: 100%;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.07);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.pw-pip:disabled {
+  cursor: default;
+}
+.pw-pip:not(:disabled):hover {
+  background: rgba(var(--pw-rgb), 0.35);
+}
+.pw-pip.is-full {
+  background: var(--pw);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.pw-pip.is-half {
+  background: linear-gradient(90deg, var(--pw) 50%, rgba(var(--wash-rgb), 0.07) 50%);
+}
+.pw-pip:focus-visible {
+  outline: 2px solid var(--pw);
+  outline-offset: 2px;
+}
+/* the least a system needs to stay on: a small amber notch on the left of that pip */
+.pw-pip.is-min::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: -5px;
+  width: 3px;
+  border-radius: 0;
+  background: var(--amber);
+}
+.pw-pip--none {
+  display: block;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: default;
+}
+.pw-col.is-off .pw-stack,
+.pw-col.is-off .pw-val {
+  opacity: 0.4;
+}
+.pw-sw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 2px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.pw-sw svg {
+  color: var(--pw-ink);
+}
+.pw-sw:hover:not(:disabled) {
+  background: rgba(var(--pw-rgb), 0.1);
+  color: var(--ink);
+}
+.pw-sw:focus-visible {
+  outline: 2px solid var(--pw);
+  outline-offset: 1px;
+}
+.pw-sw[aria-pressed='false'] {
+  color: var(--ink-3);
+}
+.pw-sw[aria-pressed='false'] svg {
+  color: var(--ink-3);
+}
+.pw-sw[aria-pressed='false']:not(:disabled) .pw-name {
+  text-decoration: line-through;
+}
+.pw-sw:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.pw-name {
+  max-width: 100%;
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-align: center;
+  /* a long word breaks at a hyphen (« Propul-seurs »), never anywhere: break-word only as a last resort */
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+@media (max-width: 640px) {
+  .pw-name {
+    font-size: 10px;
+    letter-spacing: -0.01em;
+  }
+}
+.pw-scale {
+  margin: -6px 0 0;
+  font-size: 12px;
+  text-align: right;
+}
+.pw-mode {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--amber-ink-hi);
+}
+.pw-foot {
+  margin: 0;
+  font-size: 13px;
+}
+.pw-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pw-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-pip {
+    transition: none;
+  }
+}

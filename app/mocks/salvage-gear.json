@@ -1,0 +1,120 @@
+{
+  "version": "4.10.2",
+  "heads": [
+    {
+      "slug": "baler-salvage-head",
+      "name": "Baler Salvage Head",
+      "manufacturer": "Greycat Industrial",
+      "image": "https://example.com/mock/9bjn9b.png",
+      "price": null,
+      "shops": [],
+      "size": 2,
+      "modules": 3,
+      "range": 160
+    },
+    {
+      "slug": "salvation-salvage-head",
+      "name": "Salvation Salvage Head",
+      "manufacturer": "Roberts Space Industries",
+      "image": null,
+      "price": null,
+      "shops": [],
+      "size": 2,
+      "modules": 1,
+      "range": 160
+    }
+  ],
+  "beams": [
+    {
+      "slug": "suregrip-hv-s1-tractor-beam",
+      "name": "SureGrip HV-S1 Tractor Beam",
+      "manufacturer": "Greycat Industrial",
+      "image": null,
+      "price": 4300,
+      "shops": [
+        {
+          "name": "Refinery Shop - Pyro Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 4610
+        },
+        {
+          "name": "Refinery Shop - ARC-L1",
+          "system": "Stanton",
+          "price": 5090
+        }
+      ],
+      "size": 1,
+      "force": 663650,
+      "range": 120,
+      "fullStrength": 65,
+      "angle": 60,
+      "tether": 1.7,
+      "craftable": true
+    },
+    {
+      "slug": "durus-tractor-beam",
+      "name": "Durus Tractor Beam",
+      "manufacturer": "Argo Astronautics",
+      "image": null,
+      "price": null,
+      "shops": [],
+      "size": 1,
+      "force": 569940,
+      "range": 75,
+      "fullStrength": 45,
+      "angle": 60,
+      "tether": 1.7,
+      "craftable": false
+    }
+  ],
+  "modules": [
+    {
+      "slug": "cinch-scraper-module",
+      "name": "Cinch Scraper Module",
+      "manufacturer": "Greycat Industrial",
+      "image": null,
+      "price": 10570,
+      "shops": [
+        {
+          "name": "Cousin Crow's Orison",
+          "system": "Stanton",
+          "price": 11700
+        },
+        {
+          "name": "Dumper's GrimHEX",
+          "system": "Stanton",
+          "price": 11550
+        }
+      ],
+      "kind": "scraper",
+      "speed": 0.7,
+      "radius": 1.5,
+      "efficiency": 1,
+      "craftable": true
+    },
+    {
+      "slug": "trawler-scraper-module",
+      "name": "Trawler Scraper Module",
+      "manufacturer": "Greycat Industrial",
+      "image": "https://example.com/mock/cho6em.png",
+      "price": 26690,
+      "shops": [
+        {
+          "name": "Platinum Everus",
+          "system": "Stanton",
+          "price": 26510
+        },
+        {
+          "name": "Cousin Crow's Orison",
+          "system": "Stanton",
+          "price": 35460
+        }
+      ],
+      "kind": "scraper",
+      "speed": 0.04,
+      "radius": 6,
+      "efficiency": 0.6,
+      "craftable": true
+    }
+  ]
+}

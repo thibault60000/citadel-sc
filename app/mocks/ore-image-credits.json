@@ -1,0 +1,12 @@
+{
+  "quantainium-raw": {
+    "source": "galactapedia",
+    "page": "https://robertsspaceindustries.com/galactapedia/article/bBzkEK7Ojd-quantainium"
+  },
+  "beryl-raw": {
+    "source": "commons",
+    "page": "https://example.com/mock/dij2ug",
+    "author": "Reno Chris at English Wikipedia",
+    "license": "Public domain"
+  }
+}

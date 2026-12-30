@@ -1,0 +1,481 @@
+/* the styles of components/ship-holo/, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.holo-stage {
+  touch-action: none;
+}
+
+.holo-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.holo-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+/* the loader of the 3D view: a technical plate over the site's 24 px grid, a hexagon whose outline runs, the step
+   in condensed spaced capitals, the download in mono figures and a thin bar, the four steps below */
+.holo-load {
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(var(--line-rgb), 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(var(--line-rgb), 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--bg-2);
+  text-align: center;
+}
+
+.holo-load-hex {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 4px;
+  overflow: visible;
+}
+
+.holo-load-hex polygon {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.holo-load-hex-frame {
+  stroke: rgba(var(--line-rgb), 0.18);
+  stroke-width: 1.5;
+}
+
+.holo-load-hex-run {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 22 78;
+  filter: none;
+  animation: holo-run 1.6s linear infinite;
+}
+
+.holo-load-hex-in {
+  stroke: rgba(var(--line-rgb), 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  transform-origin: 60px 60px;
+  animation: holo-spin 9s linear infinite reverse;
+}
+
+.holo-load-step {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.holo-load-pct {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.holo-load-bar {
+  position: relative;
+  width: min(260px, 70%);
+  height: 4px;
+  background: rgba(var(--line-rgb), 0.12);
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+
+.holo-load-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+  box-shadow: none;
+  transition: width 0.2s ease-out;
+}
+
+.holo-load-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.holo-load-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.holo-load-steps li {
+  padding: 3px 9px;
+  border: 1px solid var(--line-2);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.holo-retry {
+  margin-top: 6px;
+  padding: 7px 16px;
+  border: 1px solid var(--cyan);
+  border-radius: 0;
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-load-hex-run,
+  .holo-load-hex-in {
+    animation: none;
+  }
+}
+
+.holo-looks {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--wash-rgb), 0.03);
+}
+
+.holo-looks button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.holo-head {
+  flex-wrap: wrap;
+}
+
+.holo-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--wash-rgb), 0.03);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* the plan of the ship, an SVG sheet over the scene, letterboxed in the stage */
+.holo-plan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.holo-plan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.holo-save + .holo-share {
+  margin-left: 0;
+}
+
+/* the overlay of the 3D view: dimension labels and notes moved by the scene each frame, over the canvas */
+.holo-dim,
+.holo-note,
+.holo-leads {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.holo-leads {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.holo-dim {
+  padding: 2px 8px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--float-rgb), 0.8);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.holo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 190px;
+  padding: 8px 11px 8px 9px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-left-width: 3px;
+  background: rgba(var(--float-rgb), 0.82);
+  box-shadow: 0 6px 22px rgba(var(--shadow-rgb), calc(0.45 * var(--shadow-k)));
+  will-change: transform;
+}
+
+.holo-note-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+
+.holo-note-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.holo-note-text small {
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.holo-note-text b {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.holo-note-text em {
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-style: normal;
+}
+
+@media (max-width: 640px) {
+  .holo-note {
+    max-width: 140px;
+    padding: 5px 8px 5px 6px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .holo-note-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .holo-note-text b {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .holo-note-text em {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .holo-dim {
+    font-size: 10px;
+  }
+}
+
+/* the paints: a strip of their store pictures under the stage, the one shown lit; the stage gives it room */
+.holo-stage.has-skins {
+  max-height: calc(100vh - 320px);
+}
+.holo-skins {
+  display: flex;
+  gap: 8px;
+  padding: 2px 2px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.holo-skin {
+  flex: none;
+  display: grid;
+  grid-template-rows: 54px auto;
+  gap: 5px;
+  width: 112px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.03);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+.holo-skin img,
+.holo-skin > i {
+  width: 100%;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.06);
+}
+.holo-skin-none {
+  display: block;
+  background: rgba(var(--wash-rgb), 0.06) !important;
+}
+.holo-skin span {
+  overflow: hidden;
+  padding: 0 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.holo-skin:hover {
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.holo-skin.is-on {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--ink);
+}
+.holo-skin:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+/* the textured model or a paint on its way */
+.holo-skin-load {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  gap: 6px;
+  min-width: 220px;
+  padding: 8px 14px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--float-rgb), 0.8);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+.holo-skin-load i {
+  display: block;
+  height: 4px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.1);
+  overflow: hidden;
+}
+.holo-skin-load b {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.2s;
+}
+.holo-skin-load.is-error {
+  border-color: rgba(var(--red-rgb), 0.5);
+  color: var(--red-ink);
+}
+
+@media (max-width: 640px) {
+  .holo-skins {
+    gap: 6px;
+  }
+  .holo-skin {
+    grid-template-rows: 44px auto;
+    width: 92px;
+  }
+  .holo-skin img,
+  .holo-skin > i {
+    height: 44px;
+  }
+}
+
+/* the light view of a phone: the ship alone, the whole screen, a name and a close button */
+.shp.is-lite {
+  padding: 0;
+  background: var(--bg);
+  place-items: stretch;
+}
+.shp.is-lite .shp-box {
+  gap: 0;
+  height: 100%;
+}
+.shp.is-lite .shp-head {
+  flex-wrap: nowrap;
+  padding: 10px 12px 10px 16px;
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+.shp.is-lite .shp-head b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shp.is-lite .shp-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.shp.is-lite .shp-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  touch-action: none;
+}
+.shp.is-lite .shp-credit {
+  justify-content: center;
+  padding: 10px 16px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.shp.is-lite .holo-load-steps {
+  display: none;
+}

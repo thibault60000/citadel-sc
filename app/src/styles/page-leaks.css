@@ -1,0 +1,234 @@
+/* the styles of app/leaks/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* pictures pasted as html (private leaks page): a thin frame */
+.lk-html img {
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+
+/* -------------------------------------------------------------- leaks -- */
+
+.lk-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.lk-filters a {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.lk-filters a span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.lk-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: var(--line-2);
+}
+
+.lk-day {
+  margin-bottom: 30px;
+}
+
+.lk-day-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.lk-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.lk-item {
+  min-width: 0;
+  padding: 20px 22px;
+  border-left: 3px solid var(--amber);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .lk-item {
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lk-item h2 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lk-pics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lk-item h2 {
+  margin: 8px 0 8px;
+  font-size: 22px;
+}
+
+.lk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lk-src {
+  padding: 2px 9px;
+  border-radius: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+
+.lk-src--cavalera {
+  background: rgba(var(--wash-rgb), 0.08);
+  color: var(--ink);
+}
+
+.lk-src--spaceloop {
+  background: rgba(var(--violet-rgb), 0.18);
+  color: var(--violet-ink-hi);
+}
+
+.lk-src--scf {
+  background: rgba(var(--violet-rgb), 0.2);
+  color: var(--p-b9c0ff, #b9c0ff);
+}
+
+.lk-src--pipeline {
+  background: rgba(var(--green-rgb), 0.16);
+  color: var(--green-ink-hi);
+}
+
+.lk-src--reddit {
+  background: rgba(var(--amber-rgb), 0.18);
+  color: var(--p-fdba74, #fdba74);
+}
+
+.lk-summary {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  max-width: 900px;
+}
+
+.lk-pics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lk-pics img {
+  /* the whole picture, never cropped: transparent renders and wide captures alike */
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--bg-2);
+  border-radius: 0;
+  border: 1px solid var(--line);
+}
+
+.lk-more {
+  margin: 8px 0;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+}
+
+.lk-more summary {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.lk-more--vo summary {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.lk-html {
+  padding: 4px 18px 16px;
+  max-height: 70vh;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.lk-html h2,
+.lk-html h3,
+.lk-html h4 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.lk-html img {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  height: auto;
+  margin: 10px auto;
+  border-radius: 0;
+}
+
+.lk-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.lk-pics--one {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lk-pics--one img {
+  aspect-ratio: auto;
+  max-height: 480px;
+}
+
+.lk-html table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.lk-html td,
+.lk-html th {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+}
+
+.lk-html a {
+  color: var(--cyan-ink);
+}

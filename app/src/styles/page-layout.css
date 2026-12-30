@@ -1,0 +1,384 @@
+/* the styles of components/page-layout/, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ==========================================================================
+   sheets the visitor arranges (components/page-layout/, lib/layout.ts)
+   ========================================================================== */
+.lay-zone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zone-gap, 56px);
+}
+/* the space between blocks is the zone's, not the blocks' own top margin (.section): whichever block comes first,
+   it sits right under the « Personnaliser » bar, at the same distance as the header above it */
+.lay-zone > .lay-block > .lay-body > :first-child {
+  margin-top: 0;
+}
+/* a ship's glance and gallery, close together */
+.lay-zone[data-zone='top'] {
+  --zone-gap: 14px;
+}
+.ship-grid + [data-zone='bottom'] {
+  margin-top: 56px;
+}
+
+.lay-block {
+  min-width: 0;
+  position: relative;
+}
+
+/* the button, out of the way: under the header, on the right */
+.lay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  /* the same space above and below it */
+  margin: 18px 0;
+  position: relative;
+  z-index: 5;
+}
+
+.lay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.lay-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+
+.lay-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lay-btn--hidden {
+  color: var(--amber-ink);
+  border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+}
+
+.lay-btn--hidden:hover {
+  color: var(--amber-ink) !important;
+  border-color: var(--amber) !important;
+}
+
+.lay-btn--done {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #12110e;
+  font-weight: 700;
+}
+
+.lay-btn--done:hover {
+  color: #12110e !important;
+  filter: brightness(1.08);
+}
+
+.lay-hidden {
+  position: relative;
+}
+
+.lay-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: min(300px, calc(100vw - 32px));
+  padding: 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+
+.lay-menu p {
+  margin: 2px 4px 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lay-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lay-menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px 6px 6px;
+  border-radius: 0;
+  font-size: 13.5px;
+}
+
+.lay-menu li:hover {
+  background: var(--panel-hi);
+}
+
+.lay-menu li button,
+.lay-menu-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--cyan-ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lay-menu-all {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 6px;
+}
+
+.lay-bar-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--violet) 22%, transparent);
+  color: var(--violet-ink);
+}
+
+.lay-bar-text {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.lay-bar-text b {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.lay-bar-text span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.lay-bar-text svg {
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--violet-ink);
+}
+
+.lay-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lay-count {
+  font-size: 12.5px;
+  color: var(--amber-ink);
+}
+
+.lay-block-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 6px 6px 4px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--panel-solid) 92%, var(--violet));
+  border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent);
+}
+
+.lay-grip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  border: 0;
+  background: none;
+  color: var(--violet-ink);
+  cursor: grab;
+  touch-action: none;
+}
+
+.lay-block-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.lay-block-state {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lay-arrows {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.lay-arrows button,
+.lay-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: 0;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.lay-arrows button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.lay-eye {
+  flex: none;
+  border-color: var(--line-2);
+}
+
+.lay-block[data-drop='before']::before,
+.lay-block[data-drop='after']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 3px;
+  border-radius: 0;
+  background: var(--violet);
+}
+
+.lay-block[data-drop='before']::before {
+  top: -14px;
+}
+
+.lay-block[data-drop='after']::after {
+  bottom: -14px;
+}
+
+@media (max-width: 640px) {
+  .lay-bar-text {
+    min-width: 0;
+    flex-basis: calc(100% - 50px);
+  }
+}
+
+@media (max-width: 640px) {
+  .lay-bar-text span {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lay-bar-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  .lay-eye span {
+    display: none;
+  }
+}
+
+@media print {
+  .lay-bar {
+    display: none;
+  }
+}
+
+/* a sheet never arranged: on arrival the button breathes for five seconds (CALL_MS), a yellow ring that swells and
+   fades four times, then it goes back to its discreet self */
+.lay-btn.is-calling {
+  position: relative;
+  color: var(--cyan-ink);
+  border-color: rgba(var(--cyan-rgb), 0.55);
+  animation: lay-breathe 1.25s ease-in-out 4;
+}
+.lay-btn.is-calling svg {
+  animation: lay-breathe-ico 1.25s ease-in-out 4;
+}
+@keyframes lay-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(var(--cyan-rgb), 0),
+      0 0 0 rgba(var(--cyan-rgb), 0);
+    background: color-mix(in srgb, var(--panel) 70%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(var(--cyan-rgb), 0.14);
+    background: rgba(var(--cyan-rgb), 0.14);
+  }
+}
+@keyframes lay-breathe-ico {
+  50% {
+    transform: scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lay-btn.is-calling,
+  .lay-btn.is-calling svg {
+    animation: none;
+  }
+  .lay-btn.is-calling {
+    background: rgba(var(--cyan-rgb), 0.12);
+  }
+}
+
+/* « Ultra compact » switched on */
+.lay-btn--compact.is-on {
+  color: var(--ink);
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}

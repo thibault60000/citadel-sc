@@ -1,0 +1,624 @@
+/* the styles of components/ship-scene.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ==========================================================================
+   keybind scenes: one looping clip per action
+   ========================================================================== */
+.sc-scene {
+  position: relative;
+  height: 260px;
+  border-radius: 0;
+  overflow: hidden;
+  /* a plain Hangar plate: no sky gradient, no starfield, no glow (design/HANGAR.md) */
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  perspective: 700px;
+}
+
+.sc-space,
+.sc-world {
+  position: absolute;
+  inset: -50%;
+}
+
+.sc-stars {
+  display: none;
+}
+
+.sc-actor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.sc-ship {
+  position: relative;
+  width: 104px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sc-ship-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.sc-shield {
+  fill: rgba(var(--blue-rgb), 0.08);
+  stroke: rgba(var(--blue-rgb), 0.7);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.sc-gear rect {
+  fill: #94a3b8;
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.sc-light {
+  fill: rgba(255, 245, 200, 0.18);
+  opacity: 0;
+}
+
+.sc-rcs {
+  fill: #9fe8ff;
+  opacity: 0;
+  filter: blur(1px);
+}
+
+.sc-engines path {
+  fill: var(--blue);
+  filter: none;
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0.6);
+  opacity: 0.8;
+}
+
+.sc-pad {
+  position: absolute;
+  width: 150px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px dashed rgba(var(--amber-rgb), 0.5);
+  top: 58%;
+  opacity: 0;
+}
+
+.sc-speed {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(159, 232, 255, 0.35) 22px 24px);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+}
+
+.sc-fx > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+}
+
+.sc-beam {
+  width: 4px;
+  height: 120px;
+  margin-left: -2px;
+  margin-top: -150px;
+  background: linear-gradient(0deg, #f472b6, rgba(244, 114, 182, 0));
+}
+
+.sc-shot {
+  width: 3px;
+  height: 18px;
+  margin-left: -22px;
+  margin-top: -70px;
+  background: var(--amber);
+}
+
+.sc-shot-2 {
+  margin-left: 20px;
+}
+
+.sc-missile {
+  width: 5px;
+  height: 22px;
+  margin-top: -40px;
+  background: #e2e8f0;
+  box-shadow: 0 14px 10px -2px rgba(251, 146, 60, 0.8);
+}
+
+.sc-flare {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 60px;
+  margin-left: -30px;
+  background: var(--amber);
+}
+
+.sc-flare-2 {
+  margin-left: 24px;
+}
+
+.sc-wave {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+}
+
+.sc-rock {
+  width: 50px;
+  height: 40px;
+  margin: -150px 0 0 -25px;
+  border-radius: 0;
+  background: radial-gradient(circle at 35% 35%, #8b7a6a, #3b322a);
+}
+
+.sc-port {
+  width: 70px;
+  height: 18px;
+  margin: -140px 0 0 -35px;
+  border-radius: 0;
+  background: #334155;
+  border: 2px solid #94a3b8;
+}
+
+.sc-boom {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #fbbf24 35%, #ef4444 60%, transparent 70%);
+}
+
+.an-strafe-forward .sc-ship {
+  animation: sc-fwd 2.4s ease-in-out infinite;
+}
+
+.an-strafe-forward .sc-engines path {
+  transform: scaleY(1.5);
+}
+
+.an-strafe-back .sc-ship {
+  animation: sc-fwd 2.4s ease-in-out infinite reverse;
+}
+
+.an-strafe-back .sc-rcs-f {
+  animation: sc-fade-pulse 1.2s infinite;
+}
+
+.an-strafe-left .sc-ship,
+.an-strafe-right .sc-ship {
+  animation: sc-side 2.4s ease-in-out infinite;
+}
+
+.an-strafe-left .sc-ship {
+  animation-direction: reverse;
+}
+
+.an-strafe-left .sc-rcs-r,
+.an-strafe-right .sc-rcs-l {
+  animation: sc-fade-pulse 1.2s infinite;
+}
+
+.an-strafe-up .sc-ship,
+.an-strafe-down .sc-ship {
+  animation: sc-updown 2.4s ease-in-out infinite;
+}
+
+.an-strafe-down .sc-ship {
+  animation-direction: reverse;
+}
+
+.an-roll-left .sc-ship {
+  animation: sc-roll 2.2s linear infinite reverse;
+}
+
+.an-roll-right .sc-ship {
+  animation: sc-roll 2.2s linear infinite;
+}
+
+.an-pitch .sc-ship {
+  animation: sc-pitch 2.4s ease-in-out infinite;
+}
+
+.an-yaw .sc-ship {
+  animation: sc-yaw 2.4s ease-in-out infinite;
+}
+
+.an-boost .sc-engines path {
+  animation: sc-flame-big 0.25s infinite;
+}
+
+.an-boost .sc-speed,
+.an-cruise .sc-speed {
+  opacity: 1;
+  animation: sc-speedlines 0.35s linear infinite;
+}
+
+.an-cruise .sc-speed {
+  animation-duration: 0.8s;
+  opacity: 0.6;
+}
+
+.an-boost .sc-ship {
+  animation: sc-fwd 3s ease-in-out infinite;
+}
+
+.an-brake .sc-ship,
+.an-spacebrake .sc-ship {
+  animation: sc-stop 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.an-brake .sc-rcs-f,
+.an-spacebrake .sc-rcs-f {
+  animation: sc-fade-pulse 2s infinite;
+}
+
+.an-spacebrake .sc-rcs-l,
+.an-spacebrake .sc-rcs-r {
+  animation: sc-fade-pulse 2s infinite;
+}
+
+.an-decoupled .sc-ship {
+  animation: sc-drift 3s linear infinite;
+}
+
+.an-quantum .sc-ship {
+  animation: sc-quantum 3s ease-in infinite;
+}
+
+.an-landing-gear .sc-gear rect {
+  animation: sc-gear-down 2.4s ease-out infinite alternate;
+}
+
+.an-landing .sc-ship,
+.an-vtol .sc-ship {
+  animation: sc-land 3s ease-out infinite;
+}
+
+.an-landing .sc-pad,
+.an-vtol .sc-pad {
+  opacity: 1;
+}
+
+.an-landing .sc-gear rect {
+  transform: scaleY(1);
+}
+
+.an-docking .sc-ship {
+  animation: sc-dock 3s ease-out infinite;
+}
+
+.an-docking .sc-port {
+  opacity: 1;
+}
+
+.an-lights .sc-light {
+  animation: sc-blink 1.6s infinite;
+}
+
+.an-power .sc-ship {
+  animation: sc-blink 2s infinite;
+}
+
+.an-shields .sc-shield {
+  animation: sc-fade-pulse 1.8s infinite;
+}
+
+.an-fire .sc-shot {
+  animation: sc-shoot 0.5s linear infinite;
+}
+
+.an-fire .sc-shot-2 {
+  animation-delay: 0.25s;
+}
+
+.an-missile .sc-missile {
+  animation: sc-missile-fly 1.6s ease-in infinite;
+}
+
+.an-countermeasure .sc-flare {
+  animation: sc-flare-drop 1.2s ease-out infinite;
+}
+
+.an-countermeasure .sc-flare-2 {
+  --fx: 40px;
+  animation-delay: 0.3s;
+}
+
+.an-scan .sc-wave,
+.an-ping .sc-wave {
+  animation: sc-ping 1.8s ease-out infinite;
+}
+
+.an-mining-mode .sc-rock,
+.an-mining-fire .sc-rock,
+.an-salvage-mode .sc-rock,
+.an-tractor .sc-rock {
+  opacity: 1;
+}
+
+.an-mining-fire .sc-beam,
+.an-tractor .sc-beam {
+  animation: sc-beam-on 2s infinite;
+}
+
+.an-salvage-mode .sc-beam {
+  animation: sc-beam-on 2s infinite;
+  filter: none;
+  background: linear-gradient(0deg, var(--blue), transparent);
+}
+
+.an-tractor .sc-beam {
+  background: linear-gradient(0deg, var(--violet), transparent);
+}
+
+.an-mining-mode .sc-wave {
+  animation: sc-ping 2s ease-out infinite;
+  border-color: #f472b6;
+}
+
+.an-self-destruct .sc-boom {
+  animation: sc-explode 2.4s ease-out infinite;
+}
+
+.an-self-destruct .sc-ship {
+  animation: sc-blink 2.4s infinite reverse;
+}
+
+.an-eject .sc-canopy {
+  animation: sc-blink 1s infinite;
+}
+
+.an-eject .sc-ship {
+  animation: sc-fwd 3s ease-in-out infinite;
+}
+
+/* --- cockpit view: the world moves around a fixed canopy --- */
+.sc-cockpit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sc-cockpit .sc-world {
+  will-change: transform;
+}
+
+.sc-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(var(--amber-rgb), 0.35), rgba(120, 60, 20, 0.25) 6%, #1b120c 60%);
+  border-top: 1px solid rgba(var(--amber-rgb), 0.7);
+}
+
+.sc-target {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #94a3b8, #334155);
+  opacity: 0;
+}
+
+.sc-streaks {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0 7deg, rgba(159, 232, 255, 0.28) 7deg 8deg);
+  mask-image: radial-gradient(circle, transparent 18%, #000 60%);
+}
+
+.sc-hud {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.sc-hud-reticle {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(var(--blue-rgb), 0.85);
+  border-radius: 50%;
+}
+
+.sc-hud-tag {
+  position: absolute;
+  bottom: 30%;
+  font: 600 12px var(--font-mono);
+  color: var(--blue-ink);
+  letter-spacing: 0.1em;
+}
+
+.sc-canopy-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sc-canopy-frame path {
+  fill: none;
+  stroke: #0b111c;
+  stroke-width: 26;
+  stroke-linejoin: round;
+}
+
+/* --- on foot --- */
+.sc-actor--pilot .sc-floor {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(var(--blue-rgb), 0.6), transparent);
+}
+
+.sc-pilot-svg {
+  width: 70px;
+  overflow: visible;
+}
+
+.sc-pilot,
+.sc-pilot * {
+  transform-box: fill-box;
+}
+
+.sc-arm,
+.sc-leg {
+  transform-origin: top center;
+}
+
+.sc-gun {
+  opacity: 0;
+}
+
+.an-walk .sc-pilot-svg {
+  animation: sc-walk-across 3s linear infinite alternate;
+}
+
+.an-sprint .sc-pilot-svg {
+  animation: sc-walk-across 1.4s linear infinite alternate;
+}
+
+.an-walk .sc-leg-l,
+.an-walk .sc-arm-r {
+  animation: sc-swing 0.7s ease-in-out infinite;
+}
+
+.an-walk .sc-leg-r,
+.an-walk .sc-arm-l {
+  animation: sc-swing 0.7s ease-in-out infinite reverse;
+}
+
+.an-sprint .sc-leg-l,
+.an-sprint .sc-arm-r {
+  animation: sc-swing 0.35s ease-in-out infinite;
+}
+
+.an-sprint .sc-leg-r,
+.an-sprint .sc-arm-l {
+  animation: sc-swing 0.35s ease-in-out infinite reverse;
+}
+
+.an-crouch .sc-pilot {
+  transform-origin: bottom;
+  animation: sc-crouch 1.6s ease-in-out infinite;
+}
+
+.an-prone .sc-pilot {
+  transform-origin: bottom center;
+  animation: sc-prone 2.4s ease-in-out infinite;
+}
+
+.an-jump .sc-pilot-svg {
+  animation: sc-jump 1.2s ease-in-out infinite;
+}
+
+.an-lean .sc-pilot {
+  transform-origin: bottom center;
+  animation: sc-lean 2s ease-in-out infinite;
+}
+
+.an-melee .sc-arm-r {
+  animation: sc-punch 0.8s ease-in-out infinite;
+}
+
+.an-reload .sc-gun,
+.an-holster .sc-gun,
+.an-weapon-swap .sc-gun,
+.an-zoom .sc-gun {
+  opacity: 1;
+}
+
+.an-reload .sc-arm-l {
+  animation: sc-swing 0.6s ease-in-out infinite;
+}
+
+.an-holster .sc-gun,
+.an-weapon-swap .sc-gun {
+  animation: sc-blink 1.4s infinite;
+}
+
+.an-interact .sc-arm-r,
+.an-doors .sc-arm-r,
+.an-inventory .sc-arm-l,
+.an-emote .sc-arm-r {
+  animation: sc-punch 1.6s ease-in-out infinite;
+}
+
+.an-exit-seat .sc-pilot-svg {
+  animation: sc-walk-across 2s ease-out infinite;
+}
+
+.an-headlook .sc-pilot circle,
+.an-zoom .sc-pilot circle {
+  animation: sc-lean 2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* --- menus --- */
+.sc-glass {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 110px;
+  margin: -55px 0 0 -75px;
+  border-radius: 0;
+  border: 2px solid rgba(var(--blue-rgb), 0.8);
+  background: rgba(var(--blue-rgb), 0.08);
+  box-shadow: none;
+  animation: sc-glass 2.4s ease-in-out infinite;
+}
+
+.sc-glass-ring {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+}
+
+.sc-glass-grid {
+  position: absolute;
+  inset: 22px 14px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sc-glass-grid span {
+  border-radius: 0;
+  background: rgba(var(--blue-rgb), 0.3);
+}
+
+.an-map .sc-glass-grid {
+  grid-template-columns: 1fr;
+}
+
+.an-map .sc-glass-grid span:not(:first-child) {
+  display: none;
+}
+
+.an-map .sc-glass-grid span:first-child {
+  background: radial-gradient(circle at 40% 50%, #f2b84b 3px, transparent 4px), radial-gradient(circle, rgba(var(--blue-rgb), 0.35) 30%, transparent 31%);
+}

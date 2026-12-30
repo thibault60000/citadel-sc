@@ -1,0 +1,78 @@
+/* the styles of components/price-chart-button.tsx: a ghost icon button beside a price */
+
+.pc-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition:
+    color 0.11s,
+    border-color 0.11s,
+    background 0.11s;
+}
+
+.pc-btn:hover,
+.pc-btn:focus-visible {
+  color: var(--cyan);
+  border-color: rgba(var(--blue-rgb), 0.34);
+  background: var(--cyan-soft);
+}
+
+/* in a price card of a sheet: top right corner */
+.fact:has(> .pc-btn) {
+  position: relative;
+  padding-right: 38px;
+}
+
+.fact > .pc-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* on a terminal tile: beside the tile's own link, never inside it */
+.spot-act {
+  position: relative;
+}
+
+.spot-act > .spot {
+  height: 100%;
+  padding-right: 42px;
+}
+
+.spot-act > .pc-btn {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  background: color-mix(in srgb, var(--panel-solid) 70%, transparent);
+}
+
+.spot-act > .pc-btn:hover,
+.spot-act > .pc-btn:focus-visible {
+  background: var(--cyan-soft);
+}
+
+/* in a block head, next to its other actions */
+.block-head .pc-btn {
+  margin-left: auto;
+}
+
+@media (hover: none) {
+  .pc-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* after a section's small heading */
+h3 > .pc-btn {
+  margin-left: 4px;
+  vertical-align: middle;
+}

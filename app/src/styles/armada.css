@@ -1,0 +1,1242 @@
+/* « Armada » (components/armada/): the stage, its tools and the settings beside it */
+/* an editor wants room: the page is wider than the site's column on a large screen */
+.arm {
+  --arm-w: min(100vw - var(--nav-w, 0px) - 48px, 1760px);
+  display: grid;
+  gap: 12px;
+  width: var(--arm-w);
+  margin-inline: calc((100% - var(--arm-w)) / 2);
+}
+.arm-loading {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+}
+.arm-empty,
+.arm-note {
+  margin: 0;
+}
+.arm-note {
+  font-size: 13px;
+}
+
+/* the bar: scenes on the left, actions on the right */
+.arm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.arm-scenes,
+.arm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.arm-bar .btn {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.arm-scene-name {
+  width: 170px;
+}
+.arm-guest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* inputs shared by the bar, the panel and the dialog */
+.arm-input,
+.sel.arm-select {
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.55);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.arm-input:focus-visible,
+.sel.arm-select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+.sel.arm-select {
+  max-width: 100%;
+  cursor: pointer;
+}
+.arm-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.05);
+  color: var(--ink-2);
+  font-size: 15px;
+  cursor: pointer;
+}
+.arm-icon:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan-ink);
+}
+.arm-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.arm-redo svg {
+  transform: scaleX(-1);
+}
+
+/* the stage and the panel side by side; the panel goes under on a narrow screen */
+.arm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: start;
+}
+.arm--viewer .arm-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.arm-stage-wrap {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  justify-items: center;
+}
+.arm-fit {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+}
+/* never taller than the window: a story is drawn narrower rather than cut */
+.arm-stage {
+  position: relative;
+  width: min(100%, calc((100vh - 150px) * var(--arm-ratio, 1.78)));
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background-color: var(--bg-2);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+.arm-stage.is-clear {
+  background-color: #1a1f27;
+  background-image:
+    linear-gradient(45deg, #252b35 25%, transparent 25%, transparent 75%, #252b35 75%),
+    linear-gradient(45deg, #252b35 25%, transparent 25%, transparent 75%, #252b35 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+}
+.arm-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  outline: none;
+}
+.arm-stage canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cyan);
+}
+.arm-stage canvas.is-over {
+  cursor: grab;
+}
+.arm-stage canvas.is-over:active {
+  cursor: grabbing;
+}
+.arm-stage-note {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--float-rgb), 0.86);
+  font-size: 13px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.arm-stage-note .ldr {
+  flex-direction: row;
+  gap: 8px;
+}
+.arm-warn {
+  color: var(--amber-ink);
+}
+/* nothing on the scene yet */
+.arm-stage-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 16px;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* the tools of the selection, under the stage */
+.arm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel);
+}
+.arm-tools b {
+  margin-right: 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.arm-tools .btn {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 14px;
+}
+/* the tools of a frame: its caption, shape and colour */
+.arm-tools .arm-frame-label {
+  flex: 1 1 180px;
+  max-width: 280px;
+  height: 34px;
+}
+.arm-tools .arm-frame-colors {
+  padding: 0 4px;
+}
+.arm-tools .arm-frame-colors button {
+  width: 20px;
+  height: 20px;
+}
+.arm-frame-add {
+  display: inline-flex;
+  gap: 12px;
+}
+.arm-align button.is-on {
+  background: rgba(var(--cyan-rgb), 0.18);
+  color: var(--cyan-ink);
+}
+.arm-align {
+  display: inline-flex;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  overflow: hidden;
+}
+.arm-align button {
+  width: 34px;
+  height: 32px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  color: var(--ink-2);
+  font-size: 16px;
+  cursor: pointer;
+}
+.arm-align button:last-child {
+  border-right: 0;
+}
+.arm-align .arm-align-text {
+  width: auto;
+  padding: 0 9px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+.arm-align button:hover {
+  background: rgba(var(--cyan-rgb), 0.14);
+  color: var(--cyan-ink);
+}
+.arm-tip {
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* the panel: three tabs, sections under a hairline, settings in one column */
+.arm-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel-solid);
+  overflow: hidden;
+}
+.arm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(var(--sunk-rgb), 0.45);
+}
+.arm-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.arm-tabs button:hover {
+  color: var(--ink);
+}
+.arm-tabs button.is-on {
+  background: var(--panel-hi);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.arm-tabs button.is-on svg {
+  color: var(--cyan-ink);
+}
+.arm-tabs em {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 0;
+  background: rgba(var(--cyan-rgb), 0.16);
+  color: var(--cyan-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+.arm-pane {
+  display: grid;
+  align-content: start;
+  max-height: min(74vh, 780px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* a section: its title, then its settings */
+.arm-sec {
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.arm-sec:last-child {
+  border-bottom: 0;
+}
+.arm-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.arm-sec-head h3,
+.arm-sec-head h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.arm-sec-head h4 {
+  font-size: 14px;
+}
+.arm-sec-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.arm-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.arm-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan-ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.arm-link:hover {
+  text-decoration: underline;
+}
+
+/* segmented choice: one row, equal parts */
+.arm-seg {
+  display: grid;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.6);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.arm-seg button {
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.arm-seg button:hover {
+  color: var(--ink);
+}
+.arm-seg button.is-on {
+  background: var(--panel-hi);
+  color: var(--cyan-ink);
+  box-shadow: inset 0 0 0 1px rgba(var(--cyan-rgb), 0.45);
+}
+
+/* the eight sides, each one shown on a ship of the scene */
+.arm-angles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.arm-angles button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  min-width: 0;
+  padding: 5px 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.5);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.arm-angle-pic {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+.arm-angle-pic img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.arm-angles small {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+.arm-angles button:hover {
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.arm-angles button.is-on {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+}
+
+/* on/off settings, one per line, the switch on the right */
+.arm-toggles {
+  display: grid;
+  gap: 2px;
+}
+.arm-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.arm-toggle-text {
+  display: grid;
+  gap: 1px;
+}
+.arm-toggle-text b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.arm-toggle-text small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.arm-toggle i {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.12);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.15s;
+}
+.arm-toggle i::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--ink-2);
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.arm-toggle[aria-checked='true'] i {
+  background: rgba(var(--cyan-rgb), 0.35);
+  box-shadow: inset 0 0 0 1px var(--cyan);
+}
+.arm-toggle[aria-checked='true'] i::after {
+  background: var(--cyan);
+  transform: translateX(16px);
+}
+
+/* a label and its control on one line */
+.arm-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.arm-range {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.arm-range input,
+.arm-text input[type='range'] {
+  accent-color: var(--cyan);
+}
+.arm-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.arm-text input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.arm-groups {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.arm-groups .arm-text {
+  width: 100%;
+}
+
+/* the size of the captions: three « A » */
+.arm-sizes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.arm-sizes span {
+  margin-right: auto;
+}
+.arm-sizes button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+}
+.arm-sizes .arm-size-s {
+  font-size: 12px;
+}
+.arm-sizes .arm-size-m {
+  font-size: 15px;
+}
+.arm-sizes .arm-size-l {
+  font-size: 19px;
+}
+.arm-sizes button.is-on {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+}
+
+/* any ship of the game onto the scene */
+.arm-pick {
+  display: grid;
+  gap: 6px;
+}
+.arm-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.55);
+  color: var(--ink-3);
+}
+.arm-search:focus-within {
+  border-color: var(--cyan);
+}
+.arm-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.arm-pick-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.5);
+  list-style: none;
+}
+.arm-pick-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.arm-pick-list i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  background: var(--panel-hi);
+  color: var(--ink-2);
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 700;
+}
+.arm-pick-list button:hover {
+  background: var(--cyan-soft);
+}
+.arm-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 0;
+  background: rgba(var(--violet-rgb), 0.16);
+  color: var(--violet-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+/* formats: each one drawn as the little rectangle it is */
+.arm-formats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.arm-formats button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  min-height: 84px;
+  padding: 8px 4px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.arm-formats i {
+  display: block;
+  max-width: 44px;
+  max-height: 34px;
+  width: 44px;
+  margin-bottom: 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 0;
+  opacity: 0.8;
+}
+.arm-formats button:nth-child(3) i,
+.arm-formats button:nth-child(4) i {
+  width: auto;
+  height: 34px;
+}
+.arm-formats b {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+.arm-formats small {
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink-3);
+}
+.arm-formats button.is-on {
+  border-color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.12);
+  color: var(--cyan-ink);
+}
+
+/* backgrounds: by family, a swatch of each */
+.arm-bg-family {
+  display: grid;
+  gap: 5px;
+}
+.arm-bg-family > span,
+.arm-accents > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.arm-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.arm-bg {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+/* the swatch itself is the button's ::before: the backgrounds below paint it */
+.arm-bg::before {
+  content: '';
+  height: 40px;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.arm-bg span {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.arm-bg:hover {
+  color: var(--ink);
+}
+.arm-bg.is-on {
+  color: var(--cyan-ink);
+}
+.arm-bg.is-on::before {
+  box-shadow:
+    inset 0 0 0 1px var(--cyan),
+    0 0 0 1px var(--cyan);
+}
+.arm-bg--nebula::before {
+  background: #0a1220 url('/space/nebula.webp') center / cover;
+}
+.arm-bg--void::before {
+  background: radial-gradient(circle at 50% 40%, #12233a, #04070d 80%);
+}
+.arm-bg--jump::before {
+  background: radial-gradient(circle at 70% 30%, #fff 0, #95d0ec 9%, rgba(var(--blue-rgb), 0.35) 24%, transparent 52%), #050a14;
+}
+.arm-bg--hangar::before {
+  background: linear-gradient(#0b1018 0, #1b2634 60%, #263445 61%, #090d13 100%);
+}
+.arm-bg--blueprint::before {
+  background:
+    linear-gradient(rgba(170, 215, 255, 0.16) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgba(170, 215, 255, 0.16) 1px, transparent 1px) 0 0 / 12px 12px,
+    #0b2a4b;
+}
+.arm-bg--carbon::before {
+  background: repeating-linear-gradient(45deg, #0a0c10 0 4px, #11141a 4px 8px);
+}
+.arm-bg--clear::before {
+  background:
+    linear-gradient(45deg, #252b35 25%, transparent 25%, transparent 75%, #252b35 75%) 0 0 / 14px 14px,
+    linear-gradient(45deg, #252b35 25%, transparent 25%, transparent 75%, #252b35 75%) 7px 7px / 14px 14px,
+    #1a1f27;
+}
+.arm-accents {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+.arm-accents > span {
+  margin-right: auto;
+}
+.arm-accents button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dot);
+  box-shadow:
+    0 0 0 2px var(--panel-solid),
+    0 0 0 3px transparent;
+  cursor: pointer;
+}
+.arm-accents button.is-on {
+  box-shadow:
+    0 0 0 2px var(--panel-solid),
+    0 0 0 4px var(--dot);
+}
+
+/* the ships, one by one: a small picture, the name, its settings once opened */
+.arm-ships,
+.arm-hidden {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arm-ships li {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.35);
+}
+.arm-ships li.is-open {
+  border-color: rgba(var(--cyan-rgb), 0.55);
+  background: rgba(var(--cyan-rgb), 0.05);
+}
+.arm-ship-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 4px;
+}
+.arm-ship-name {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.arm-ship-pic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 40px;
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.8);
+  color: var(--ink-3);
+  overflow: hidden;
+}
+.arm-ship-pic img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.arm-ship-text {
+  display: grid;
+  min-width: 0;
+}
+.arm-ship-text b,
+.arm-ship-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arm-ship-text b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.arm-ship-text b em {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: normal;
+  color: var(--ink-3);
+}
+.arm-ship-text small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.arm-ship-chev {
+  color: var(--ink-3);
+  transition: transform 0.15s;
+}
+.arm-ships li.is-open .arm-ship-chev {
+  transform: rotate(180deg);
+}
+.arm-ship-head .arm-icon {
+  width: 32px;
+  height: 32px;
+  border-color: transparent;
+  background: none;
+}
+.arm-ship-body {
+  display: grid;
+  gap: 10px;
+  padding: 6px 12px 14px;
+  border-top: 1px solid var(--line);
+}
+.arm-hidden li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.arm-paints {
+  display: grid;
+  gap: 8px;
+}
+.arm-paint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.arm-paint {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.arm-paint img,
+.arm-paint i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.8);
+  object-fit: cover;
+}
+.arm-paint-none {
+  background: linear-gradient(135deg, transparent 47%, var(--ink-3) 47% 53%, transparent 53%), rgba(var(--sunk-rgb), 0.8) !important;
+}
+.arm-paint span {
+  overflow: hidden;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arm-paint:hover {
+  border-color: var(--line-2);
+}
+.arm-paint.is-on {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+}
+
+/* the export dialog */
+.arm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 620;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(var(--sunk-rgb), 0.72);
+  overflow-y: auto;
+}
+.arm-modal-box {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 560px);
+  padding: 18px 20px;
+  background: var(--panel-solid);
+  outline: none;
+}
+.arm-modal-box header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.arm-modal-box h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.arm-modal-box section {
+  display: grid;
+  gap: 8px;
+}
+.arm-modal-box h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.arm-modal-box p {
+  margin: 0;
+}
+.arm-modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.arm-modal-row .btn {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.arm-url {
+  flex: 1;
+  min-width: 160px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.arm-said {
+  min-height: 20px;
+  font-size: 13.5px;
+  color: var(--green-ink);
+}
+
+/* ---- the workshop: the whole window for the scene, over the site (its header, its footer, its floating buttons) ---- */
+html.arm-lock {
+  overflow: hidden;
+}
+.arm-loading--cover {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: var(--bg);
+}
+.arm--studio {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0;
+  width: auto;
+  margin: 0;
+  background: var(--bg);
+}
+.arm--studio .arm-bar {
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(var(--float-rgb), 0.92);
+}
+.arm-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.arm-home svg {
+  transform: rotate(90deg);
+}
+.arm-home:hover {
+  border-color: var(--cyan);
+  color: var(--cyan-ink);
+}
+.arm--studio .arm-scenes,
+.arm--studio .arm-guest {
+  flex: 1;
+  min-width: 0;
+}
+.arm--studio .arm-guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  justify-content: center;
+}
+.arm-guest span {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.arm--studio .arm-body {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 0;
+  align-items: stretch;
+  min-height: 0;
+}
+.arm--studio.arm--viewer .arm-body,
+.arm--studio.arm--nopanel .arm-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* the stage takes what the window leaves, as large as its format allows in both directions */
+.arm--studio .arm-stage-wrap {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px;
+}
+.arm--studio .arm-fit {
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+}
+.arm--studio .arm-stage {
+  width: min(100cqw, calc(100cqh * var(--arm-ratio, 1.78)));
+}
+.arm--studio .arm-tools,
+.arm--studio .arm-tip {
+  width: min(100%, 1100px);
+}
+.arm--studio .arm-panel {
+  min-height: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+.arm--studio .arm-pane {
+  max-height: none;
+  align-content: start;
+}
+
+@media (max-width: 1020px) {
+  /* on a narrow screen the workshop scrolls: the scene, then its settings */
+  .arm--studio {
+    display: block;
+    overflow-y: auto;
+  }
+  .arm--studio .arm-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arm--studio .arm-stage-wrap {
+    display: grid;
+    grid-template-rows: none;
+    padding: 10px;
+  }
+  .arm--studio .arm-fit {
+    height: auto;
+    container-type: normal;
+  }
+  .arm--studio .arm-stage {
+    width: min(100%, calc(72vh * var(--arm-ratio, 1.78)));
+  }
+  .arm--studio .arm-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .arm-wideonly {
+    display: none;
+  }
+  /* the bar on two lines: the way back and the actions, then the scenes */
+  .arm--studio .arm-bar {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .arm--studio .arm-scenes,
+  .arm--studio .arm-guest {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: flex-start;
+  }
+  .arm--studio .arm-actions {
+    margin-left: auto;
+  }
+  .arm-home span {
+    display: none;
+  }
+  .arm-home {
+    padding: 0 10px;
+  }
+
+  .arm-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arm-pane {
+    max-height: none;
+  }
+  .arm-stage {
+    width: min(100%, calc(86vh * var(--arm-ratio, 1.78)));
+  }
+}
+@media (max-width: 560px) {
+  .arm-scene-name {
+    width: 100%;
+    order: 5;
+  }
+}

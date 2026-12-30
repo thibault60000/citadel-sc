@@ -1,0 +1,52 @@
+/* the site's patch notes (app/[lang]/(site)/changelog) */
+.clog {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+}
+.clog-rel {
+  padding: 18px 20px;
+}
+.clog-rel h2 {
+  margin: 4px 0 12px;
+  font-size: 20px;
+}
+.clog-rel ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clog-rel li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.5;
+}
+.clog-rel li .chip {
+  flex: none;
+  min-width: 78px;
+  justify-content: center;
+}
+.clog-new {
+  color: var(--green-ink);
+  border-color: currentColor;
+}
+.clog-better {
+  color: var(--ink-2);
+  border-color: currentColor;
+}
+.clog-fix {
+  color: var(--amber-ink, var(--ink-2));
+  border-color: currentColor;
+}
+/* a line that leads to its page */
+.clog-link {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--cyan-ink-hi);
+}
+.clog-link:hover {
+  text-decoration: underline;
+}

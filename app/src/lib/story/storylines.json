@@ -1,0 +1,414 @@
+{
+ "storylines": [
+  {
+   "slug": "recco-battaglia",
+   "giver": "Recco Battaglia",
+   "where": "Levski (Delamar, système Nyx) : tu la rencontres en personne dans son atelier, un espace instancié de Levski. Les missions se déroulent ensuite dans Nyx (Nyx I, II, III et l'espace du système).",
+   "summary": "Recco Battaglia, de l'Alliance du Peuple (« Plus forts dans l'union »), recrute mineurs, prospecteurs et récupérateurs à Levski. Son scénario en 3 chapitres te plonge dans la lutte contre le gang des Moraine, entre minage, abordages et combat spatial. Il débloque des plans de modules et de nacelles de minerai, puis trois vaisseaux Alliance aux rangs Prestige.",
+   "ranks": [
+    {
+     "name": "Collaborateur potentiel (Prospective Associate)",
+     "points": 0,
+     "unlocks": "Chapitre 1 « Bienvenue dans le système », puis (une fois celui-ci terminé) les premiers contrats répétables : Mission de minage mineure, Besoin d'extraire du minerai, Vaisseau en détresse."
+    },
+    {
+     "name": "Collaborateur (Associate)",
+     "points": 2400,
+     "unlocks": "Chapitre 2 « Urgent : Blinding Hope en difficulté », contrats Scan et minage requis / Collecte de minerai ; après le chapitre 2 : Pas de nouvelles d'une équipe, Mineurs portés disparus, Récupération des données des Moraine."
+    },
+    {
+     "name": "Collaborateur de confiance (Trusted Associate)",
+     "points": 6000,
+     "unlocks": "Chapitre 3 « Une idée pour Isaac » (si chapitre 2 terminé), Recherche mineurs efficaces, Minage et collecte de données, Portés disparus ; après le chapitre 3 : boîtes noires, Moraine en mouvement, recyclage (petit/moyen/grand)."
+    },
+    {
+     "name": "Prestige 1",
+     "points": 10800,
+     "unlocks": "« Mission très spéciale » : récompense un Drake Golem Alliance (vaisseau en jeu envoyé à ton domicile)."
+    },
+    {
+     "name": "Prestige 2",
+     "points": 30000,
+     "unlocks": "« Scanner pour un Prospector » : récompense un MISC Prospector Alliance."
+    },
+    {
+     "name": "Prestige 3",
+     "points": 69600,
+     "unlocks": "« Minage et MOLE » : récompense un ARGO MOLE Alliance. Rang maximum."
+    }
+   ],
+   "chapters": [
+    {
+     "order": 1,
+     "titleEn": "Welcome to the System",
+     "titleFr": "Bienvenue dans le système",
+     "missionId": "f81b133e-6043-469c-97e6-7524cad5eca5",
+     "requires": "Aucun prérequis : être dans le système Nyx, rang Collaborateur potentiel (0).",
+     "what": "Accepte la mission puis va voir Recco en personne à Levski pour le briefing. Un Drake Caterpillar est impliqué dans l'objectif. Mission unique, ~15 min.",
+     "tips": "Viens avec un vaisseau polyvalent et de quoi te battre à pied. C'est elle qui débloque tous les premiers contrats répétables de Recco.",
+     "rewards": "56 000 aUEC, +800 réputation, plan Clearcut Module (module de minage actif, à fabriquer au fabricateur)."
+    },
+    {
+     "order": 2,
+     "titleEn": "Emergency: Blinding Hope in Trouble",
+     "titleFr": "Urgent : Blinding Hope en difficulté",
+     "missionId": "67623fed-550c-4b1a-a451-e670c260f1d9",
+     "requires": "Chapitre 1 terminé + rang Collaborateur (2 400 réputation).",
+     "what": "Le Blinding Hope a lancé un appel de détresse avant d'être coupé : il serait de nouveau attaqué par les Moraine. Rends-toi à sa dernière position connue, occupe-toi des 3 vaisseaux hostiles (Aegis Gladius, RSI Mantis, Anvil Arrow) et confirme le statut de tout l'équipage. Mission unique, ~15 min.",
+     "tips": "Prévois un chasseur ou un vaisseau armé : il y a du combat spatial. Mission partageable, un ailier aide beaucoup.",
+     "rewards": "58 000 aUEC, +800 réputation, plans Deluge Module et Overrun Module (modules de minage passifs, les deux garantis)."
+    },
+    {
+     "order": 3,
+     "titleEn": "Idea for Isaac",
+     "titleFr": "Une idée pour Isaac",
+     "missionId": "67cf0b4c-c894-4bb1-8409-4a14334abcd4",
+     "requires": "Chapitre 2 terminé + rang Collaborateur de confiance (6 000 réputation).",
+     "what": "Recco a un plan pour Isaac et te donne les détails en personne : il faut retourner en territoire Moraine. On y retrouve le même groupe hostile de 3 vaisseaux (Gladius, Mantis, Arrow). Mission unique, ~20 min ; c'est le dernier chapitre du scénario pour l'instant.",
+     "tips": "Si la mission n'apparaît pas alors que tu as bien 6 000 de réputation et le chapitre 2 terminé, c'est un souci d'état de mission ou de serveur (les chapitres 2 et 3 ont déjà connu ce bug) : change de serveur ou attends plutôt que de continuer à enchaîner les contrats.",
+     "rewards": "105 000 aUEC, +800 réputation, plans GOLEM MC-4 Ore Pod et MISC Enhanced Ore Pod (nacelles de minerai pour Golem et Prospector/MOLE, les deux garantis). Débloque les contrats de fin de progression (boîtes noires, recyclage, Moraine en mouvement)."
+    }
+   ],
+   "repeatables": [
+    {
+     "titleEn": "Minor Mining Job",
+     "missionId": "57f5021a-167a-466a-bee3-8c068c12d146",
+     "what": "Scanner (et extraire) des astéroïdes d'un type de minerai donné pour la base de données de Recco. +200 réputation, ~40 000 aUEC (25 000 pour la 1re version d'intro), plan aléatoire du lot T0 (S00 Hofstede, Lawson, Marlin, RN-7s).",
+     "rank": "Collaborateur potentiel (après chapitre 1)"
+    },
+    {
+     "titleEn": "Need Some Ore Mined",
+     "missionId": "f85b4b24-d344-4892-827c-0e47aa9996a7",
+     "what": "Scan et minage d'un minerai demandé. +220 réputation, 44 000 aUEC, plan du lot T0.",
+     "rank": "Collaborateur potentiel (après chapitre 1)"
+    },
+    {
+     "titleEn": "Ship In Distress",
+     "missionId": "abf87b9c-b778-4283-a544-10ddc2fd95b8",
+     "what": "Monter à bord d'un Caterpillar de Miners Amalgamated attaqué par un gang et éliminer les assaillants (FPS). +300 réputation, 58 000 aUEC, plan du lot T0 ; la 1re fois, combinaison Falston « People's Alliance Edition » et casquette de l'Alliance offertes.",
+     "rank": "Collaborateur potentiel (après chapitre 1)"
+    },
+    {
+     "titleEn": "Scan And Mining Needed",
+     "missionId": "bab81477-8da9-4dc8-8949-2978fc77d998",
+     "what": "Scan puis minage d'une zone. +260 réputation, 52 000 aUEC, plan du lot T1 (Pitman, S0 Helix, Norfield, Lindstrom, Harkin, armure Strata Levski Edition).",
+     "rank": "Collaborateur (après chapitre 1)"
+    },
+    {
+     "titleEn": "Ore Needs Gathering",
+     "missionId": "0a37727f-50b3-4a65-a5a7-4efbed9324db",
+     "what": "Collecte de minerai. +380 réputation, 60 000 aUEC, plan du lot T1. Bon rendement pour monter vers 6 000.",
+     "rank": "Collaborateur (après chapitre 1)"
+    },
+    {
+     "titleEn": "Crew Hasn’t Checked In",
+     "missionId": "984bf4cb-84c1-4e6c-a09c-6d1bb1f10ee2",
+     "what": "Retrouver une équipe qui ne donne plus de nouvelles (sauvetage). +160 réputation, 21 250 aUEC, plan du lot T1.",
+     "rank": "Collaborateur (après chapitre 2)"
+    },
+    {
+     "titleEn": "Missing Mining Team",
+     "missionId": "628de0bc-020c-403e-bc1f-66b8afcd51a8",
+     "what": "Retrouver des mineurs portés disparus. +200 réputation, 26 750 aUEC, plan du lot T1.",
+     "rank": "Collaborateur (après chapitre 2)"
+    },
+    {
+     "titleEn": "Moraine Data Retrieval",
+     "missionId": "93a0e3ff-2121-4906-b721-5ad2cd82bca8",
+     "what": "Récupérer des données des Moraine. +200 réputation, 30 500 aUEC, plan du lot T1 ; la 1re fois (version d'intro), armure Strata Levski Edition complète offerte.",
+     "rank": "Collaborateur (après chapitre 2)"
+    },
+    {
+     "titleEn": "Missing Persons",
+     "missionId": "671ab679-e102-43f2-9908-cf4a02a7a71f",
+     "what": "Recherche de personnes disparues. +240 réputation, 32 000 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 2)"
+    },
+    {
+     "titleEn": "Efficient Miners Wanted",
+     "missionId": "e4095b72-7b57-43b7-ba22-9ffe7b60c34b",
+     "what": "Gros contrat de scan/minage. +400 réputation, 80 000 aUEC, plan du lot T2 (lasers S1 Arbor/Hofstede/Klein/Helix/Impact, modules de raclage, répéteurs Hazard-Zone).",
+     "rank": "Collaborateur de confiance (après chapitre 1)"
+    },
+    {
+     "titleEn": "Mining and Data Collection",
+     "missionId": "5db8502c-da59-4652-ac74-e99d3b758600",
+     "what": "Minage + collecte de données, le plus long (~30 min). +600 réputation, 119 750 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 1)"
+    },
+    {
+     "titleEn": "Blackbox Retrieval",
+     "missionId": "b74ed677-1f03-4e8e-abed-8896d3bc0e2d",
+     "what": "Récupérer la boîte noire d'un vaisseau attaqué et la livrer (vaisseau avec soute nécessaire). +240 réputation, 36 750 aUEC, plan du lot T2 ; la 1re fois, 2 exemplaires de chaque répéteur CF Hazard-Zone (Bulldog, Badger, Panther) offerts.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Blackbox Retrieval w/Danger",
+     "missionId": "2b926255-e2cf-4f36-996b-f7b5505d3635",
+     "what": "Même chose avec 3 vaisseaux hostiles. +260 réputation, 47 000 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Blackbox Retrieval Very Dangerous",
+     "missionId": "d98b633a-0c32-4ddd-b33c-791cccf61666",
+     "what": "Même chose avec 4 vaisseaux hostiles (Vanguard, Cutlass, Prowler…). +360 réputation, 88 250 aUEC, plan du lot T2 + plan du fusil CQ7 garanti.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Moraine Movements",
+     "missionId": "d8332707-f74a-4b35-a363-0452aeed9fd0",
+     "what": "Surveiller les mouvements des Moraine (mise en place d'une liaison). +300 réputation, 47 500 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Salvage Job: Small",
+     "missionId": "953f4c07-d7cc-429c-8b85-d52513ee5a66",
+     "what": "Salvage d'une épave. +200 réputation, 30 000 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Salvage Job: Mid",
+     "missionId": "f76726b6-a26d-4f21-bc84-558c6a1304a0",
+     "what": "Salvage taille moyenne. +400 réputation, 60 000 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Salvage Job: Large",
+     "missionId": "a249020e-9c94-44dd-9d9a-ddb11cc74533",
+     "what": "Salvage grande épave (~30 min). +600 réputation, 90 000 aUEC, plan du lot T2.",
+     "rank": "Collaborateur de confiance (après chapitre 3)"
+    },
+    {
+     "titleEn": "Extra Special Job",
+     "missionId": "d865c8d4-d0b7-44da-9867-678f8c006907",
+     "what": "Scan de ressources rares ; récompense un Drake Golem Alliance (vaisseau en jeu envoyé à ton domicile). +800 réputation, 25 000 aUEC.",
+     "rank": "Prestige 1"
+    },
+    {
+     "titleEn": "Scan with a Prospector Payout",
+     "missionId": "0c3aa2ea-a401-4303-bd68-0d52ff96f0cb",
+     "what": "Scan de ressources rares ; récompense un MISC Prospector Alliance. +800 réputation, 27 500 aUEC.",
+     "rank": "Prestige 2"
+    },
+    {
+     "titleEn": "Mining and MOLE",
+     "missionId": "3ca1adb1-4155-45d4-9df4-2f21f05e8020",
+     "what": "Scan + extraction de ressources rares ; récompense un ARGO MOLE Alliance. +800 réputation, 32 500 aUEC.",
+     "rank": "Prestige 3"
+    }
+   ],
+   "tips": [
+    "Deux conditions séparées : le rang (réputation) ET le chapitre précédent terminé. Avoir le rang ne remplace pas le chapitre, et inversement.",
+    "Pour monter vite : après le chapitre 1 (800 de réputation), ~6 « Vaisseau en détresse » (300) ou ~8 minages mineurs (200) pour atteindre 2 400 ; après le chapitre 2 (3 200), « Collecte de minerai » (380) ou « Scan et minage requis » (260) jusqu'à 6 000.",
+    "Les plans sont des recettes pour le fabricateur : il faut encore les matériaux pour fabriquer l'objet. Ils sont liés au compte et survivent à la mort.",
+    "Les vaisseaux Alliance des missions Prestige sont des vaisseaux en jeu envoyés à ton domicile : ils n'apparaissent pas parmi les vaisseaux achetés sur ton compte.",
+    "Plusieurs contrats ont une version « intro » la première fois (Vaisseau en détresse, Mission de minage mineure, Récupération des données des Moraine, Boîte noire) avec un bonus d'objets unique.",
+    "Les contrats de minage ne sont pas partageables ; les sauvetages, boîtes noires, salvages d'épaves et chapitres 2-3 le sont : joue-les en groupe.",
+    "Pour les boîtes noires « danger » et « très dangereux », viens dans un vaisseau de combat avec soute : 3 à 4 vaisseaux hostiles apparaissent.",
+    "Si un type d'objectif bugue sur un serveur (scan, récupération), passe à une autre famille de contrats plutôt que de réessayer en boucle."
+   ]
+  }
+ ],
+ "otherStory": [
+  {
+   "missionId": "454b2e3a-c775-4ef0-b9e8-6bcd5aa9ca37",
+   "titleFr": "Dossier Jorrit : Accéder aux Fichiers d'Ingénierie",
+   "contractor": "Agence Hockrow"
+  },
+  {
+   "missionId": "eb69f7e0-1355-4bfb-a5c6-0b0b107a4ac0",
+   "titleFr": "Dossier Jorrit : Accéder aux Fichiers de Recherche",
+   "contractor": "Agence Hockrow"
+  },
+  {
+   "missionId": "593436a5-eff9-40b2-801a-6b0e31e3ce59",
+   "titleFr": "Dossier Jorrit : Fichiers du Personnel Onyx",
+   "contractor": "Agence Hockrow"
+  },
+  {
+   "missionId": "31902480-ece9-4d7d-a4b9-63dacf742c4f",
+   "titleFr": "Argent Facile",
+   "contractor": "Bit Zeros"
+  },
+  {
+   "missionId": "6114dd52-ede0-41e1-afaa-e33c5d7c7181",
+   "titleFr": "Marchandises à Saisir",
+   "contractor": "Bit Zeros"
+  },
+  {
+   "missionId": "8c7b651d-c125-4d7c-bfb6-82b61171f692",
+   "titleFr": "Rétablir la Sécurité",
+   "contractor": "Citizens for Prosperity"
+  },
+  {
+   "missionId": "853749d1-56b2-4b68-b15c-4b8516845c85",
+   "titleFr": "Reconstruire Orison : Grande commande de matériaux",
+   "contractor": "Cornerstone Developments"
+  },
+  {
+   "missionId": "15dd78fb-a37b-442c-93e5-63a6b52de404",
+   "titleFr": "Reconstruire Orison : Commande de matériaux moyenne",
+   "contractor": "Cornerstone Developments"
+  },
+  {
+   "missionId": "46bfc095-8909-ff58-5162-4c2a932d6c92",
+   "titleFr": "Capture du chef de gang Maltrox Arlington du gang d'Arlington",
+   "contractor": "Eckhart Security"
+  },
+  {
+   "missionId": "47e8eaad-9571-cc1e-248b-24e92a32e486",
+   "titleFr": "Capture de Kass Dent, membre du gang d'Arlington",
+   "contractor": "Eckhart Security"
+  },
+  {
+   "missionId": "4c708016-1414-5fb7-5a6d-c15ef62d07a3",
+   "titleFr": "Capture de 'Les' Arlington, membre du gang d'Arlington",
+   "contractor": "Eckhart Security"
+  },
+  {
+   "missionId": "4714f336-ac92-861b-8ec8-598c9b915f8b",
+   "titleFr": "Un Appel aux Armes",
+   "contractor": "Force de Défense Civile"
+  },
+  {
+   "missionId": "b0d47978-50bb-404a-b529-4084f6e6ac38",
+   "titleFr": "Niveau Rouge : Récupérer une Cargaison Volée",
+   "contractor": "Foxwell Enforcement"
+  },
+  {
+   "missionId": "f0a6adc6-ef64-4d4f-bf35-5368c870d7ad",
+   "titleFr": "Niveau Rouge : Récupérer une Cargaison",
+   "contractor": "Foxwell Enforcement"
+  },
+  {
+   "missionId": "b9bbdb7d-d5fd-4f2d-97c2-e3a526c40c3d",
+   "titleFr": "Faire passer un Message",
+   "contractor": "Headhunters"
+  },
+  {
+   "missionId": "d6defd29-bd2a-4dcc-92e6-1e681bcf1b83",
+   "titleFr": "Montrez-leur qui est le Patron",
+   "contractor": "Headhunters"
+  },
+  {
+   "missionId": "9d31564a-6d9e-45cf-a512-4f58266be4d3",
+   "titleFr": "Élimination de Kopions Irradiés",
+   "contractor": "Highpoint Wilderness Specialists"
+  },
+  {
+   "missionId": "0f753484-1914-4770-aa59-25eeb460866b",
+   "titleFr": "Effort d'Éradication Intensif",
+   "contractor": "Highpoint Wilderness Specialists"
+  },
+  {
+   "missionId": "eacc9ce4-1675-4dad-b419-cab6b94e93b7",
+   "titleFr": "Venir en aide au vaisseau Tranquility de l'Alliance du peuple",
+   "contractor": "InterSec Defense Solutions"
+  },
+  {
+   "missionId": "706aedbf-efdb-44f6-b075-f5d0d775ce37",
+   "titleFr": "Récupération de Cadavres Vanduul",
+   "contractor": "InterSec Defense Solutions"
+  },
+  {
+   "missionId": "1464ed09-2099-4102-8672-25f764e278d2",
+   "titleFr": "Opportunité de Manutention pour Prisonnier",
+   "contractor": "Klescher Rehabilitation Facilities"
+  },
+  {
+   "missionId": "ecb6674b-110a-4459-878b-484d46b87cfc",
+   "titleFr": "Livraison Spéciale du CCI",
+   "contractor": "Ling Family Hauling"
+  },
+  {
+   "missionId": "31157e36-ae3a-45ac-aae3-6b94151f9f4c",
+   "titleFr": "Reconstruire Orison : Livraison de matériel médical",
+   "contractor": "Ling Family Hauling"
+  },
+  {
+   "missionId": "593a375f-1344-4eea-a8cb-caf3acbd9fb5",
+   "titleFr": "Plateformes d'Orison attaquées",
+   "contractor": "Northrock Service Group"
+  },
+  {
+   "missionId": "730b6bba-3de0-4890-b6c5-653daef81b00",
+   "titleFr": "Contrat Temporaire de Prime d'Évadé",
+   "contractor": "Northrock Service Group"
+  },
+  {
+   "missionId": "27e79407-6b9b-4534-a960-4e350552f6b9",
+   "titleFr": "Appréhension Temporaire de Suspect",
+   "contractor": "Northrock Service Group"
+  },
+  {
+   "missionId": "9045efe0-106a-457c-a5ef-2254469f20fb",
+   "titleFr": "Reconstruire Orison : Grande livraison de ravitaillement",
+   "contractor": "Prestataires Indépendants Covalex"
+  },
+  {
+   "missionId": "071fd78d-ae7f-452d-b39a-98bfb9804c8c",
+   "titleFr": "Reconstruire Orison : Livraison moyenne de ravitaillement",
+   "contractor": "Prestataires Indépendants Covalex"
+  },
+  {
+   "missionId": "db9d9b2d-d850-4df1-ab0f-7fa2261e8f62",
+   "titleFr": "Red Wind Recherche de Nouveaux Transporteurs",
+   "contractor": "Red Wind Linehaul"
+  },
+  {
+   "missionId": "fd8e44db-6c4d-4aac-8cd7-6f570254c591",
+   "titleFr": "Récupération de Vaisseaux à la Dérive",
+   "contractor": "Rough & Ready"
+  },
+  {
+   "missionId": "c0367fb3-fe9a-4d96-a52e-37379fb84c48",
+   "titleFr": "Épaves de Vaisseaux à Vendre",
+   "contractor": "Rough & Ready"
+  },
+  {
+   "missionId": "b420cb29-8e79-4965-ba20-78047e8fd265",
+   "titleFr": "Droits miniers sur une station QV Breaker (Exclusifs)",
+   "contractor": "Shubin Interstellar"
+  },
+  {
+   "missionId": "5b33d91a-eee7-4be9-87e4-dd3c68455766",
+   "titleFr": "Un adieu chaleureux",
+   "contractor": "Vaughn"
+  },
+  {
+   "missionId": "11a02a92-4e8b-47c6-be5b-40cd1b295867",
+   "titleFr": "Vérification du pouls",
+   "contractor": "Vaughn"
+  },
+  {
+   "missionId": "73f88f71-74e2-454a-9722-dd4b32bb8cf5",
+   "titleFr": "Au tapis",
+   "contractor": "Vaughn"
+  },
+  {
+   "missionId": "2597ef18-f1d5-4d97-bba4-8b6f900ded50",
+   "titleFr": "Très Faim",
+   "contractor": "Wikelo"
+  },
+  {
+   "missionId": "028d7a46-bd97-4e32-a5bf-0b1775f05e1c",
+   "titleFr": "Wikelo Arrivé dans Système",
+   "contractor": "Wikelo"
+  },
+  {
+   "missionId": "4d29fdec-214f-ebb0-ef3b-eaa6fe55ef8f",
+   "titleFr": "Tutoriel - Votre Premier Vol",
+   "contractor": "—"
+  },
+  {
+   "missionId": "4a46f42a-2a96-2b94-6233-490d5e7febbd",
+   "titleFr": "Tutoriel - Votre Premier Achat",
+   "contractor": "—"
+  },
+  {
+   "missionId": "46d8f3d1-d185-4ee4-bff7-060ecbb37a85",
+   "titleFr": "Tutoriel - Vos Premiers Pas",
+   "contractor": "—"
+  }
+ ]
+}

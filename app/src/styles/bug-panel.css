@@ -1,0 +1,362 @@
+/* the styles of components/bug-panel.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.bug-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.bug-x {
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bug-x:hover {
+  color: var(--ink);
+  background: var(--panel-hi);
+}
+
+.bug-field {
+  display: grid;
+  gap: 6px;
+}
+
+.bug-field > span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.bug-field textarea,
+.bug-field input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink);
+  font: 14px/1.45 var(--font-body);
+  resize: vertical;
+}
+
+.bug-field textarea:focus,
+.bug-field input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.bug-aim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 0;
+  border: 1px dashed rgba(var(--cyan-rgb), 0.45);
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+  font: 600 13px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.bug-aim:hover {
+  border-style: solid;
+}
+
+.bug-picked {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
+  background: var(--cyan-soft);
+}
+
+.bug-thumb {
+  width: 56px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--bg-2);
+  color: var(--cyan-ink);
+}
+
+.bug-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.bug-picked-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.bug-picked-body b,
+.bug-picked-body small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bug-picked-body b {
+  font-size: 13px;
+}
+
+.bug-picked-body small {
+  font: 11px/1.3 var(--font-mono);
+  color: var(--ink-3);
+}
+
+.bug-picked-act {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.bug-picked-act button {
+  padding: 5px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 12px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.bug-picked-act button:hover {
+  color: var(--ink);
+  background: var(--panel-hi);
+}
+
+.bug-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.bug-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.bug-err {
+  margin: 0;
+  font-size: 13px;
+  color: var(--red-ink);
+}
+
+.bug-send {
+  justify-self: end;
+  padding: 10px 20px;
+  border-radius: 0;
+  border: 0;
+  background: var(--cyan);
+  color: #12110e;
+  font: 700 14px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.bug-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bug-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+.bug-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  cursor: crosshair;
+  background: rgba(var(--bg-rgb), 0.08);
+  touch-action: none;
+}
+
+.bug-veil-help {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--surface-rgb), 0.94);
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: default;
+}
+
+.bug-veil-help p {
+  margin: 0;
+}
+
+.bug-veil-help span {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.bug-veil-help button {
+  padding: 6px 11px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 12px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.bug-box {
+  position: fixed;
+  border: 2px solid var(--cyan);
+  border-radius: 0;
+  background: rgba(var(--cyan-rgb), 0.1);
+  box-shadow: 0 0 0 9999px rgba(var(--bg-rgb), 0.28);
+  pointer-events: none;
+  transition: all 0.06s linear;
+}
+
+.bug-tag {
+  position: fixed;
+  max-width: calc(100vw - 8px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 4px 8px;
+  border-radius: 0;
+  background: var(--cyan);
+  color: #12110e;
+  font: 600 11px/1.3 var(--font-mono);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .bug-veil-help {
+    width: auto;
+    left: 16px;
+    right: 16px;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bug-veil-help span {
+    justify-content: flex-end;
+  }
+}
+
+/* bug / feedback switch and the radio of feedback kinds */
+.bug-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.bug-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 600 13px/1 var(--font-body);
+  cursor: pointer;
+}
+.bug-tabs button:hover {
+  color: var(--ink);
+}
+.bug-tabs button.is-on {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.bug-moods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.bug-mood {
+  --tone: var(--cyan);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--bg-2);
+  color: var(--ink-3);
+  font: 600 12px/1.2 var(--font-body);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s,
+    transform 0.15s;
+}
+.bug-mood--good {
+  --tone: var(--green);
+}
+.bug-mood--tip {
+  --tone: var(--amber);
+}
+.bug-mood--improve {
+  --tone: var(--cyan);
+}
+.bug-mood:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+}
+.bug-mood.is-on {
+  color: var(--ink);
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  transform: translateY(-1px);
+}
+.bug-mood svg {
+  color: var(--tone);
+}

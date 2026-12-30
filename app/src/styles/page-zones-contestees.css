@@ -1,0 +1,137 @@
+/* the styles of app/contested-zones/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ==========================================================================
+   contested zones
+   ========================================================================== */
+.cz-route {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  counter-reset: cz;
+}
+
+@media (max-width: 900px) {
+  .cz-route {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cz-step {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 16px 16px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (min-width: 901px) {
+  .cz-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translate(50%, -50%);
+    color: var(--ink-3);
+    z-index: 1;
+  }
+}
+
+.cz-step-n {
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.cz-boards {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.cz-boards i,
+.cz-boards em {
+  font-style: normal;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--p-e879f9, #e879f9);
+  border: 1px solid rgba(var(--violet-rgb), 0.5);
+  background: rgba(var(--violet-rgb), 0.1);
+}
+
+.cz-card {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 20px !important;
+  border-radius: 0;
+}
+
+.cz-card--red {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+}
+
+.cz-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.cz-key {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  align-items: flex-start;
+}
+
+.cz-key-card {
+  flex: none;
+  width: 44px;
+  height: 30px;
+  border-radius: 0;
+  margin-top: 2px;
+  background: var(--key);
+  box-shadow: none;
+  position: relative;
+}
+
+.cz-key-card::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 12px;
+  height: 9px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.55);
+}
+
+.cz-key b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cz-key p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.cz-key p span {
+  color: var(--ink-3);
+}

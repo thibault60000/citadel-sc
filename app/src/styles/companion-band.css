@@ -1,0 +1,88 @@
+/* the desktop app at the top of the home page (components/companion-band.tsx): a slim plate in the colour of « Jouer »,
+   its screen with the cut corner (design/HANGAR.md), one line and the call to action */
+.cmpb {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 20px;
+  padding: 14px 20px 14px 14px;
+  border-left: 4px solid var(--green);
+  background: var(--panel);
+}
+.cmpb-shot {
+  display: block;
+  clip-path: var(--cut);
+}
+.cmpb-shot .cmc-screen {
+  border: 1px solid var(--line-2);
+}
+.cmpb-text {
+  min-width: 0;
+}
+.cmpb-text .eyebrow {
+  margin: 0;
+}
+.cmpb-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.cmpb-lead {
+  max-width: 720px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.cmpb-btn {
+  height: 48px;
+  padding: 0 22px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .cmpb {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px 16px;
+    padding: 14px;
+  }
+  .cmpb-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 520px) {
+  .cmpb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmpb-shot {
+    display: none;
+  }
+}
+/* the two ways out: the app, then its telemetry guide */
+.cmpb-ctas {
+  display: grid;
+  gap: 8px;
+}
+.cmpb-ctas .cmpb-btn {
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .cmpb-ctas {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .cmpb-ctas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,482 @@
+/* « Mon tableau de bord »: the 12-column grid (components/dashboard/grid.tsx), its arranging, the start-page choice and
+   the empty board. --row and --gap come from grid.tsx (ROW, GAP): a block is --h rows high */
+
+/* ------------------------------------------------------------------- the grid -- */
+.dash-wrap {
+  container: dash / inline-size;
+}
+.dash-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  gap: var(--gap);
+}
+.dash-grid > .dash-block,
+.dash-ghost {
+  grid-column: var(--x) / span var(--w);
+  grid-row: var(--y) / span var(--h);
+}
+.dash-grid > .dash-block {
+  position: relative;
+  min-height: 0;
+}
+/* what does not fit scrolls inside the block; a block not measured yet waits with its content cut */
+.dash-grid > .dash-block > .dash-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.dash-body-in {
+  container: dash-block / inline-size;
+}
+.dash-block {
+  container: dash-head / inline-size;
+}
+/* a tablet: two columns, a wide block (8 columns or more) keeps the whole width; heights follow what blocks show,
+   measured for the 12 columns */
+@container dash (max-width: 899px) {
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    grid-auto-flow: row dense;
+    align-items: start;
+  }
+  .dash-grid > .dash-block {
+    grid-column: span var(--w2);
+    grid-row: auto;
+  }
+  .dash-grid > .dash-block > .dash-body {
+    overflow: visible;
+  }
+}
+/* a phone: one column, in the grid's order */
+@container dash (max-width: 599px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-grid > .dash-block {
+    grid-column: 1;
+  }
+}
+
+/* ------------------------------------------------------------- arranging it -- */
+.dash-arrange-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+  background: var(--cyan-soft);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.dash-arrange-help svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cyan-ink);
+}
+
+/* the 12 columns, drawn behind the blocks, and room under the last one to drop a block there */
+.dash-grid.is-arranging {
+  --col: calc((100% - 11 * var(--gap)) / 12);
+  min-height: calc(var(--rows) * (var(--row) + var(--gap)) - var(--gap));
+  background-image: repeating-linear-gradient(to right, rgba(var(--wash-rgb), 0.035) 0 var(--col), transparent var(--col) calc(var(--col) + var(--gap)));
+  transition: background-color 0.2s;
+}
+.dash-grid.is-arranging.is-dragging {
+  background-image: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--cyan) 5%, transparent) 0 var(--col),
+    transparent var(--col) calc(var(--col) + var(--gap))
+  );
+}
+.dash-grid.is-editing > .dash-block {
+  outline: 1px dashed color-mix(in srgb, var(--tone) 45%, transparent);
+  outline-offset: 2px;
+}
+.dash-grid.is-arranging > .dash-block {
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.15s;
+}
+.dash-grid.is-arranging > .dash-block:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+/* what a block shows does not answer while it is arranged: no link opened, no 3d turned by mistake */
+.dash-grid.is-arranging > .dash-block > .dash-body {
+  pointer-events: none;
+}
+.dash-grid.is-arranging .dash-head {
+  touch-action: none;
+}
+.dash-grid > .dash-block.is-lead {
+  z-index: 3;
+  cursor: grabbing;
+  opacity: 0.92;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    0 0 0 2px color-mix(in srgb, var(--tone) 80%, transparent);
+  outline: 0;
+}
+/* its size, said on the block in hand */
+.dash-block.is-lead::after {
+  content: attr(data-size);
+  position: absolute;
+  right: 28px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 3px 9px;
+  background: var(--cyan);
+  color: var(--bg, #000);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+html.dash-dragging,
+html.dash-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* where the block lands */
+.dash-ghost {
+  z-index: 1;
+  border: 2px dashed color-mix(in srgb, var(--cyan) 70%, transparent);
+  background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  pointer-events: none;
+  animation: dash-ghost-in 0.15s ease-out;
+}
+@keyframes dash-ghost-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.dash-grip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--ink-2);
+  cursor: grab;
+}
+.dash-grip:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.dash-cols {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 8px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the edges and the corner that resize */
+.dash-resize {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.dash-resize--e {
+  top: 44px;
+  right: -4px;
+  bottom: 16px;
+  width: 10px;
+  cursor: ew-resize;
+}
+.dash-resize--s {
+  right: 16px;
+  bottom: -4px;
+  left: 0;
+  height: 10px;
+  cursor: ns-resize;
+}
+.dash-resize--se {
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  cursor: nwse-resize;
+  /* two little strokes in the corner */
+  background: linear-gradient(
+    135deg,
+    transparent 0 55%,
+    color-mix(in srgb, var(--tone) 80%, transparent) 55% 62%,
+    transparent 62% 72%,
+    color-mix(in srgb, var(--tone) 80%, transparent) 72% 79%,
+    transparent 79%
+  );
+}
+.dash-resize--e::after,
+.dash-resize--s::after {
+  content: '';
+  position: absolute;
+  background: var(--cyan);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.dash-resize--e::after {
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 3px;
+}
+.dash-resize--s::after {
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 3px;
+}
+.dash-resize:hover::after,
+.dash-block.is-lead .dash-resize::after {
+  opacity: 0.8;
+}
+@media (hover: none) {
+  .dash-resize--se {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-ghost {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------- what La Citadelle opens on -- */
+.dash-start {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  margin: -4px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--line-2);
+  background: var(--panel);
+}
+.dash-start.is-on {
+  border-left-color: var(--green);
+}
+.dash-start.is-said {
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+  border-left-color: var(--green);
+  background: rgba(var(--green-rgb), 0.07);
+  animation: dsb-said 0.3s ease-out;
+}
+.dash-start-ico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(var(--wash-rgb), 0.06);
+  color: var(--ink-2);
+}
+.dash-start.is-on .dash-start-ico {
+  background: rgba(var(--green-rgb), 0.16);
+  color: var(--green-ink);
+}
+.dash-start-text h2 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+.dash-start-text p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.dash-start-text p svg {
+  display: inline-block;
+  vertical-align: -2px;
+  color: var(--green-ink);
+}
+.dash-start-text a {
+  color: var(--cyan-ink);
+  white-space: nowrap;
+}
+.dash-start-pick {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+}
+.dash-start-pick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dash-start-pick button:hover {
+  color: var(--ink);
+}
+.dash-start-pick button.is-on {
+  background: var(--cyan-soft);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--cyan);
+}
+.dash-start.is-on .dash-start-pick button.is-on {
+  background: rgba(var(--green-rgb), 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 70%, transparent);
+}
+@media (max-width: 760px) {
+  .dash-start {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dash-start-pick {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dash-start-pick button {
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+}
+
+/* ----------------------------------------------------------- the empty board -- */
+.dash-empty-text {
+  min-width: 0;
+}
+.dash-empty-text .eyebrow {
+  margin: 0 0 4px;
+}
+/* a board in miniature, its blocks finding their places */
+.dash-empty-art {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 9px;
+  gap: 4px;
+  flex: none;
+  width: 150px;
+}
+.dash-empty-art i {
+  background: color-mix(in srgb, var(--cyan) 22%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--cyan) 70%, transparent);
+  animation: dash-art 6s ease-in-out infinite;
+}
+.dash-empty-art i:nth-child(1) {
+  grid-column: 1 / span 8;
+  grid-row: 1 / span 3;
+}
+.dash-empty-art i:nth-child(2) {
+  grid-column: 9 / span 4;
+  grid-row: 1 / span 2;
+  animation-delay: -1s;
+}
+.dash-empty-art i:nth-child(3) {
+  grid-column: 9 / span 4;
+  grid-row: 3 / span 3;
+  animation-delay: -2s;
+}
+.dash-empty-art i:nth-child(4) {
+  grid-column: 1 / span 4;
+  grid-row: 4 / span 3;
+  animation-delay: -3s;
+}
+.dash-empty-art i:nth-child(5) {
+  grid-column: 5 / span 4;
+  grid-row: 4 / span 3;
+  animation-delay: -4s;
+}
+@keyframes dash-art {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.45;
+  }
+}
+.dash-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dash-step;
+}
+.dash-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: rgba(var(--wash-rgb), 0.025);
+  counter-increment: dash-step;
+}
+.dash-steps li::before {
+  content: counter(dash-step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+}
+.dash-steps b {
+  font-size: 14.5px;
+}
+.dash-steps small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.dash-empty-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dash-empty-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .dash-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-empty-art {
+    display: none;
+  }
+  .dash-empty-go {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-empty-art i {
+    animation: none;
+  }
+}

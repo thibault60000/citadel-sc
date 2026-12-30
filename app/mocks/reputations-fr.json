@@ -1,0 +1,64 @@
+{
+  "factions": {
+    "ArcCorp": {
+      "lore": "ArcCorp était connue autrefois comme le fabricant de propulseurs et de moteurs quantiques extrêmement populaires. Mais depuis qu’elle a racheté Stanton III à l’UEE, son projet de créer un monde manufacturier privé fait de l’ombre aux autres réussites de l’entreprise.",
+      "hq": "Area01, ArcCorp",
+      "leader": "Bert Astacio, PDG",
+      "focus": "Composants de vaisseaux",
+      "area": "Stanton III"
+    },
+    "Citizens For Prosperity": {
+      "lore": "Citizens for Prosperity est un groupe de civils inquiets qui ont décidé de mater une bonne fois pour toutes les systèmes de hors-la-loi les plus tristement célèbres. Ce qui n’était au départ qu’une petite milice menant de brèves expéditions dans Pyro pour traquer des criminels est devenu un véritable plan de réinstallation à travers plusieurs systèmes. En lien étroit avec les habitants, le groupe apporte protection et soutien logistique aux survivants qui ont fait de la frontière non revendiquée leur foyer.",
+      "hq": "Lorville, Hurston",
+      "leader": "Madge « Dash » Harford",
+      "focus": "Sécurité, service à la communauté",
+      "area": "Systèmes non revendiqués"
+    }
+  },
+  "ranks": {
+    "Jr. Contractor": "Prestataire junior",
+    "Contractor": "Prestataire"
+  },
+  "scopes": {
+    "FactionReputation": {
+      "title": "Prestataire",
+      "en": "Contractor",
+      "text": "L’échelle commune à la plupart des entreprises et des organisations : on part de Neutre, puis on monte de Prestataire junior à Prestataire d’élite en accomplissant leurs contrats. Sous zéro, la faction devient hostile."
+    },
+    "Hauling": {
+      "title": "Transport de marchandises",
+      "text": "L’échelle des compagnies de transport et de livraison : de Stagiaire à Maître, en livrant des cargaisons pour elles.",
+      "en": "Hauling"
+    },
+    "Technician": {
+      "title": "Technicien",
+      "text": "L’échelle des entreprises qui recrutent des techniciens : du statut de Candidat à celui de Maître technicien.",
+      "en": "Technician"
+    },
+    "BountyHunter_BountyHuntersGuild": {
+      "title": "Guilde des chasseurs de primes",
+      "text": "L’échelle propre à la guilde : de Candidat à Intendant de la guilde, avec des seuils qui montent jusqu’à 480 000 points de réputation.",
+      "en": "Bounty Hunters Guild"
+    },
+    "Security_MercenaryGuild": {
+      "title": "Sécurité",
+      "en": "Security",
+      "text": "L’échelle des sociétés de sécurité privée : de Stagiaire en sécurité à Prestataire de sécurité d’élite, dont le dernier rang demande 1 600 000 points."
+    },
+    "MissionProviderReputation_Battaglia": {
+      "title": "Recco Battaglia",
+      "text": "L’échelle de la donneuse de missions de Levski : trois rangs de collaborateur, puis trois niveaux de prestige.",
+      "en": "Recco Battaglia"
+    },
+    "Wikelo": {
+      "title": "Wikelo",
+      "text": "Une échelle courte, en trois niveaux de clientèle : plus on fait affaire avec Wikelo, plus on devient un bon client.",
+      "en": "Wikelo"
+    },
+    "HoverTimeTrial": {
+      "title": "Courses en Grav-Lev",
+      "text": "L’échelle des courses chronométrées en Grav-Lev : huit niveaux que le jeu ne nomme pas, qu’on atteint course après course.",
+      "en": "Hover Time Trial"
+    }
+  }
+}

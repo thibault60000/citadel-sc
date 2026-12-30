@@ -1,0 +1,179 @@
+/* the styles of components/emission-lab.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* the 3D lab */
+.emi-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+}
+
+.emi-lab-stage {
+  position: relative;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.emi-lab-stage canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.emi-lab-stage canvas:active {
+  cursor: grabbing;
+}
+
+.emi-lab-hud {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 0;
+  background: rgba(var(--bg-rgb), 0.72);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.emi-lab-hud b {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.emi-lab-hud span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emi-lab-side {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.emi-lab-group {
+  display: grid;
+  gap: 6px;
+}
+
+.emi-lab-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.emi-seg--wrap button {
+  flex: 1 1 auto;
+}
+
+.emi-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.emi-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-3);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+
+.emi-toggle-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-3);
+}
+
+.emi-gauges {
+  display: grid;
+  gap: 10px;
+}
+
+.emi-gauge {
+  display: grid;
+  gap: 4px;
+}
+
+.emi-gauge-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.emi-gauge-head small {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.emi-gauge-track {
+  position: relative;
+  height: 10px;
+  border-radius: 0;
+  background: rgba(var(--line-rgb), 0.08);
+  overflow: hidden;
+}
+
+.emi-gauge-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0;
+  background: var(--sig);
+}
+
+.emi-gauge-v {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.emi-gauge-v b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .emi-lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.emi-lab-stage {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .emi-lab-hud {
+    left: 8px;
+    top: 8px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .emi-lab-hud b {
+    font-size: 15px;
+  }
+}

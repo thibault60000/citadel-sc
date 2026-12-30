@@ -1,0 +1,92 @@
+{
+  "ships": [
+    {
+      "className": "aegs_avenger_titan",
+      "slug": "aegs-avenger-titan",
+      "name": "Avenger Titan",
+      "makerCode": "AEGS",
+      "inGame": true,
+      "ground": false,
+      "cargo": 8,
+      "crew": 1,
+      "scmSpeed": 290,
+      "maxSpeed": 1270,
+      "mass": 53324.1,
+      "length": 24.59,
+      "beam": 16.79,
+      "height": 6.08,
+      "updatedAt": "2026-11-27T18:54:51Z",
+      "image": "https://example.com/mock/kkkg8.jpg",
+      "chart": "https://example.com/mock/6u3hr2.webp",
+      "views": {
+        "top": "https://example.com/mock/bsujvq.webp",
+        "side": "https://example.com/mock/8hl2q8.webp",
+        "front": "https://example.com/mock/3gw768.webp",
+        "angled": "https://example.com/mock/7ldivy.webp"
+      },
+      "holo": "https://example.com/mock/94vcm0",
+      "buy": [
+        {
+          "place": "Teasa Spaceport",
+          "price": 1409140,
+          "at": "2026-10-10T13:49:16Z"
+        },
+        {
+          "place": "Levski",
+          "price": 1303590,
+          "at": "2026-10-03T07:38:40Z"
+        }
+      ],
+      "aspects": {
+        "chart": 1.3186,
+        "side": 0.235,
+        "front": 0.324,
+        "angled": 0.6604
+      }
+    },
+    {
+      "className": "aegs_gladius",
+      "slug": "aegs-gladius",
+      "name": "Gladius",
+      "makerCode": "AEGS",
+      "inGame": true,
+      "ground": false,
+      "cargo": 0,
+      "crew": 1,
+      "scmSpeed": 230,
+      "maxSpeed": 1260,
+      "mass": 44981.34,
+      "length": 21.33,
+      "beam": 17.36,
+      "height": 5.15,
+      "updatedAt": "2026-11-27T18:55:11Z",
+      "image": "https://example.com/mock/26p017.jpeg",
+      "chart": "https://example.com/mock/2ccgw8.webp",
+      "views": {
+        "top": "https://example.com/mock/10pgeu.webp",
+        "side": "https://example.com/mock/84hzyo.webp",
+        "front": "https://example.com/mock/dq5f5x.webp",
+        "angled": "https://example.com/mock/fm3pe4.webp"
+      },
+      "holo": "https://example.com/mock/2m2k95",
+      "buy": [
+        {
+          "place": "Teasa Spaceport",
+          "price": 2462390,
+          "at": "2026-10-10T13:49:16Z"
+        },
+        {
+          "place": "Levski",
+          "price": 2379810,
+          "at": "2026-10-03T07:38:40Z"
+        }
+      ],
+      "aspects": {
+        "chart": 1.108,
+        "side": 0.212,
+        "front": 0.3313,
+        "angled": 0.6795
+      }
+    }
+  ]
+}

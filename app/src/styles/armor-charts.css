@@ -1,0 +1,395 @@
+/* the styles of components/armor-charts.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* one shot of each damage type crossing the layers */
+.arm-path {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arm-path-head,
+.arm-path-lane {
+  display: grid;
+  grid-template-columns: 150px repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.arm-path-layer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.arm-path-layer svg {
+  color: var(--ink-3);
+}
+
+.arm-path-kind {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--k) 45%, transparent);
+  background: color-mix(in srgb, var(--k) 12%, transparent);
+  padding-right: 48px;
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.arm-path-shot {
+  position: absolute;
+  right: 10px;
+  width: 18px;
+  height: 4px;
+  border-radius: 0;
+  background: var(--k);
+  animation: arm-shot 1.8s ease-in infinite;
+}
+
+.arm-path-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.arm-path-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 0;
+  background: rgba(var(--line-rgb), 0.1);
+  overflow: hidden;
+}
+
+.arm-path-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--r) * 100%);
+  border-radius: 0;
+  background: var(--k);
+}
+
+.arm-path-cell p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.arm-path-mob {
+  display: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* thresholds per size class */
+.arm-ladder {
+  padding: 16px 18px;
+}
+
+.arm-ladder-axis {
+  position: relative;
+  height: 18px;
+  margin-left: 240px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.arm-ladder-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.arm-ladder-row {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.arm-ladder-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.arm-ladder-name b {
+  font-size: 14px;
+}
+
+.arm-ladder-name small {
+  font-size: 12px;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arm-ladder-track {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 48px;
+}
+
+.arm-ladder-line {
+  position: relative;
+  height: 10px;
+}
+
+.arm-ladder-span {
+  position: absolute;
+  top: 3px;
+  height: 4px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--k) 45%, transparent);
+}
+
+.arm-ladder-mid {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--k);
+}
+
+.arm-ladder-val {
+  position: absolute;
+  top: -3px;
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+}
+
+/* shield classes */
+.arm-shields {
+  padding: 16px 18px;
+}
+
+.arm-shields-head,
+.arm-shields-row {
+  display: grid;
+  grid-template-columns: 120px repeat(2, minmax(0, 1fr)) minmax(0, 1.4fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.arm-shields-head {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.arm-shields-row {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.arm-bar,
+.arm-wait {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  border-radius: 0;
+  background: rgba(var(--line-rgb), 0.06);
+  overflow: hidden;
+}
+
+.arm-bar i,
+.arm-wait i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0;
+}
+
+.arm-bar i {
+  background: var(--ink-2);
+}
+
+.arm-bar--regen i {
+  background: rgba(var(--green-rgb), 0.45);
+}
+
+.arm-wait-down {
+  background: rgba(var(--red-rgb), 0.35);
+}
+
+.arm-wait-hit {
+  background: rgba(var(--amber-rgb), 0.55);
+}
+
+.arm-bar small,
+.arm-wait small {
+  position: relative;
+  padding-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* hit markers, after the official chart: black plates, white, blue and red strokes */
+.arm-markers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 10px;
+}
+
+.arm-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 14px 14px;
+  background: var(--bg-2);
+  border-color: rgba(var(--line-rgb), 0.14);
+  text-align: center;
+}
+
+.arm-marker-n {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.arm-marker-ret {
+  width: 76px;
+  height: 76px;
+  margin: 4px 0 2px;
+}
+
+.arm-marker b {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.arm-marker p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+/* patch timeline */
+.arm-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arm-timeline li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.arm-timeline-v {
+  align-self: start;
+  padding: 4px 0;
+  border-radius: 0;
+  background: var(--panel-hi);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.arm-timeline b {
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.arm-timeline p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .arm-path-head {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-path-lane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-path-mob {
+    display: inline;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-ladder-axis {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-ladder-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-shields-head {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-shields-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-shields-row b {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .arm-shields-row .arm-wait {
+    grid-column: 1 / -1;
+  }
+}

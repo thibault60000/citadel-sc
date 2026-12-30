@@ -1,0 +1,57 @@
+/* the three places a contract is taken from, then what each variant of a board contract asks for */
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  font-size: 14px;
+  border-top: 2px solid var(--board);
+}
+.board-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.board-name svg {
+  color: var(--board);
+}
+.board .link-more {
+  margin-top: auto;
+}
+.offers {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.offer {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.offer dl {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+.offer dl > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 38%) 1fr;
+  gap: 10px;
+  font-size: 14px;
+}
+.offer dt {
+  color: var(--muted);
+}
+.offer dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

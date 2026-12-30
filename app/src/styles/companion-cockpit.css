@@ -1,0 +1,188 @@
+/* the app's cockpit shown on the site (components/companion/cockpit.tsx): its widgets, screens and holograms, live on
+   the app's demo. Their entrance and nothing else moves but the widgets themselves; prefers-reduced-motion respected */
+/* the desktop app's page (/companion): the app's own widgets, screens and holograms, live on its demo
+   (components/companion/cockpit.tsx). Hangar look: square corners, yellow only on what you touch; the motion is the
+   widgets' own, plus their entrance. Everything still under prefers-reduced-motion */
+
+.cmc {
+  /* the cockpit's tokens (.ckp) keep the site's fonts */
+  color: var(--ink);
+}
+.cmc-w {
+  position: relative;
+  flex: none;
+}
+.cmc-screen {
+  position: relative;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------------------------------------- widgets -- */
+.cmc-wall {
+  display: grid;
+  gap: 22px;
+}
+.cmc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cmc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cmc-chip span {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.cmc-chip:hover {
+  color: var(--ink);
+}
+.cmc-chip[aria-selected='true'],
+.cmc-chip[aria-checked='true'] {
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+/* a sample of the theme: its paint and the colour of its figures */
+.cmc-chip--theme i {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--face, var(--bg-2));
+  background: var(--needle, var(--green));
+  outline: 1px solid var(--line-2);
+}
+.cmc-tiles {
+  --u: 58px;
+  display: grid;
+  grid-auto-flow: dense;
+  grid-auto-rows: var(--u);
+  grid-template-columns: repeat(auto-fill, minmax(var(--u), 1fr));
+  gap: 12px;
+  padding: 14px;
+  background: linear-gradient(160deg, var(--from), var(--to));
+}
+.cmc-tile {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  opacity: 0;
+}
+/* each one in turn: it rises, its frame opens from the top, a light runs over it once */
+.cmc-tiles.is-in .cmc-tile {
+  animation: cmc-in 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+.cmc-tiles.is-in .cmc-w {
+  animation: cmc-open 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+.cmc-tiles .cmc-w::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(var(--blue-rgb), 0.22) 48%, transparent 52%);
+  background-size: 100% 240%;
+  background-position: 0 120%;
+  opacity: 0;
+}
+.cmc-tiles.is-in .cmc-w::after {
+  animation: cmc-scan 1100ms ease-out both;
+  animation-delay: calc(var(--i) * 55ms + 200ms);
+}
+.cmc-tile:hover .cmc-w {
+  transform: translateY(-3px);
+  transition: transform 200ms ease;
+}
+.cmc-breath {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.cmc-breath .cmc-w {
+  outline: 1px dashed rgba(var(--cyan-rgb), 0.6);
+  outline-offset: 6px;
+}
+.cmc-breath-size {
+  position: absolute;
+  top: calc(100% + 14px);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.cmc-holos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.cmc-holos .cmc-w {
+  animation: cmc-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.cmc-holos .cmc-w + .cmc-w {
+  animation-delay: 140ms;
+}
+@keyframes cmc-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cmc-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes cmc-scan {
+  0% {
+    opacity: 1;
+    background-position: 0 120%;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0 -20%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmc-holos .cmc-w,
+  .cmc-tiles.is-in .cmc-tile,
+  .cmc-tiles.is-in .cmc-w,
+  .cmc-tiles.is-in .cmc-w::after {
+    animation: none;
+  }
+  .cmc-tile {
+    opacity: 1;
+  }
+}
+@media (max-width: 640px) {
+  .cmc-tiles .cmc-tile {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+.cmc-one,
+.cmc-fill {
+  position: relative;
+}
+/* the grid's own texture is not for a sample */
+.cmc-chip--theme i::before {
+  display: none;
+}

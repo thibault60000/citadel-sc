@@ -1,0 +1,69 @@
+/* the styles of components/past-event.tsx: the past events' cards and pages */
+
+.past-card .card-title {
+  margin-top: 2px;
+}
+/* a few rewards of the event, side by side under its name */
+.past-strip {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.past-strip li {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+}
+.past-strip img,
+.past-strip .placeholder-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.past-strip .pic-glow {
+  display: none;
+}
+
+/* the page of a past event: the cover under the title */
+.past-hero {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 21 / 8;
+  margin: 18px 0 0;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+}
+.past-hero img,
+.past-hero .placeholder-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.past-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(var(--bg-rgb), 0.55), transparent 55%);
+  pointer-events: none;
+}
+.past-note {
+  margin: 4px 0 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .past-hero {
+    aspect-ratio: 16 / 9;
+  }
+}

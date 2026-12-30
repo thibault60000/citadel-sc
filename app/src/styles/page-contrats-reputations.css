@@ -1,0 +1,275 @@
+/* the styles of app/contracts/reputations/page.tsx, loaded with it */
+
+.rep-fold > summary {
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+}
+
+.rep-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* the chevron turns when the ladders open */
+.rep-fold > summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--cyan-ink);
+  border-bottom: 2px solid var(--cyan-ink);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.rep-fold[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.rep-ladders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.rep-ladder {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 18px;
+}
+
+.rep-ladder h3,
+.rep-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.rep-orig {
+  margin: -4px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.rep-card .rep-orig {
+  margin: -2px 0 0;
+}
+
+/* no picture: the initials on a tinted hexagon of the faction's side */
+.rep-mono b {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.rep-mono--illegal b {
+  color: var(--red-ink-hi);
+}
+
+.rep-mono {
+  background: var(--bg-2);
+}
+
+.rep-mono--illegal {
+  background: color-mix(in srgb, var(--red) 10%, var(--bg-2));
+}
+
+.rep-ladder .muted {
+  margin: 0;
+  font-size: 14px;
+}
+
+.rep-steps {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.rep-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+/* how far the rank sits on the ladder (square root scale: the first ranks stay readable) */
+.rep-step-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--w, 4%);
+  background: var(--ink);
+}
+
+.rep-step-n {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--panel-hi);
+  color: var(--ink-2);
+}
+
+.rep-step-name {
+  font-weight: 600;
+  min-width: 0;
+}
+
+.rep-step-pts {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.rep-aside,
+.rep-members {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.rep-members a {
+  color: var(--cyan-ink);
+}
+
+.rep-filters {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.rep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.rep-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  scroll-margin-top: 90px;
+}
+
+.rep-card:target {
+  border-color: rgba(var(--cyan-rgb), 0.6);
+}
+
+.rep-card-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.rep-card-head > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rep-logo {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+/* a logo is shown whole, not cropped like a portrait */
+.rep-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.rep-focus {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.rep-lore {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.rep-more summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--cyan-ink);
+  padding: 4px 0;
+}
+
+.rep-more[open] summary {
+  margin-bottom: 8px;
+}
+
+.rep-facts {
+  margin: 12px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.rep-facts div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.rep-facts dt {
+  color: var(--ink-3);
+}
+
+.rep-facts dd {
+  margin: 0;
+}
+
+.rep-card-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.rep-credit {
+  margin-top: 36px;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .rep-grid,
+  .rep-ladders {
+    grid-template-columns: 1fr;
+  }
+}

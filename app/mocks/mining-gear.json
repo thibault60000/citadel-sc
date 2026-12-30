@@ -1,0 +1,298 @@
+{
+  "version": "4.10.3",
+  "lasers": [
+    {
+      "slug": "arbor-mhv-mining-laser",
+      "name": "Arbor MHV Mining Laser",
+      "size": 0,
+      "manufacturer": "Greycat Industrial",
+      "image": null,
+      "powerMin": 0.18,
+      "powerMax": 0.9,
+      "extractPower": 3,
+      "optimalRange": 5,
+      "maxRange": 15,
+      "resistance": null,
+      "instability": -40,
+      "optimalWindow": null,
+      "optimalRate": null,
+      "shatter": null,
+      "inert": null,
+      "moduleSlots": 0,
+      "price": 4730,
+      "shops": [
+        {
+          "name": "Refinery Shop - Pyro Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 5390
+        },
+        {
+          "name": "Tammany and Sons - Metro Center - Lorville",
+          "system": "Stanton",
+          "price": 5560
+        }
+      ]
+    },
+    {
+      "slug": "pitman-mining-laser",
+      "name": "Pitman Mining Laser",
+      "size": 1,
+      "manufacturer": "Drake Interplanetary",
+      "image": null,
+      "powerMin": 770,
+      "powerMax": 3810,
+      "extractPower": 1370,
+      "optimalRange": 40,
+      "maxRange": 45,
+      "resistance": 25,
+      "instability": 35,
+      "optimalWindow": 40,
+      "optimalRate": -40,
+      "shatter": null,
+      "inert": -40,
+      "moduleSlots": 2,
+      "price": null,
+      "shops": []
+    }
+  ],
+  "modules": [
+    {
+      "slug": "brandt-module",
+      "name": "Brandt Module",
+      "kind": "active",
+      "manufacturer": "Shubin Interstellar",
+      "image": "https://example.com/mock/fg6o2h.jpg",
+      "power": 35,
+      "extractPower": null,
+      "resistance": 13.6,
+      "instability": null,
+      "optimalWindow": null,
+      "optimalRate": null,
+      "shatter": -30,
+      "inert": null,
+      "overcharge": null,
+      "uses": 5,
+      "duration": 60,
+      "price": 2120,
+      "shops": [
+        {
+          "name": "Tammany and Sons - Metro Center - Lorville",
+          "system": "Stanton",
+          "price": 2240
+        },
+        {
+          "name": "Refinery Shop - ARC-L1",
+          "system": "Stanton",
+          "price": 2390
+        }
+      ]
+    },
+    {
+      "slug": "clearcut-module",
+      "name": "Clearcut Module",
+      "kind": "active",
+      "manufacturer": "Musashi Industrial and Starflight Concern",
+      "image": "https://example.com/mock/av613v.png",
+      "power": 15,
+      "extractPower": null,
+      "resistance": null,
+      "instability": null,
+      "optimalWindow": 30,
+      "optimalRate": null,
+      "shatter": null,
+      "inert": null,
+      "overcharge": null,
+      "uses": 6,
+      "duration": 30,
+      "price": null,
+      "shops": []
+    }
+  ],
+  "gadgets": [
+    {
+      "slug": "boremax",
+      "name": "BoreMax",
+      "manufacturer": "Thermyte Concern",
+      "image": "https://example.com/mock/2u60oo.jpg",
+      "resistance": 10,
+      "instability": -70,
+      "optimalWindow": null,
+      "optimalRate": null,
+      "shatter": null,
+      "cluster": 30,
+      "price": 14240,
+      "shops": [
+        {
+          "name": "Refinery Shop - Levski",
+          "system": "Nyx",
+          "price": 13700
+        },
+        {
+          "name": "Tools & Supplies - Levski",
+          "system": "Nyx",
+          "price": 13480
+        }
+      ]
+    },
+    {
+      "slug": "okunis",
+      "name": "Okunis",
+      "manufacturer": "Shubin Interstellar",
+      "image": "https://example.com/mock/bx3cey.jpg",
+      "resistance": null,
+      "instability": null,
+      "optimalWindow": 50,
+      "optimalRate": 100,
+      "shatter": null,
+      "cluster": -20,
+      "price": 23410,
+      "shops": [
+        {
+          "name": "Refinery Shop - Pyro Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 20380
+        },
+        {
+          "name": "Refinery Shop - ARC-L1",
+          "system": "Stanton",
+          "price": 23380
+        }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "slug": "drak-golem",
+      "name": "Drake Golem",
+      "heads": [
+        {
+          "size": 1,
+          "count": 1,
+          "stock": "pitman-mining-laser",
+          "stockName": "Pitman Mining Laser"
+        }
+      ],
+      "cargo": 32,
+      "methods": ["ship"],
+      "price": 881150
+    },
+    {
+      "slug": "misc-prospector",
+      "name": "MISC Prospector",
+      "heads": [
+        {
+          "size": 1,
+          "count": 1,
+          "stock": "arbor-mh1-mining-laser",
+          "stockName": "Arbor MH1 Mining Laser"
+        }
+      ],
+      "cargo": 32,
+      "methods": ["ship"],
+      "price": 3133410
+    }
+  ],
+  "handTools": [
+    {
+      "slug": "orebit-mining-attachment",
+      "name": "OreBit Mining Attachment",
+      "image": "https://example.com/mock/191xmx.jpg",
+      "notes": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "price": 340,
+      "shops": [
+        {
+          "name": "Tammany and Sons - Metro Center - Lorville",
+          "system": "Stanton",
+          "price": 340
+        },
+        {
+          "name": "Refinery Shop - Pyro Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 410
+        }
+      ]
+    },
+    {
+      "slug": "pyro-ryt-multi-tool",
+      "name": "Pyro RYT Multi-Tool",
+      "image": "https://example.com/mock/giolhh.jpg",
+      "notes": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+      "price": 380,
+      "shops": [
+        {
+          "name": "Tammany and Sons - Metro Center - Lorville",
+          "system": "Stanton",
+          "price": 470
+        },
+        {
+          "name": "Refinery Shop - Pyro Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 470
+        }
+      ]
+    }
+  ],
+  "pods": [
+    {
+      "slug": "golem-mc-4-ore-pod",
+      "name": "GOLEM MC-4 Ore Pod",
+      "manufacturer": "Drake Interplanetary",
+      "image": null,
+      "capacity": 20,
+      "size": 1,
+      "mass": 570,
+      "health": 4270,
+      "craftable": true,
+      "vehicles": [
+        {
+          "slug": "drak-golem",
+          "count": 2,
+          "stock": false
+        }
+      ],
+      "price": null,
+      "shops": []
+    },
+    {
+      "slug": "drake-ore-pod",
+      "name": "Drake Ore Pod",
+      "manufacturer": "Drake Interplanetary",
+      "image": "https://example.com/mock/3qvpzh.jpg",
+      "capacity": 16,
+      "size": 1,
+      "mass": 540,
+      "health": 4850,
+      "craftable": true,
+      "vehicles": [
+        {
+          "slug": "drak-golem",
+          "count": 2,
+          "stock": true
+        }
+      ],
+      "price": 22340,
+      "shops": [
+        {
+          "name": "Cargo Everus",
+          "system": "Stanton",
+          "price": 26220
+        },
+        {
+          "name": "Cargo Services Pyro Gateway (Nyx)",
+          "system": "Nyx",
+          "price": 23510
+        }
+      ]
+    }
+  ],
+  "wear": [
+    {
+      "family": "Aril",
+      "pieces": ["backpack", "core", "helmet"]
+    },
+    {
+      "family": "MacFlex",
+      "pieces": ["backpack"]
+    }
+  ]
+}

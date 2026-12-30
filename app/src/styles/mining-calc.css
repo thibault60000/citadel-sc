@@ -1,0 +1,687 @@
+/* the mining calculator (components/mining-calc): « ça casse ? », the refining methods, the jobs, the crew split */
+.mc .tone-green {
+  --tone: var(--green);
+}
+.mc .tone-amber {
+  --tone: var(--amber);
+}
+.mc .tone-red {
+  --tone: var(--red);
+}
+.mc .tone-cyan {
+  --tone: var(--ink-2);
+}
+
+.mc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.mc-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.mc-tabs button:hover {
+  color: var(--ink);
+  border-color: rgba(var(--amber-rgb), 0.5);
+}
+.mc-tabs button.is-on {
+  color: var(--amber-ink-hi);
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.mc-wait {
+  min-height: 420px;
+  border-radius: 0;
+  background: var(--panel);
+}
+
+.mc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .mc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.mc-box {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+.mc-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+}
+.mc-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* fields */
+.mc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.mc-field input,
+.mc-field .sel,
+.mc-save input,
+.mc-member input,
+.mc-member .sel,
+.mc-hm input {
+  height: 38px;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.mc-field input:focus-visible,
+.mc-member input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+.sel.mc-select-mini {
+  max-width: 220px;
+}
+.mc-row3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.mc-hint {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.mc-note {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+.mc-note a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+}
+.mc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.mc-check input {
+  accent-color: var(--amber);
+  width: 16px;
+  height: 16px;
+}
+.mc-x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 17px;
+  cursor: pointer;
+}
+.mc-x:hover {
+  color: var(--ink);
+  border-color: var(--red);
+}
+.mc-box .chip--link,
+.mc-orders .chip--link {
+  justify-self: start;
+  cursor: pointer;
+}
+.mc-form-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------ ça casse ? */
+.mc-fleet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.mc-fleet .chip {
+  cursor: pointer;
+}
+.mc-ship {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(var(--wash-rgb), 0.02);
+}
+.mc-ship-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.mc-ship-head .mc-field {
+  flex: 1;
+}
+.mc-ship-head .chip {
+  margin-bottom: 9px;
+}
+.mc-ship-head .mc-x {
+  margin-bottom: 4px;
+}
+.mc-head {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  padding-left: 12px;
+  border-left: 2px solid rgba(var(--amber-rgb), 0.35);
+}
+.mc-add {
+  font-size: 13px;
+}
+.mc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.mc-stats > div {
+  padding: 10px 12px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.03);
+  border: 1px solid var(--line);
+}
+.mc-stats dt {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
+}
+.mc-stats dd {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.mc-stats dd.is-good,
+.mc-method-nums .is-good {
+  color: var(--green-ink-hi);
+}
+.mc-stats dd.is-bad,
+.mc-method-nums .is-bad {
+  color: var(--red-ink-hi);
+}
+.mc-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mc-save input {
+  flex: 1 1 180px;
+}
+.mc-save .btn {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.mc-verdict {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+}
+.mc-verdict-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.mc-verdict-head b {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.mc-band {
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+  border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+}
+.mc-verdict > p {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.mc-gauge {
+  position: relative;
+  height: 14px;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+}
+.mc-gauge-have {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  min-width: 4px;
+  border-radius: 0;
+  background: var(--ink);
+}
+.mc-gauge-need {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  margin-left: -1px;
+  border-radius: 0;
+  background: var(--tone);
+  box-shadow: none;
+}
+.mc-stats--result > div {
+  background: rgba(0, 0, 0, 0.2);
+}
+.mc-max {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.mc-max b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+.mc-fixes h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.mc-fixes ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mc-fixes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.mc-fixes .chip {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------ the methods */
+.mc-refine {
+  display: grid;
+  gap: 16px;
+}
+.mc-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.mc-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--tone) 7%, var(--panel));
+}
+.mc-pick span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.mc-pick b {
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+.mc-pick em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.mc-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(0, 0, 0, 0.3);
+}
+.mc-seg button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.mc-seg button.is-on {
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+.mc-methods {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mc-methods li {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.1fr) minmax(80px, 1fr) minmax(170px, auto) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.mc-method-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mc-method-name span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.mc-method-bar {
+  height: 8px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.05);
+  overflow: hidden;
+}
+.mc-method-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  background: var(--amber);
+}
+.mc-method-nums {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.mc-method-nums b {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+}
+.mc-method-nums span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.mc-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--amber-rgb), 0.5);
+  background: rgba(var(--amber-rgb), 0.1);
+  color: var(--amber-ink-hi);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mc-go:hover {
+  background: rgba(var(--amber-rgb), 0.2);
+}
+@media (max-width: 720px) {
+  .mc-methods li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .mc-method-bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .mc-go {
+    grid-column: 1 / -1;
+    justify-self: start;
+    order: 4;
+  }
+}
+
+/* ----------------------------------------------------------- the jobs */
+.mc-orders {
+  display: grid;
+  gap: 20px;
+}
+.mc-new {
+  justify-self: start;
+}
+.mc-lines {
+  display: grid;
+  gap: 10px;
+}
+.mc-line {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) minmax(90px, 1fr) minmax(120px, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+@media (max-width: 640px) {
+  .mc-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .mc-line .mc-field:first-child {
+    grid-column: 1 / -1;
+  }
+}
+.mc-line .mc-x {
+  margin-bottom: 4px;
+}
+.mc-hm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+.mc-hm input {
+  width: 72px;
+}
+.mc-run h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+.mc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mc-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-3);
+  background: var(--panel);
+}
+.mc-card.is-ready {
+  border-left-color: var(--green);
+  background: color-mix(in srgb, var(--green) 6%, var(--panel));
+}
+.mc-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mc-card-top div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mc-card-top span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.mc-clock {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px !important;
+  color: var(--ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+.mc-clock.is-ready {
+  color: var(--green-ink) !important;
+}
+.mc-progress {
+  height: 6px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.06);
+  overflow: hidden;
+}
+.mc-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 1s linear;
+}
+.mc-card.is-ready .mc-progress span {
+  background: var(--green);
+}
+.mc-card-line {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.mc-card-line b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+.mc-card-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc-card-acts .btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.mc-empty {
+  padding: 18px;
+  border-radius: 0;
+  border: 1px dashed var(--line-2);
+  color: var(--ink-2);
+}
+.mc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.mc-table th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line-2);
+}
+.mc-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.mc-table .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mc-table-acts {
+  width: 40px;
+}
+.mc-table tr.is-seller td {
+  color: var(--ink-2);
+}
+.mc-table td .chip {
+  margin-left: 6px;
+}
+
+/* -------------------------------------------------------- the crew */
+.mc-members {
+  display: grid;
+  gap: 8px;
+}
+.mc-member {
+  display: grid;
+  grid-template-columns: auto minmax(90px, 1.4fr) minmax(100px, 1fr) minmax(70px, 0.7fr) minmax(80px, 0.8fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .mc-member {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+}
+.mc-radio input {
+  accent-color: var(--amber);
+  width: 17px;
+  height: 17px;
+}
+.mc-said {
+  font-size: 13.5px;
+  color: var(--green-ink-hi);
+}

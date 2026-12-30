@@ -1,0 +1,1214 @@
+/* the styles of components/ccu-chains.tsx (« Chaînes CCU »), loaded with it.
+   Flat on purpose: solid surfaces, one hairline border, a crisp accent edge for a state. No glow, no gradient */
+
+.ccu {
+  display: grid;
+  gap: 18px;
+}
+
+/* a surface of the page: opaque, so the background of the site does not shine through it */
+.ccu-card {
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+}
+
+/* the pictures of this page carry no light of their own */
+.ccu .pic-glow {
+  display: none;
+}
+
+.cx-pic {
+  display: block;
+  flex: none;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.cx-pic img,
+.cx-pic .placeholder-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cx-pic--sm {
+  width: 52px;
+}
+
+.cx-pic--lead {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.cx-pic--big {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* the bar: the one action, the hangar, the date of the prices */
+.ccu-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ccu-asof {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.ccu-foot {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.ccu-empty {
+  margin: 0;
+}
+
+/* where to start */
+.ccu-starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.ccu-start {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ccu-start-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ccu-start h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.ccu-start h2 small {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ccu-start-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ccu-lti-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--green-rgb), 0.55);
+  background: rgba(var(--green-rgb), 0.14);
+  color: var(--green-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ccu-warn {
+  margin: 0;
+  color: var(--amber) !important;
+  font-size: 12.5px;
+}
+
+.ccu-wb {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+/* a proposal: the ships as small pictures in a row, what each adds */
+.ccu-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.ccu-path li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.ccu-path b {
+  display: block;
+  font-size: 13px;
+}
+
+.ccu-path small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ccu-prop-sum {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.ccu-prop-sum em {
+  font-style: normal;
+  color: var(--green);
+}
+
+/* the pickers */
+.ccu-new {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ccu-new h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ccu-new-go {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+
+.ccu-lti-pick {
+  margin-bottom: 8px;
+}
+
+.ccu-pick {
+  position: relative;
+}
+
+.ccu-pick-list {
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  max-height: 320px;
+  overflow: auto;
+}
+
+.ccu-pick-h {
+  padding: 4px 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ccu-pick-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ccu-pick-list button:hover {
+  background: rgba(var(--cyan-rgb), 0.1);
+}
+
+.ccu-pick-list small {
+  display: block;
+  color: var(--ink-3);
+}
+
+.ccu-pick-none {
+  margin: 6px 2px 0;
+  font-size: 13px;
+}
+
+.ccu-chosen {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ccu-chosen button,
+.ccu-x {
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ccu-chosen button:hover,
+.ccu-x:hover {
+  color: var(--red);
+}
+
+/* a chain */
+.ccu-list {
+  display: grid;
+  gap: 16px;
+}
+
+.ccu-chain {
+  display: grid;
+  gap: 14px;
+}
+
+.ccu-chain.is-done {
+  border-color: rgba(var(--green-rgb), 0.5);
+}
+
+.ccu-chain-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ccu-name {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+
+.cx-count {
+  padding: 3px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-modes {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+}
+
+.cx-modes button {
+  border: 0;
+  border-radius: 0;
+  padding: 5px 14px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cx-modes button.is-on {
+  background: rgba(var(--cyan-rgb), 0.2);
+  color: var(--ink);
+}
+
+/* the line: a ship per row, a connector between two rows */
+.cx-line {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cx-card {
+  display: grid;
+  grid-template-columns: 32px 88px minmax(0, 1fr) auto 24px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.cx-card.is-now {
+  border-color: rgba(var(--amber-rgb), 0.55);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.cx-card.is-done {
+  border-color: rgba(var(--green-rgb), 0.4);
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.cx-check {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cx-card.is-now .cx-check {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.cx-check[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #12110e;
+}
+
+.cx-who b {
+  font-size: 15px;
+}
+
+.cx-who small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.cx-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+}
+
+.cx-money {
+  min-width: 64px;
+  text-align: right;
+}
+
+.cx-cost {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.cx-off {
+  display: block;
+  color: var(--green);
+  font-size: 11.5px;
+}
+
+.cx-wb {
+  padding: 4px 12px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--amber-rgb), 0.45);
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.cx-wb.is-on {
+  background: rgba(var(--amber-rgb), 0.18);
+  border-color: var(--amber);
+  font-weight: 600;
+}
+
+.ccu-paid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.ccu-paid input {
+  width: 78px;
+  padding: 5px 8px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+/* between two rows: the rail, the gap in value and the way to slip a ship in */
+.cx-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-left: 27px;
+  padding: 9px 0 9px 22px;
+  border-left: 2px dashed var(--line-2);
+}
+
+.cx-gap {
+  padding: 2px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.cx-gap.is-down {
+  border-color: rgba(var(--amber-rgb), 0.5);
+  color: var(--amber);
+}
+
+.cx-ins {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 2px 8px;
+  border-radius: 0;
+  border: 1px dashed rgba(var(--cyan-rgb), 0.5);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.cx-ins span {
+  color: rgb(var(--cyan-rgb));
+  font-size: 16px;
+  line-height: 1;
+}
+
+.cx-ins:hover,
+.cx-ins[aria-expanded='true'] {
+  background: rgba(var(--cyan-rgb), 0.12);
+}
+
+.cx-inserter {
+  flex: 0 0 100%;
+}
+
+.cx-inserter .ccu-pick {
+  max-width: 460px;
+}
+
+.cx-end {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.cx-goal {
+  display: grid;
+  gap: 6px;
+}
+
+/* the step mode: the numbered steps, then the one in focus */
+.cx-stepper {
+  display: grid;
+  gap: 12px;
+}
+
+.cx-dots {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.cx-dots button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cx-dots button.is-done {
+  border-color: rgba(var(--green-rgb), 0.5);
+  color: var(--green);
+}
+
+.cx-dots button.is-at {
+  border-color: rgb(var(--cyan-rgb));
+  background: rgba(var(--cyan-rgb), 0.16);
+  color: var(--ink);
+}
+
+.cx-focus {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.cx-focus.is-done {
+  border-color: rgba(var(--green-rgb), 0.5);
+}
+
+.cx-focus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cx-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.cx-focus-ships {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cx-focus-ships figure {
+  width: min(260px, 100%);
+  margin: 0;
+  text-align: center;
+}
+
+.cx-focus-ships figcaption {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.cx-arrow {
+  color: var(--ink-3);
+  font-size: 26px;
+}
+
+.cx-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.cx-facts > div {
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+}
+
+.cx-facts dt {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cx-facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.cx-facts dd.is-win {
+  color: var(--green);
+}
+
+.cx-facts .cx-facts-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-style: dashed;
+}
+
+.cx-todo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cx-todo b {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--panel-hi);
+  font-size: 12px;
+}
+
+.cx-hint {
+  margin: -6px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.cx-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* the totals */
+.ccu-sum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.ccu-sum > div {
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+}
+
+.ccu-sum span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ccu-sum b {
+  font-family: var(--font-display);
+  font-size: 21px;
+}
+
+.ccu-sum .is-win {
+  border-color: rgba(var(--green-rgb), 0.5);
+}
+
+.ccu-sum .is-win b {
+  color: var(--green);
+}
+
+/* what to do next */
+.ccu-next,
+.ccu-finish {
+  padding: 12px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+}
+
+.ccu-next-h {
+  margin: 0 0 8px;
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ccu-next .btn {
+  margin-top: 8px;
+}
+
+.ccu-finish {
+  margin: 0;
+  border-color: rgba(var(--green-rgb), 0.5);
+  color: var(--green);
+}
+
+.ccu-nonext {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.ccu-deals h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.ccu-deals ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ccu-deals li {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 12px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--amber-rgb), 0.35);
+  font-size: 13px;
+}
+
+.ccu-deals s {
+  color: var(--ink-3);
+}
+
+.ccu-deals em {
+  font-style: normal;
+  color: var(--green);
+}
+
+@media (max-width: 720px) {
+  .ccu-start {
+    grid-template-columns: 1fr;
+  }
+  .cx-pic--lead {
+    max-width: 260px;
+  }
+  .cx-card {
+    grid-template-columns: 32px 64px minmax(0, 1fr) 24px;
+  }
+  .cx-ctl {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+  .cx-money {
+    text-align: left;
+  }
+  .cx-link {
+    margin-left: 15px;
+  }
+  .ccu-asof {
+    margin-left: 0;
+  }
+}
+
+/* ------------------------------------------------------------ the parts of the page -- */
+.ccu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.ccu-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ccu-tabs button:hover {
+  color: var(--ink);
+}
+.ccu-tabs button.is-on {
+  color: var(--cyan-ink);
+  border-bottom-color: var(--cyan);
+}
+.ccu-n {
+  padding: 1px 8px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  font: 500 12px var(--font-mono);
+}
+.ccu-lead {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- « Mes upgrades » -- */
+.cu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.cu-sum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.cu-sum > div {
+  display: grid;
+  gap: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel-solid);
+}
+.cu-sum-main {
+  border-color: var(--line-2) !important;
+}
+.cu-sum dt {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cu-sum dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+}
+.cu-sum dd.is-win {
+  color: var(--green);
+}
+.cu-sum small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.cu-note,
+.cu-hint,
+.cu-empty {
+  margin: 0;
+  font-size: 13.5px;
+}
+.cu-add {
+  display: grid;
+  gap: 14px;
+}
+.cu-add h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.cu-add h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cu-add-ships {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.cu-add-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.cu-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.cu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cu-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.cu-card.is-applied {
+  opacity: 0.8;
+}
+.cu-card header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cu-wb {
+  border-color: rgba(var(--amber-rgb, 245, 184, 74), 0.5);
+  color: var(--amber);
+}
+.cu-ships {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.cu-ship {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  min-width: 0;
+}
+.cu-ship p {
+  margin: 0;
+  font-weight: 600;
+}
+/* the store price of a ship, small under its name (cards and lines) */
+.cu-price {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cu-tname {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.cu-pricenote {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+.cu-blank {
+  border: 1px dashed var(--line-2);
+  background: none !important;
+}
+.cu-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.cu-edit {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.cu-facts dd {
+  font-size: 20px;
+}
+.cu-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cu-act .confirm-ask {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .cu-list {
+    grid-template-columns: 1fr;
+  }
+  .cu-sum dd {
+    font-size: 18px;
+  }
+}
+/* the box under « Payé » needs no second label */
+.cu-facts .ccu-paid > span:first-child {
+  display: none;
+}
+
+/* the folded « add » button: big and plain, the one thing to press */
+.cu-open {
+  justify-self: start;
+  height: 46px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+.cu-open::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 17px;
+  line-height: 1;
+}
+.cu-add-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* « Mes upgrades »: the bar over the list, with the cards / lines switch */
+.cu-listbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* the lines view: one upgrade per row, the figures aligned on the right */
+.cu-twrap {
+  /* holds the screen reader labels of the cells, else they widen the page */
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  scrollbar-width: thin;
+}
+.cu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.cu-table th,
+.cu-table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.cu-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-solid);
+  border-bottom: 1px solid var(--line-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cu-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.cu-table thead button:hover {
+  color: var(--text);
+}
+.cu-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cu-table thead .is-num button {
+  flex-direction: row-reverse;
+}
+.cu-arrow {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  opacity: 0.25;
+}
+.cu-arrow.is-desc,
+.cu-arrow.is-asc {
+  opacity: 1;
+  color: var(--cyan-ink);
+}
+.cu-arrow.is-asc {
+  transform: rotate(180deg);
+}
+.cu-table tbody tr {
+  border-top: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.cu-table tbody tr:hover {
+  background: rgba(var(--cyan-rgb), 0.05);
+}
+.cu-table tbody tr.is-applied {
+  opacity: 0.7;
+}
+.cu-table td.is-win {
+  color: var(--green);
+  font-weight: 600;
+}
+.cu-table tfoot th,
+.cu-table tfoot td {
+  border-top: 1px solid var(--line-2);
+  font-weight: 700;
+}
+.cu-tship {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.cu-tpic {
+  width: 56px;
+  height: 32px;
+  flex: none;
+  border-radius: 0;
+}
+.cu-tarrow {
+  padding-inline: 0 !important;
+  color: var(--muted);
+}
+.cu-tstate,
+.cu-tact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cu-tstate .cu-state {
+  cursor: pointer;
+}
+.cu-table .ccu-paid {
+  justify-content: flex-end;
+}
+.cu-table .ccu-paid > span:first-child {
+  display: none;
+}
+.cu-table .ccu-paid input {
+  width: 80px;
+}
+.cu-ticon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+}
+.cu-ticon:hover {
+  background: rgba(var(--cyan-rgb), 0.08);
+}

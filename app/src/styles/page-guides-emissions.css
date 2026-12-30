@@ -1,0 +1,145 @@
+/* the styles of app/guides/emissions/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.emi-trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.emi-card {
+  position: relative;
+  padding: 20px 20px 18px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--sig) 40%, transparent);
+  background: color-mix(in srgb, var(--sig) 8%, var(--bg-2));
+  overflow: hidden;
+}
+
+.emi-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.emi-card-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.emi-card-head small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.emi-card-anim {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+
+.emi-card dl {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.emi-card dt {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.emi-card dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.emi-card-big {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* the three little animations of the cards */
+.emi-wave {
+  fill: none;
+  stroke: var(--sig);
+  stroke-width: 2;
+  transform-origin: 32px 32px;
+  animation: emi-wave 2.4s ease-out infinite;
+}
+
+.emi-wave:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.emi-wave:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+.emi-heat {
+  animation: emi-heat 3.2s ease-in-out infinite alternate;
+}
+
+.emi-sweep {
+  transform-origin: 32px 32px;
+  animation: emi-sweep 3s linear infinite;
+}
+
+/* missiles & countermeasures matrix */
+.emi-matrix-wrap {
+  overflow-x: auto;
+}
+
+.emi-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.emi-matrix th,
+.emi-matrix td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.emi-matrix thead th {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.emi-matrix tbody th {
+  white-space: nowrap;
+}
+
+.emi-matrix td {
+  color: var(--ink-2);
+}
+
+.emi-matrix tbody th span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi-wave,
+  .emi-heat,
+  .emi-sweep {
+    animation: none;
+  }
+}

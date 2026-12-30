@@ -1,0 +1,1073 @@
+/* the styles of components/guide-tour/, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.gt-veil {
+  position: absolute;
+  inset: 0;
+  transition:
+    clip-path 0.5s cubic-bezier(0.3, 0.8, 0.3, 1),
+    background 0.5s;
+}
+
+.gt-spot {
+  position: fixed;
+  border-radius: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    left 0.5s cubic-bezier(0.3, 0.8, 0.3, 1),
+    top 0.5s cubic-bezier(0.3, 0.8, 0.3, 1),
+    width 0.5s cubic-bezier(0.3, 0.8, 0.3, 1),
+    height 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.gt-tag {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gt-tag--mid {
+  transform: translateX(-50%);
+}
+
+.gt-tag::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-top-color: var(--gt);
+}
+
+.gt-tag--end::after {
+  right: 22px;
+}
+
+.gt-tag--start::after {
+  left: 22px;
+}
+
+.gt-tag--mid::after {
+  left: calc(50% - 6px);
+}
+
+.gt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(540px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1),
+    border-color 0.5s,
+    box-shadow 0.5s;
+}
+
+.gt-top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 0 20px;
+}
+
+.gt-brand {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.gt-brand svg {
+  color: color-mix(in srgb, var(--gt) var(--hue-keep), var(--hue-base));
+  transition: color 0.5s;
+}
+
+.gt-count {
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.gt-count i {
+  margin: 0 3px;
+  font-style: normal;
+  opacity: 0.5;
+}
+
+.gt-skip,
+.gt-x {
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.gt-skip {
+  padding: 6px 8px;
+}
+
+.gt-x {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  background: rgba(var(--wash-rgb), 0.04);
+  border: 1px solid var(--line);
+}
+
+.gt-skip:hover,
+.gt-x:hover {
+  color: var(--ink);
+}
+
+/* the cards share one cell: the tallest sets the height, nothing jumps from one to the next */
+.gt-slides {
+  --drag: 0px;
+  display: grid;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.gt-slide {
+  --side: 0;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.45s;
+}
+
+.gt-scene,
+.gt-text {
+  transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.gt-slide .gt-scene {
+  transform: translateX(calc(var(--side) * 70px + var(--drag)));
+}
+
+.gt-slide .gt-text {
+  transform: translateX(calc(var(--side) * 36px + var(--drag) * 0.6));
+}
+
+.gt-scene {
+  position: relative;
+  z-index: 0;
+  height: 232px;
+  padding: 44px 16px 0;
+  color: color-mix(in srgb, var(--gt) var(--hue-keep), var(--hue-base));
+}
+
+.gt-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(var(--line-rgb), 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(var(--line-rgb), 0.07) 1px, transparent 1px) 0 0 / 24px 24px;
+  mask: radial-gradient(75% 85% at 50% 50%, #000 40%, transparent 100%);
+}
+
+.gt-text {
+  padding: 4px 28px 22px;
+}
+
+.gt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--gt) var(--hue-keep), var(--hue-base));
+}
+
+.gt-text h2 {
+  margin: 4px 0 8px;
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.1;
+}
+
+.gt-body {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.gt-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gt-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px 6px 14px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--gt-rgb), 0.45);
+  background: rgba(var(--gt-rgb), 0.1);
+  color: color-mix(in srgb, var(--gt) var(--hue-keep), var(--hue-base));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+}
+
+.gt-go svg {
+  transform: rotate(-90deg);
+}
+
+.gt-go:hover {
+  background: rgba(var(--gt-rgb), 0.2);
+}
+
+.gt-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.gt-more:hover {
+  color: var(--ink);
+  border-color: rgba(var(--gt-rgb), 0.5);
+}
+
+/* kept in view when a short screen makes the card scroll */
+.gt-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+  background: #0c121b;
+}
+
+.gt-prev,
+.gt-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gt-prev {
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.gt-prev .gt-chev {
+  transform: rotate(90deg);
+}
+
+.gt-prev:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.gt-prev:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.gt-next {
+  padding: 0 14px 0 20px;
+  border: 0;
+  background: var(--cyan);
+  color: var(--on-accent);
+  box-shadow: none;
+  transition:
+    background 0.4s,
+    box-shadow 0.4s,
+    transform 0.15s;
+}
+
+.gt-next .gt-chev {
+  transform: rotate(-90deg);
+}
+
+.gt-next:active {
+  transform: scale(0.97);
+}
+
+.gt-dots {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+/* no tour wanted: no dots, the room they take stays so the two buttons keep their sides */
+.gt-dots[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+
+.gt-dots button:hover span {
+  background: var(--ink-3);
+}
+
+.gt-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.gt-prev.gt-prev--skip {
+  width: auto;
+  padding: 0 16px;
+}
+
+.gt-card:focus {
+  outline: none;
+}
+/* the global sheet's ring again: this file loads after it, the keyboard focus must still win over the line above */
+.gt :focus-visible {
+  outline: 2px solid var(--gt);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .gt-scene {
+    height: 196px;
+    padding: 46px 6px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-text {
+    padding: 2px 20px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-body {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-foot {
+    gap: 6px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-prev {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-prev:not(.gt-prev--skip) span {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-next {
+    padding: 0 12px 0 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* nine dots between two buttons do not fit a phone: a segmented bar that shares the room left, the current
+     step a longer segment */
+  .gt-dots {
+    gap: 3px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* the welcome: two wide buttons, no room for the bar (the count 01 / 09 sits at the top of the card) */
+  .gt-foot:has(.gt-prev--skip) .gt-dots {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .gt-foot:has(.gt-prev--skip) {
+    justify-content: space-between;
+  }
+}
+
+@media (max-height: 640px) {
+  .gt-scene {
+    height: 160px;
+  }
+}
+
+@media (max-height: 460px) {
+  .gt-scene {
+    height: 118px;
+    padding-top: 40px;
+  }
+}
+
+@media (max-height: 460px) {
+  .gt-text {
+    padding-bottom: 14px;
+  }
+}
+
+.gs-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gs-pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+}
+
+.gs-float {
+  animation: gs-float 4s ease-in-out infinite;
+}
+
+.gs-orbit {
+  fill: none;
+  stroke: rgba(var(--line-rgb), 0.2);
+  stroke-dasharray: 2 7;
+  animation: gs-dash 30s linear infinite;
+}
+
+.gs-orbit--b {
+  stroke: rgba(var(--gt-rgb), 0.3);
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.gs-glow {
+  fill: rgba(var(--gt-rgb), 0.12);
+  filter: blur(14px);
+}
+
+.gs-hex {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gs-breathe 3.6s ease-in-out infinite;
+}
+
+.gs-hex--slow {
+  animation-duration: 5s;
+}
+
+.gs-tile {
+  fill: var(--panel-solid);
+  stroke: rgba(var(--line-rgb), 0.24);
+}
+
+.gs-pop[style*='--t'] .gs-tile {
+  stroke: color-mix(in srgb, var(--t) 45%, transparent);
+}
+
+.gs-pop[style*='--t'] .gs-tile-ico {
+  color: color-mix(in srgb, var(--t) var(--hue-keep), var(--hue-base));
+}
+
+.gs-tile--on {
+  stroke: rgba(var(--gt-rgb), 0.6);
+  fill: color-mix(in srgb, var(--panel-solid) 85%, var(--gt));
+}
+
+.gs-tile-ico {
+  color: color-mix(in srgb, var(--gt) var(--hue-keep), var(--hue-base));
+}
+
+.gs-dim-ico {
+  color: var(--ink-3);
+}
+
+.gs-dim-ico--hi {
+  color: var(--ink-2);
+}
+
+.gs-panel {
+  fill: rgba(var(--panel-rgb), 0.85);
+  stroke: rgba(var(--line-rgb), 0.2);
+}
+
+.gs-live {
+  fill: rgba(var(--gt-rgb), 0.13);
+  stroke: rgba(var(--gt-rgb), 0.45);
+}
+
+.gs-live-dot {
+  fill: var(--gt);
+  animation: gs-blink 1.6s ease-in-out infinite;
+}
+
+.gs-live-txt,
+.gs-tag-txt {
+  fill: var(--gt);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.gs-cell {
+  fill: rgba(var(--wash-rgb), 0.035);
+  stroke: rgba(var(--line-rgb), 0.16);
+}
+
+.gs-tick {
+  animation: gs-blink 2s steps(2) infinite;
+}
+
+.gs-unit {
+  fill: var(--ink-3);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gs-track {
+  stroke: rgba(var(--line-rgb), 0.18);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.gs-track-on {
+  stroke: var(--gt);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 120;
+  animation: gs-draw-120 1s ease-out 0.4s both;
+}
+
+.gs-node {
+  fill: var(--panel-solid);
+  stroke: rgba(var(--line-rgb), 0.3);
+  stroke-width: 1.5;
+}
+
+.gs-node-ico {
+  color: var(--on-accent);
+}
+
+.gs-gem {
+  color: var(--amber-ink);
+}
+
+.gs-pulse {
+  fill: none;
+  stroke: var(--gt);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gs-pulse 1.8s ease-out infinite;
+}
+
+.gs-map {
+  fill: rgba(var(--gt-rgb), 0.03);
+  stroke: rgba(var(--line-rgb), 0.14);
+}
+
+.gs-planet {
+  fill: rgba(var(--line-rgb), 0.05);
+  stroke: rgba(var(--line-rgb), 0.18);
+  stroke-dasharray: 3 4;
+}
+
+.gs-route-base {
+  fill: none;
+  stroke: rgba(var(--line-rgb), 0.18);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+
+.gs-route {
+  fill: none;
+  stroke: var(--gt);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  filter: none;
+  animation: gs-draw 1.4s cubic-bezier(0.5, 0, 0.3, 1) 0.2s both;
+}
+
+.gs-pin {
+  fill: var(--panel-solid);
+  stroke: var(--gt);
+  stroke-width: 2;
+}
+
+.gs-pin-n {
+  fill: var(--gt);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.gs-label {
+  fill: var(--ink-2);
+  font-size: 11px;
+}
+
+.gs-up {
+  fill: var(--ink-3);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gs-ship,
+.gs-crate {
+  color: var(--ink);
+  filter: none;
+}
+
+.gs-badge {
+  fill: var(--amber);
+}
+
+.gs-badge-n {
+  fill: #1a1204;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.gs-station {
+  fill: var(--panel-solid);
+  stroke: rgba(var(--line-rgb), 0.3);
+  stroke-width: 1.5;
+}
+
+.gs-area {
+  fill: rgba(var(--gt-rgb), 0.14);
+}
+
+.gs-spark {
+  fill: none;
+  stroke: var(--gt);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gs-spark-dot {
+  fill: var(--gt);
+  filter: none;
+}
+
+.gs-coin {
+  fill: var(--gt);
+  opacity: 0;
+  animation: gs-coin 1.5s ease-out infinite;
+}
+
+.gs-sil {
+  color: var(--blue-ink);
+  filter: none;
+}
+
+.gs-sil--b {
+  color: color-mix(in srgb, var(--gt) var(--hue-keep), var(--hue-base));
+}
+
+.gs-skel {
+  fill: rgba(var(--line-rgb), 0.16);
+}
+
+.gs-bar-bg {
+  fill: rgba(var(--line-rgb), 0.1);
+}
+
+.gs-bar {
+  fill: rgba(var(--line-rgb), 0.4);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: gs-grow 0.8s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+
+.gs-vs {
+  fill: var(--panel-solid);
+  stroke: var(--gt);
+  stroke-width: 2;
+  filter: none;
+}
+
+.gs-vs-ico {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gs-flip 3s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+.gs-hud {
+  fill: none;
+  stroke: var(--gt);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.gs-scan {
+  animation: gs-scan 3.2s ease-in-out infinite;
+}
+
+.gs-scan-line {
+  fill: var(--gt);
+  filter: none;
+}
+
+.gs-scan-trail {
+  fill: rgba(var(--gt-rgb), 0.1);
+}
+
+.gs-flow {
+  fill: none;
+  stroke: rgba(var(--gt-rgb), 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  animation: gs-dash 6s linear infinite;
+}
+
+.gs-arrow-head {
+  fill: none;
+  stroke: rgba(var(--gt-rgb), 0.7);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gs-field {
+  fill: var(--panel-solid);
+  stroke: rgba(var(--gt-rgb), 0.55);
+  filter: none;
+}
+
+.gs-typed {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.gs-type {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: gs-type 0.9s steps(7) 0.35s both;
+}
+
+.gs-caret {
+  fill: var(--gt);
+  transform: translateX(63px);
+  animation:
+    gs-caret 0.9s steps(7) 0.35s both,
+    gs-blink 1s steps(2) 1.25s infinite;
+}
+
+.gs-key {
+  fill: var(--panel-hi);
+  stroke: rgba(var(--line-rgb), 0.3);
+}
+
+.gs-key-t {
+  fill: var(--ink-2);
+  font-size: 11px;
+}
+
+.gs-keys {
+  animation: gs-press 0.3s ease-in-out 0.1s 2 alternate;
+}
+
+.gs-row {
+  fill: rgba(var(--wash-rgb), 0.025);
+  stroke: rgba(var(--line-rgb), 0.12);
+}
+
+/* no keyboard shortcut to show on a phone */
+@media (pointer: coarse) {
+  .gs-keys {
+    display: none;
+  }
+}
+
+/* the first card: the site's language, the browser's one offered above the five pills */
+.gt-lang {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.gt-lang-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--gt-rgb), 0.55);
+  border-radius: 0;
+  background: rgba(var(--gt-rgb), 0.08);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.gt-lang-offer > svg {
+  flex: none;
+  color: var(--gt);
+}
+.gt-lang-offer > span {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.gt-lang-offer button {
+  flex: none;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--gt);
+  border-radius: 0;
+  background: rgba(var(--gt-rgb), 0.22);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gt-lang-offer button:focus-visible {
+  outline: 2px solid var(--gt);
+  outline-offset: 3px;
+}
+.gt-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.gt-lang-label {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.gt-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* a language: its flag in a lit frame, its two letters under it, like a hangar badge */
+.gt-lang-pills button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 54px;
+  padding: 8px 0 6px;
+  border: 1px solid rgba(var(--line-rgb), 0.22);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(var(--wash-rgb), 0.05), rgba(var(--wash-rgb), 0.01));
+  color: var(--ink-3);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.gt-lang-pills b {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  padding-left: 0.14em;
+}
+.gt-flag {
+  display: block;
+  width: 27px;
+  height: 18px;
+  border-radius: 0;
+  box-shadow:
+    0 0 0 1px rgba(var(--line-rgb), 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  filter: saturate(0.8) brightness(0.92);
+  transition: filter 0.15s;
+}
+.gt-lang-pills button:hover {
+  border-color: rgba(var(--gt-rgb), 0.45);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.gt-lang-pills button:hover .gt-flag,
+.gt-lang-pills button.is-on .gt-flag {
+  filter: none;
+}
+.gt-lang-pills button.is-on {
+  border-color: var(--gt);
+  background: linear-gradient(180deg, rgba(var(--gt-rgb), 0.2), rgba(var(--gt-rgb), 0.06));
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(var(--gt-rgb), 0.25),
+    0 0 16px rgba(var(--gt-rgb), 0.28);
+  cursor: default;
+  transform: none;
+}
+.gt-lang-pills button.is-on b {
+  color: var(--gt);
+}
+.gt-lang-offer button .gt-flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 0;
+}
+.gt-lang-offer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-lang-pills button {
+    transition: none;
+  }
+  .gt-lang-pills button:hover {
+    transform: none;
+  }
+}
+.gt-lang-pills button:focus-visible {
+  outline: 2px solid var(--gt);
+  outline-offset: 2px;
+}
+
+/* the launch notice of the first card: small, but in colour so it is read */
+.gt-launch {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--amber-rgb), 0.35);
+  background: rgba(var(--amber-rgb), 0.08);
+  color: var(--amber-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.gt-launch svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Hangar motion (design/HANGAR.md, « Motion » in the design canvas), after the rules above so it wins */
+/* the tour: the lit element is aimed at by four corners closing in once, no pulsing halo */
+.gt-spot {
+  border: 0;
+  box-shadow: none;
+  background:
+    linear-gradient(var(--gt), var(--gt)) top left / 16px 3px,
+    linear-gradient(var(--gt), var(--gt)) top left / 3px 16px,
+    linear-gradient(var(--gt), var(--gt)) top right / 16px 3px,
+    linear-gradient(var(--gt), var(--gt)) top right / 3px 16px,
+    linear-gradient(var(--gt), var(--gt)) bottom left / 16px 3px,
+    linear-gradient(var(--gt), var(--gt)) bottom left / 3px 16px,
+    linear-gradient(var(--gt), var(--gt)) bottom right / 16px 3px,
+    linear-gradient(var(--gt), var(--gt)) bottom right / 3px 16px;
+  background-repeat: no-repeat;
+}
+.gt-spot.is-on {
+  animation: gt-aim var(--t-panel) var(--ease) both;
+}
+.gt-spot.is-on::after {
+  display: none;
+}
+@keyframes gt-aim {
+  from {
+    opacity: 0;
+    scale: 1.18;
+  }
+}
+.gt-tag {
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: gt-tag var(--t-enter) var(--ease) var(--t-panel) both;
+}
+/* the tour's card: a plate with a yellow top edge, it enters once and its content wipes in step by step */
+.gt-card {
+  border: 0;
+  border-top: 4px solid var(--gt);
+  background: var(--panel);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  animation: gt-in var(--t-panel) var(--ease);
+}
+@keyframes gt-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--shift);
+  }
+}
+.gt-veil {
+  background: rgba(11, 10, 8, 0.82);
+}
+/* the drawings of the tour play once, then hold still */
+.gs * {
+  animation-iteration-count: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-spot.is-on,
+  .gt-card,
+  .gt-tag {
+    animation: none;
+  }
+}
+/* the drawings: no blurred halo behind the mark, square tiles */
+.gs-glow {
+  display: none;
+}
+.gs-tile {
+  rx: 0;
+}

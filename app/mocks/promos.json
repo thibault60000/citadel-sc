@@ -1,0 +1,40 @@
+{
+  "since": "2026-10-25T13:36:53.563Z",
+  "updatedAt": "2026-12-06T14:05:13.842Z",
+  "scanned": 650,
+  "tracked": ["ship", "upgrade"],
+  "promos": [
+    {
+      "id": "19641@2026-10-25",
+      "sku": "19641",
+      "name": "Constellation Mk V Centaurus",
+      "kind": "ship",
+      "warbond": true,
+      "price": 280,
+      "base": 330,
+      "percent": 8,
+      "url": "/pledge/Standalone-Ships/Constellation-Mk-V-Centaurus-Warbond",
+      "start": "2026-10-25T13:36:53.563Z",
+      "startExact": false,
+      "end": "2026-12-01T05:54:00.804Z",
+      "lastSeen": "2026-11-26T14:31:15.947Z",
+      "image": "https://robertsspaceindustries.com/i/e9545074c02de987b7a8e2af9b676be6e6d4df82/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjvsHW1zgNWRRwEueRkuLXNPcSxPWdA6bx)/source.webp"
+    },
+    {
+      "id": "19766@2026-12-01",
+      "sku": "19766",
+      "name": "Liberator",
+      "kind": "upgrade",
+      "warbond": true,
+      "price": 560,
+      "base": 660,
+      "percent": 13,
+      "url": "/pledge/Upgrades/Liberator-Warbond",
+      "image": "https://robertsspaceindustries.com/i/43bb46af552e00cf025adf79e50e7a84ba8f367e/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResiuUyFm9bmah2D5Kw7881xeAayUzmjSaXp)/source.webp",
+      "start": "2026-12-01T05:54:00.804Z",
+      "startExact": true,
+      "end": null,
+      "lastSeen": "2026-12-06T14:05:13.842Z"
+    }
+  ]
+}

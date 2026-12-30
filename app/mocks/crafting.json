@@ -1,0 +1,248 @@
+{
+  "version": "4.10.3-live.13165946",
+  "blueprints": [
+    {
+      "slug": "5ca-akura",
+      "name": "5CA 'Akura'",
+      "nameFr": null,
+      "kind": "shield",
+      "manufacturer": "Behring Applied Technology",
+      "size": 3,
+      "grade": 3,
+      "image": "https://example.com/mock/5mku9c.png",
+      "description": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+      "seconds": 780,
+      "costs": [
+        {
+          "slot": "Coque",
+          "material": "iron",
+          "quantity": 1.3,
+          "unit": "SCU",
+          "minQuality": 1,
+          "effects": [
+            {
+              "stat": "Intégrité",
+              "low": 0.7,
+              "high": 1.2
+            }
+          ]
+        },
+        {
+          "slot": "Réseau de champ",
+          "material": "corundum",
+          "quantity": 1.7,
+          "unit": "SCU",
+          "minQuality": 1,
+          "effects": [
+            {
+              "stat": "Bouclier max",
+              "low": 0.8,
+              "high": 1
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "label": "Bouclier",
+          "value": 107920,
+          "unit": "HP"
+        },
+        {
+          "label": "Régénération",
+          "value": 17610,
+          "unit": "/s"
+        }
+      ],
+      "missions": [
+        {
+          "id": "dfaa5175-9226-4e7b-9980-2ef5f13ac5a0",
+          "title": "Défendre le lieu indiqué contre des mercenaires",
+          "contractor": "Headhunters",
+          "type": "Mercenaire",
+          "tags": ["space", "escort", "defense"],
+          "reward": null
+        },
+        {
+          "id": "d687fa20-4647-4816-b5a5-b3329aceaa67",
+          "title": "Protéger le lieu indiqué contre des rivaux",
+          "contractor": "Headhunters",
+          "type": "Mercenaire",
+          "tags": ["space", "escort", "defense"],
+          "reward": null
+        }
+      ],
+      "missionCount": 6,
+      "rep": {
+        "faction": "Headhunters",
+        "rank": "Prestataire Junior",
+        "points": 700
+      },
+      "baseOf": null,
+      "gearSlug": null,
+      "weaponSlug": null,
+      "partSlug": "5ca-akura-shield-3",
+      "setSlug": null,
+      "shops": []
+    },
+    {
+      "slug": "a03-sniper-rifle",
+      "name": "A03 Sniper Rifle",
+      "nameFr": "Fusil sniper A03",
+      "kind": "weapon",
+      "manufacturer": "Gemini",
+      "size": 3,
+      "grade": 1,
+      "image": "https://example.com/mock/zg7cl.jpg",
+      "description": "Les données factices gardent la forme des vraies données, pas leur contenu. Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur.",
+      "seconds": 160,
+      "costs": [
+        {
+          "slot": "Châssis",
+          "material": "taranite",
+          "quantity": 0.07,
+          "unit": "SCU",
+          "minQuality": 0,
+          "effects": [
+            {
+              "stat": "Douceur du recul",
+              "low": 1.3,
+              "high": 0.8
+            },
+            {
+              "stat": "Maîtrise du recul",
+              "low": 1.1,
+              "high": 0.8
+            }
+          ]
+        },
+        {
+          "slot": "Crosse",
+          "material": "hephaestanite",
+          "quantity": 0.02,
+          "unit": "SCU",
+          "minQuality": 0,
+          "effects": [
+            {
+              "stat": "Douceur du recul",
+              "low": 1,
+              "high": 0.9
+            },
+            {
+              "stat": "Maîtrise du recul",
+              "low": 1.2,
+              "high": 0.9
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "label": "DPS",
+          "value": 160,
+          "unit": ""
+        },
+        {
+          "label": "Dégâts par tir",
+          "value": 43,
+          "unit": ""
+        }
+      ],
+      "missions": [
+        {
+          "id": "5cc369df-bb38-4edd-8123-6ec02ea8bf44",
+          "title": "Destruction de Données Volées HeadHunter",
+          "contractor": "Citizens for Prosperity",
+          "type": "Mercenaire",
+          "tags": ["sabotage"],
+          "reward": null
+        },
+        {
+          "id": "f788856f-7bc9-4a1c-a5fc-abb273106543",
+          "title": "Destruction de Données Logistiques XenoThreat",
+          "contractor": "Citizens for Prosperity",
+          "type": "Mercenaire",
+          "tags": ["sabotage"],
+          "reward": null
+        }
+      ],
+      "missionCount": 6,
+      "rep": {
+        "faction": "Citizens for Prosperity",
+        "rank": "Prestataire Junior",
+        "points": 740
+      },
+      "baseOf": null,
+      "gearSlug": "a03-sniper-rifle",
+      "weaponSlug": null,
+      "partSlug": null,
+      "setSlug": "arme-a03-sniper-rifle",
+      "shops": [
+        {
+          "place": "Checkmate",
+          "price": 8200
+        },
+        {
+          "place": "Dudley & Daughters",
+          "price": 8740
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "slug": "agricium",
+      "name": "Agricium",
+      "nameFr": "Agricium",
+      "rarity": "uncommon",
+      "sources": ["ship", "refine", "buy"],
+      "oreSlug": "agricium-ore",
+      "commoditySlug": "agricium",
+      "buy": {
+        "place": "Endgame",
+        "system": "Pyro",
+        "price": 6040
+      },
+      "spots": [
+        {
+          "location": "Yela Asteroid Belt",
+          "system": "Stanton",
+          "chance": 0.3359
+        },
+        {
+          "location": "Aberdeen",
+          "system": "Stanton",
+          "chance": 0.437
+        }
+      ],
+      "note": null,
+      "link": null,
+      "usedBy": 170
+    },
+    {
+      "slug": "hadanite",
+      "name": "Hadanite",
+      "nameFr": "Hadanite",
+      "rarity": "gem",
+      "sources": ["fps"],
+      "oreSlug": "hadanite",
+      "commoditySlug": "hadanite",
+      "buy": null,
+      "spots": [
+        {
+          "location": "Stag's Rut",
+          "system": "Pyro",
+          "chance": 0.5
+        },
+        {
+          "location": "Gonzo",
+          "system": "Stanton",
+          "chance": 0.19
+        }
+      ],
+      "note": null,
+      "link": null,
+      "usedBy": 61
+    }
+  ]
+}

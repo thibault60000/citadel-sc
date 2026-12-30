@@ -1,0 +1,17 @@
+{
+  "seen": 1846007310,
+  "series": {
+    "component.10-series-greatsword-cannon-gun-2": {
+      "l": 17750,
+      "p": [
+        [21450, 24740, 26520]
+      ]
+    },
+    "component.11-series-broadsword-cannon-gun-3": {
+      "l": 19110,
+      "p": [
+        [18020, 46650, 50160]
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+/* app/jump-point/page.tsx and components/jump-point-list.tsx, loaded with them */
+.jp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.jp-search {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+}
+.jp-search:focus-within {
+  border-color: var(--cyan);
+}
+.jp-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+.jp-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jp-issue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+.jp-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.jp-top b {
+  color: var(--cyan-ink);
+  font-family: var(--font-mono);
+}
+.jp-issue h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.jp-contents {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+}
+.jp-contents li {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.jp-contents small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.jp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 14px;
+}
+.jp-foot {
+  margin-top: 22px;
+  font-size: 13px;
+}

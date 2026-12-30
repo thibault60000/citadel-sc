@@ -1,0 +1,124 @@
+/* the daily games in the navigation (components/game-links.tsx), Hangar (design/HANGAR.md) */
+
+/* the header: what is left between the page's name and the search; the games sit at its right end */
+.hg {
+  position: relative;
+  flex: 1 1 0;
+  align-self: stretch;
+  min-width: 0;
+  overflow: hidden;
+}
+.hg-ruler,
+.hg-games {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.hg-ruler {
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hg-games {
+  right: 0;
+}
+.hg-game {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 11px 0 8px;
+  border: 2px solid var(--line-2);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 0.15s;
+}
+.hg-game:hover,
+.hg-game:focus-visible {
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+.hg-games.is-marks .hg-game {
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+}
+.hg-mark {
+  position: relative;
+  display: inline-flex;
+}
+/* not played yet today: a small square in the green of « Jouer » */
+.hg-dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--bg-2);
+}
+
+/* the menus of a phone: the three games on one row, above the drawer's foot */
+.zd-games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+.zd-games a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 10px;
+  border: 2px solid var(--line-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+.zd-games a:hover,
+.zd-games a:focus-visible {
+  border-color: var(--green);
+}
+.zd-game-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.1;
+}
+.zd-game-text small {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zd-game-text b {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* a narrow phone: each game's mark above its name, so three fit on the row */
+@media (max-width: 420px) {
+  .zd-games a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .zd-game-text small {
+    display: none;
+  }
+}

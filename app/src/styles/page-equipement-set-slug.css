@@ -1,0 +1,108 @@
+/* the styles of app/gear/set/[slug]/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.set-loot {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 0;
+  background: rgba(var(--amber-rgb), 0.1);
+  border: 1px solid rgba(var(--amber-rgb), 0.3);
+  color: var(--p-f6e3bb, #f6e3bb);
+  font-size: 14.5px;
+}
+
+.set-loot svg {
+  flex-shrink: 0;
+  color: var(--amber-ink);
+  margin-top: 3px;
+}
+
+.set-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.set-row summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.set-row-fold {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.set-row-fold::before {
+  content: 'Afficher';
+}
+
+.set-row[open] .set-row-fold::before {
+  content: 'Replier';
+}
+
+.set-row-fold svg {
+  transition: transform 0.15s;
+}
+
+.set-row[open] .set-row-fold svg {
+  transform: rotate(180deg);
+}
+
+.set-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.set-row summary {
+  list-style: none;
+}
+
+.set-row summary:hover .set-row-fold {
+  color: var(--cyan-ink);
+}
+
+.set-slots {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.set-slot-empty {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 4px;
+  border-radius: 0;
+  border: 1px dashed var(--line-2);
+  color: var(--ink-3);
+  min-height: 160px;
+  font-family: var(--font-display);
+}
+
+.set-slot-empty small {
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+@media (max-width: 860px) {
+  .set-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* the loot note inside the sheet header */
+.shx .set-loot {
+  margin: 0;
+}

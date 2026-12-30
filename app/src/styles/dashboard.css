@@ -1,0 +1,907 @@
+/* the styles of components/dashboard (« Mon tableau de bord » and its builder), loaded with them */
+
+/* ------------------------------------------------------------------ the board -- */
+.dash-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.dash-bar-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.dash-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dash-bar .btn {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.dash-bar .btn.is-on {
+  border-color: var(--cyan);
+  color: var(--cyan-ink);
+}
+.dash-pending {
+  color: var(--ink-2);
+}
+
+.dash-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-top: 4px solid var(--tone);
+}
+/* the plate of a category on the home page (home-apps.css): its colour on top, its icon on a tile, a tall title */
+.dash-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px 10px 16px;
+}
+.dash-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  /* room above the capitals: the ellipsis box would cut their accents */
+  padding-top: 4px;
+  font-size: clamp(18px, 5.8cqi, 22px);
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: var(--tone);
+  color: var(--on-accent);
+}
+.dash-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.dash-open svg {
+  transform: rotate(-90deg);
+}
+@container dash-head (max-width: 380px) {
+  .dash-open > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+.dash-open:hover {
+  color: var(--cyan-ink);
+}
+.dash-tools {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+.dash-tools button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.03);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.dash-tools button:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+.dash-tools .dash-del:hover {
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+.dash-body {
+  min-width: 0;
+}
+.dash-body-in {
+  display: flow-root;
+  padding: 2px 16px 16px;
+}
+.dash-wait {
+  height: 120px;
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(var(--wash-rgb), 0.03), rgba(var(--wash-rgb), 0.07), rgba(var(--wash-rgb), 0.03));
+  background-size: 200% 100%;
+  animation: dash-shine 1.4s linear infinite;
+}
+@keyframes dash-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* what blocks are made of */
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.dash-cards--one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dash-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+  font-size: 13.5px;
+}
+.dash-zone {
+  height: clamp(320px, 42vw, 520px);
+}
+.dash-zone > * {
+  height: 100%;
+}
+.dash-empty-line {
+  margin: 0;
+}
+
+.dash-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 28px;
+  background: var(--panel, transparent);
+}
+.dash-empty-head {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.dash-empty h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+.dash-empty p {
+  max-width: 680px;
+  margin: 0;
+  line-height: 1.55;
+}
+.dash-empty-lead {
+  margin: 4px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.dash-empty .chips .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.dash-empty-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 0;
+  background: var(--panel-hi);
+  color: var(--ink-2);
+  animation: dash-ico-float 4s ease-in-out infinite;
+}
+@keyframes dash-ico-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.dash-ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash-idea {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 28%, var(--line, transparent));
+  border-radius: 0;
+  background: color-mix(in srgb, var(--tone) 5%, transparent);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.dash-idea:hover,
+.dash-idea:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--tone) 65%, transparent);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.dash-idea:active {
+  transform: scale(0.98);
+}
+.dash-idea-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dash-idea-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.dash-idea-txt b {
+  font-size: 14px;
+}
+.dash-idea-txt small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.dash-idea-add {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+.dash-idea:hover .dash-idea-add,
+.dash-idea:focus-visible .dash-idea-add {
+  transform: rotate(90deg) scale(1.1);
+  background: color-mix(in srgb, var(--tone) 32%, transparent);
+}
+.dash-empty-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+/* ---------------------------------------------------------------- the builder -- */
+.dsb {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.dsb-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--float-rgb), 0.7);
+}
+.dsb-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(920px, 100%);
+  max-height: min(820px, calc(100dvh - 32px));
+  padding: 20px 22px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+.dsb-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.dsb-head .eyebrow {
+  margin: 0;
+}
+.dsb-head h2 {
+  margin: 2px 0 0;
+  font-size: 26px;
+}
+.dsb-x {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 20px;
+  cursor: pointer;
+}
+.dsb-x:hover {
+  color: var(--ink);
+  border-color: var(--cyan);
+}
+.dsb-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.55);
+  color: var(--ink-3);
+}
+.dsb-search:focus-within {
+  border-color: var(--cyan);
+}
+.dsb-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.dsb-search--sub input {
+  padding: 9px 0;
+  font-size: 14px;
+}
+.dsb-results,
+.dsb-pane {
+  min-height: 0;
+  overflow-y: auto;
+}
+.dsb-browse {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+  flex: 1;
+}
+.dsb-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dsb-mods button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.dsb-mods button svg {
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dsb-mods button:hover {
+  color: var(--ink);
+  background: rgba(var(--wash-rgb), 0.03);
+}
+.dsb-mods button.is-on {
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--ink);
+}
+.dsb-kinds,
+.dsb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsb-kinds button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.02);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dsb-kinds button:hover {
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  background: color-mix(in srgb, var(--tone) 7%, transparent);
+}
+.dsb-kind-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dsb-kind-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.dsb-kind-text small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.dsb-kind-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dsb-back {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dsb-back:hover {
+  color: var(--ink);
+}
+.dsb-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dsb-step {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.dsb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px 7px 7px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.02);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dsb-row:hover,
+.dsb-row:focus-visible {
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  background: color-mix(in srgb, var(--tone) 7%, transparent);
+}
+.dsb-row-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 38px;
+  border-radius: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--tone) 12%, rgba(var(--sunk-rgb), 0.6));
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dsb-row-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dsb-row-pic .placeholder-art svg {
+  width: 18px;
+  height: 18px;
+}
+.dsb-row-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.dsb-row-text b,
+.dsb-row-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dsb-row-text small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.dsb-row-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  border-radius: 0;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dsb-row-add {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+  font-size: 18px;
+}
+.dsb-note {
+  margin: 4px 0;
+  font-size: 13.5px;
+}
+.dsb-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.dsb-foot .btn {
+  height: 38px;
+  margin-left: auto;
+  padding: 0 16px;
+  font-size: 14.5px;
+}
+/* what the last click did: added (green) or taken off */
+.dsb-said {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+.dsb-said.is-on {
+  color: var(--green-ink);
+  animation: dsb-said 0.3s ease-out;
+}
+.dsb-said.is-off {
+  color: var(--ink-2);
+  animation: dsb-said 0.3s ease-out;
+}
+.dsb-said small {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+@keyframes dsb-said {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* already on the board: ticked, a click takes it off (said on hover) */
+.dsb-row-add > span {
+  display: none;
+}
+.dsb-row:not(.is-on) .dsb-row-plus,
+.dsb-row.is-on .dsb-row-yes {
+  display: grid;
+}
+.dsb-row.is-on {
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+  background: rgba(var(--green-rgb), 0.07);
+}
+.dsb-row.is-on .dsb-row-add {
+  background: var(--green);
+  color: #12110e;
+}
+.dsb-on {
+  display: inline-grid;
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dsb-on > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  transition: opacity 0.15s;
+}
+.dsb-on-yes {
+  color: var(--green-ink);
+}
+.dsb-on-no {
+  color: var(--red-ink);
+  opacity: 0;
+}
+.dsb-row.is-on:hover,
+.dsb-row.is-on:focus-visible {
+  border-color: color-mix(in srgb, var(--red) 55%, transparent);
+  background: rgba(var(--red-rgb), 0.07);
+}
+.dsb-row.is-on:hover .dsb-row-add,
+.dsb-row.is-on:focus-visible .dsb-row-add {
+  background: var(--red);
+  color: #12110e;
+}
+.dsb-row.is-on:hover .dsb-row-yes,
+.dsb-row.is-on:focus-visible .dsb-row-yes {
+  display: none;
+}
+.dsb-row.is-on:hover .dsb-row-no,
+.dsb-row.is-on:focus-visible .dsb-row-no {
+  display: grid;
+}
+:is(.dsb-row, .dsb-kinds button).is-on:is(:hover, :focus-visible) .dsb-on-yes {
+  opacity: 0;
+}
+:is(.dsb-row, .dsb-kinds button).is-on:is(:hover, :focus-visible) .dsb-on-no {
+  opacity: 1;
+}
+.dsb-kinds button.is-on {
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+  background: rgba(var(--green-rgb), 0.07);
+}
+.dsb-kinds button.is-on:hover {
+  border-color: color-mix(in srgb, var(--red) 55%, transparent);
+  background: rgba(var(--red-rgb), 0.07);
+}
+.dsb-kind-n {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 0;
+  background: rgba(var(--green-rgb), 0.12);
+  color: var(--green-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* the click lands: the row pops once */
+:is(.dsb-row, .dsb-kinds button).is-pop {
+  animation: dsb-pop 0.35s ease-out;
+}
+:is(.dsb-row, .dsb-kinds button).is-pop .dsb-row-add {
+  animation: dsb-tick 0.35s ease-out;
+}
+@keyframes dsb-pop {
+  40% {
+    transform: scale(1.015);
+  }
+}
+@keyframes dsb-tick {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* a block just added: lit for a few seconds on the board */
+.dash-block.is-fresh {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 70%, transparent);
+  animation: dash-fresh 0.6s ease-out;
+}
+@keyframes dash-fresh {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.dsb-row, .dsb-kinds button).is-pop,
+  :is(.dsb-row, .dsb-kinds button).is-pop .dsb-row-add,
+  .dsb-said,
+  .dash-block.is-fresh,
+  .dash-empty-ico {
+    animation: none;
+  }
+  .dash-idea,
+  .dash-idea-add {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .dash-body-in {
+    padding: 2px 14px 14px;
+  }
+  .dash-zone {
+    height: 440px;
+  }
+  .dash-empty {
+    padding: 20px;
+  }
+  .dash-empty-head {
+    flex-direction: column;
+  }
+  .dsb {
+    padding: 0;
+    place-items: end stretch;
+  }
+  .dsb-panel {
+    max-height: 92dvh;
+    padding: 16px;
+    border-radius: 0;
+  }
+  .dsb-browse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dsb-mods {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dsb-mods button {
+    flex: none;
+    padding: 8px 12px;
+  }
+  .dsb-row-kind {
+    display: none;
+  }
+  .dsb-kind-go {
+    display: none;
+  }
+  .dsb-kinds button.is-on .dsb-kind-go {
+    display: inline-flex;
+  }
+}
+
+/* ---------------------------------------------------- a part of a ship's sheet -- */
+/* the sheet's own panel sits in the block: no second frame, no second title (the block says « Carrack · Soute ») */
+.dash-ship .ship-part > .panel.block {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.dash-ship .ship-part > .panel.block > h2:first-child,
+.dash-ship .ship-part > .section > .section-head {
+  display: none;
+}
+.dash-ship .ship-part > .section {
+  margin: 0;
+}
+/* the upgrade window lives on the ship's page */
+.dash-ship .lo-upgrade {
+  display: none;
+}
+
+/* the builder: a ship picked, its parts to choose */
+.dsb-ship {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dsb-ship .dsb-row-pic {
+  width: 72px;
+  height: 46px;
+}
+.dsb-row-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+.dsb-row-add.is-hidden {
+  display: none;
+}
+
+/* ------------------------------------------------------- compact or complete -- */
+.dash-tools .dash-size {
+  display: inline-flex;
+  margin-right: 4px;
+  padding: 2px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+}
+.dash-tools .dash-size button {
+  width: auto;
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.dash-tools .dash-size button.is-on {
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  color: var(--ink);
+}
+.is-compact .dash-zone {
+  height: clamp(260px, 26vw, 340px);
+}
+.is-compact .dash-body-in {
+  padding: 0 16px 12px;
+}
+
+/* a ship's part, compact: its figures without their words, no lists, no notes; the hold is its 3d load alone */
+.is-compact .dash-ship :is(.sst-sub, .meter, .block-note, .modes-intro, .lo-title, .loadout, .resists-head, .resists, .ladder, .link-more) {
+  display: none;
+}
+.is-compact .dash-ship .sstats {
+  gap: 2px;
+}
+.is-compact .dash-ship .sst {
+  padding: 10px 12px;
+}
+.is-compact .dash-ship[data-part='hold'] :is(.sstats, .ch3d-load, .ch3d-grids, .ch3d-note, .ch3d-hint, .hold-why, .hold-side, .crates) {
+  display: none;
+}
+.is-compact .dash-ship[data-part='price'] :is(.spots, .route-advice, .lo-title) {
+  display: none;
+}
+.is-compact .dash-ship[data-part='specs'] :is(.loaners, p.muted) {
+  display: none;
+}
+.is-compact .dash-ship[data-part='glance'] :is(.glance-head, .gl-detail, .gl-meter, .gl-rank) {
+  display: none;
+}
+.dash-ship[data-part='glance'] .panel.glance {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}

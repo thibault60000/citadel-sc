@@ -1,0 +1,158 @@
+/* the styles of components/ore-table-3d/, loaded with it: the compact view of /minerals as a table of 3D columns */
+
+.ore3d {
+  display: grid;
+  gap: 10px;
+}
+
+.ore3d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ore3d-metrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ore3d-bar-label {
+  margin-right: 2px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ore3d-metrics button,
+.ore3d-flat-toggle {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.04);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.ore3d-metrics button:hover,
+.ore3d-flat-toggle:hover {
+  border-color: rgba(var(--cyan-rgb), 0.5);
+}
+
+.ore3d-metrics button.is-on,
+.ore3d-flat-toggle[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.14);
+  color: var(--ink);
+}
+
+.ore3d-stage {
+  position: relative;
+  height: clamp(420px, 72vh, 680px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.02);
+  touch-action: none;
+}
+
+.ore3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ore3d-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.ore3d-hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* the ore under the pointer (or selected on a touch screen), its three figures */
+.ore3d-card {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--tint) 45%, var(--line));
+  border-left: 3px solid var(--tint);
+  border-radius: 0;
+  background: rgba(var(--surface-rgb), 0.88);
+  font-size: 13px;
+}
+
+.ore3d-card > b {
+  font-size: 15px;
+}
+
+.ore3d-card-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+}
+
+.ore3d-card-figs > span {
+  display: grid;
+}
+
+.ore3d-card-figs > span.is-on {
+  color: var(--ink);
+}
+
+.ore3d-card-figs small {
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.ore3d-card-go {
+  justify-self: start;
+  color: var(--cyan-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .ore3d-stage {
+    height: clamp(300px, 48vh, 440px);
+  }
+  .ore3d-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ore3d-metrics button,
+  .ore3d-flat-toggle {
+    transition: none;
+  }
+}

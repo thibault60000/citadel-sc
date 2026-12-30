@@ -1,0 +1,571 @@
+/* the styles of components/search-panel.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.sp-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(var(--float-rgb), 0.72);
+  animation: sp-fade 0.15s ease-out;
+}
+
+.sp-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: min(680px, 82vh);
+  border-radius: 0;
+  box-shadow:
+    0 30px 80px -20px rgba(var(--shadow-rgb), calc(0.8 * var(--shadow-k))),
+    0 0 0 1px rgba(var(--cyan-rgb), 0.08);
+  overflow: hidden;
+  animation: sp-pop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.sp-input,
+.sp-cats,
+.sp-foot {
+  flex: none;
+}
+
+.sp-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sp-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.sp-input input::placeholder {
+  color: var(--ink-3);
+}
+
+.sp-clear {
+  border: 0;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sp-esc {
+  cursor: pointer;
+}
+
+.sp-cats {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sp-cats button {
+  --k: var(--cyan);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sp-cats button span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.sp-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sp-label {
+  --k: var(--ink-3);
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+}
+
+.sp-label button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.sp-label button:hover {
+  color: var(--ink);
+}
+
+.sp-label button svg {
+  transform: rotate(-90deg);
+}
+
+.sp-group + .sp-group {
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.sp-empty {
+  padding: 4px 4px 12px;
+}
+
+.sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.sp-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 0;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sp-chips button:hover {
+  color: var(--ink);
+}
+
+.sp-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.sp-quick a,
+.sp-quick button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.sp-quick button {
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-quick a,
+.sp-quick button {
+  --tone: var(--cyan);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+/* the icon in the hexagon of the apps launcher, in the colour of its sector */
+.sp-quick-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tone) 16%, rgba(var(--wash-rgb), 0.02));
+  color: color-mix(in srgb, var(--tone) var(--hue-keep), var(--hue-base));
+}
+
+.sp-quick a:hover,
+.sp-quick button:hover,
+.sp-quick a:focus-visible,
+.sp-quick button:focus-visible {
+  border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+  background: color-mix(in srgb, var(--tone) 9%, var(--panel));
+}
+
+.sp-loading {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+}
+
+.sp-loading span {
+  height: 52px;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--panel) 0%, var(--panel-hi) 50%, var(--panel) 100%);
+  background-size: 200% 100%;
+  animation: sp-shimmer 1.1s linear infinite;
+}
+
+.sp-none {
+  padding: 30px 16px;
+  text-align: center;
+}
+
+.sp-none p {
+  margin: 0 0 6px;
+}
+
+.sp-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink-3);
+}
+
+.sp-foot kbd {
+  margin-right: 3px;
+}
+
+.sp-all {
+  margin-left: auto;
+}
+
+/* one result line, used by the palette and the results page */
+.sr-row {
+  --k: var(--cyan);
+  display: grid;
+  align-items: center;
+  border-radius: 0;
+  color: var(--ink);
+  scroll-margin: 8px;
+}
+
+.sr-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--k) 12%, var(--panel-solid));
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+}
+
+.sr-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sr-text b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-text b mark {
+  background: none;
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+}
+
+.sr-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-kind {
+  border-radius: 0;
+  color: color-mix(in srgb, var(--k) var(--hue-keep), var(--hue-base));
+  background: color-mix(in srgb, var(--k) 12%, transparent);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .sp-box {
+    width: 100%;
+    max-height: none;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-foot > span {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sr-kind {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Hangar (design/HANGAR.md, « Recherche » in the design canvas): a plain plate (a panel: no cut corner, no yellow edge),
+   the query in the display face, the tabs underlined, each kind marked by the colour of its section
+   ========================================================================== */
+.sp-box {
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  background: var(--panel);
+}
+.sp-input {
+  height: 72px;
+  padding: 0 20px;
+  border-bottom: 2px solid var(--line);
+  color: var(--ink-2);
+}
+.sp-input input {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.sp-input input::placeholder {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  text-transform: none;
+}
+.sp-clear {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  background: none;
+}
+.sp-clear:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.sp-cats {
+  gap: 2px;
+  padding: 0 12px;
+  border-bottom: 2px solid var(--line);
+  background: var(--bg);
+}
+.sp-cats button {
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sp-cats button[style]::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--k);
+}
+.sp-cats button:hover {
+  color: var(--ink);
+}
+.sp-cats button.is-on {
+  border: 0;
+  background: none;
+  box-shadow: inset 0 -3px 0 var(--cyan);
+  color: var(--cyan-ink);
+}
+.sp-body {
+  padding: 4px 0 10px;
+}
+.sp-label {
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 12px 20px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.sp-label[style]::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--k);
+}
+.sp-label button {
+  margin-left: auto;
+}
+.sp-group + .sp-group {
+  border-top: 2px solid var(--line);
+}
+.sr-row {
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 8px 20px;
+}
+.sr-row:hover,
+.sr-row.is-active {
+  background: var(--panel-hi);
+}
+.sr-row.is-active {
+  box-shadow: inset 4px 0 0 var(--cyan);
+}
+.sr-thumb {
+  width: 52px;
+  height: 52px;
+  border-left: 4px solid var(--k);
+  background: var(--bg);
+  color: var(--k);
+}
+.sr-thumb img {
+  filter: var(--grade);
+}
+.sr-text b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.sr-text b mark {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 4px;
+}
+.sr-row.is-active .sr-text b mark {
+  color: var(--cyan-ink);
+  text-decoration: none;
+}
+.sr-text > span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.sr-kind {
+  padding: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sp-quick a,
+.sp-quick button {
+  border: 0;
+  border-left: 4px solid var(--tone);
+  background: var(--panel-hi);
+}
+.sp-quick a:hover,
+.sp-quick button:hover,
+.sp-quick a:focus-visible,
+.sp-quick button:focus-visible {
+  background: var(--line);
+}
+.sp-quick-ico {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  background: none;
+  color: var(--tone);
+}
+.sp-chips button {
+  border: 2px solid var(--line-2);
+  background: none;
+  font-weight: 600;
+}
+.sp-chips button:hover {
+  border-color: var(--ink);
+}
+.sp-foot {
+  padding: 12px 20px;
+  border-top: 2px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sp-all {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.sp-all:hover {
+  color: var(--cyan-ink);
+}
+@media (max-width: 640px) {
+  .sp-box {
+    clip-path: none;
+  }
+  .sp-input input {
+    font-size: 24px;
+  }
+}
+
+/* a line with its twin page (an item and its blueprint): the twin's link in a cell of its own, the pair lit as one */
+.sr-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+}
+.sr-item > .sr-row:hover,
+.sr-item > .sr-row.is-active {
+  background: none;
+  box-shadow: none;
+}
+.sr-item:hover,
+.sr-item:has(> .sr-row.is-active) {
+  background: color-mix(in srgb, var(--k) 12%, var(--panel-hi));
+}
+.sr-item:has(> .sr-row.is-active) {
+  box-shadow: inset 3px 0 0 var(--k);
+}
+.sr-row.has-twin {
+  padding-right: 12px;
+}
+.sr-twin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 20px;
+  padding: 5px 9px;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sr-twin:hover,
+.sr-twin:focus-visible {
+  border-color: var(--k);
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .sr-twin {
+    margin-right: 12px;
+    padding: 8px;
+  }
+  .sr-twin span {
+    display: none;
+  }
+}

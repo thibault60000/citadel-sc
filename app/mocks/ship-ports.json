@@ -1,0 +1,303 @@
+{
+  "v": 3,
+  "etag": "W/\"fccc2d8218c198b8d447ef271122cf81d38f5003c8aaad8132b373523840c8fb\"",
+  "itemsEtag": "W/\"d0e0fe9a6f79db9e3be531c0cf897dcc70fb3c4f3ca5545c9022c6d6de71b0f9\"",
+  "ships": {
+    "aegs_avenger_titan": [
+      {
+        "cat": "gun",
+        "item": "df89e9ca-8a11-477c-8abd-f4837a277dbe",
+        "min": 4,
+        "max": 4,
+        "editable": true,
+        "sub": ["Gun"],
+        "via": ["ea49d194-0c0b-43e1-82fb-d72f35c1af05"],
+        "n": 1
+      },
+      {
+        "cat": "radar",
+        "item": "b0ccd135-4424-417c-95e4-594a88d9b72f",
+        "min": 1,
+        "max": 1,
+        "editable": true,
+        "sub": ["ShortRangeRadar", "MidRangeRadar"],
+        "n": 1
+      }
+    ],
+    "orig_m80": [
+      {
+        "cat": "gun",
+        "item": "ecac1df2-4f6f-49df-9cce-f188d118a789",
+        "min": 4,
+        "max": 4,
+        "editable": true,
+        "sub": ["Gun"],
+        "via": ["b48f724f-b365-47cf-9151-73c2055afe94"],
+        "n": 2
+      },
+      {
+        "cat": "missile",
+        "item": "9a741b0a-200d-4f1a-92a8-f917510804e1",
+        "min": 3,
+        "max": 3,
+        "editable": true,
+        "sub": ["Missile"],
+        "via": ["fcf0cee0-94f6-4bfb-aed3-e255d7f1e12c"],
+        "n": 4,
+        "m": 2
+      }
+    ]
+  },
+  "parts": {
+    "8c2b0c60-881b-4163-9d72-b6b74806735a": {
+      "size": 2,
+      "pw": [2, 3]
+    },
+    "624e6c75-afd8-4606-a10e-45d12cb3c882": {
+      "size": 1,
+      "pw": [2, 3]
+    }
+  },
+  "mounts": {
+    "09453868-8ba8-44ca-afeb-ca526424a8e1": {
+      "name": "Turret",
+      "size": 4,
+      "type": "BallTurret"
+    },
+    "8fafec28-467a-4672-a455-5b68997e9d86": {
+      "name": "Turret",
+      "size": 9,
+      "type": "MissileTurret"
+    }
+  },
+  "rigs": {
+    "aegs_avenger_titan": {
+      "pools": {
+        "gun": 4,
+        "shield": 2
+      },
+      "parts": [
+        {
+          "kind": "flight",
+          "name": "Avenger Titan Standard Flight Blade",
+          "size": 1,
+          "grade": "A",
+          "n": 1,
+          "pw": [1, 4]
+        },
+        {
+          "kind": "jump",
+          "name": "Explorer",
+          "size": 1,
+          "grade": "A",
+          "n": 1
+        }
+      ]
+    },
+    "orig_m80": {
+      "pools": {
+        "gun": 4,
+        "shield": 2
+      },
+      "parts": [
+        {
+          "kind": "jump",
+          "name": "Excelsior",
+          "size": 2,
+          "grade": "C",
+          "n": 1
+        },
+        {
+          "kind": "life",
+          "name": "ComfortAir",
+          "size": 1,
+          "grade": "C",
+          "n": 1,
+          "pw": [1, 1]
+        }
+      ]
+    }
+  },
+  "bays": {
+    "anvl_hornet_f7cr": [
+      {
+        "port": "hardpoint_class_4_center",
+        "size": 5,
+        "stock": "WillsOp Long Look Radar",
+        "turrets": ["6bd70c5f-f778-45a5-a4f3-5952d619717d"]
+      },
+      {
+        "port": "hardpoint_class_4_nose",
+        "size": 3,
+        "turrets": ["d342658d-9562-4b07-aa26-7a47b6ed6fd3"]
+      }
+    ],
+    "anvl_hornet_f7cs": [
+      {
+        "port": "hardpoint_class_4_center",
+        "size": 5,
+        "stock": "Anvil Hornet Ghost Center Cap",
+        "turrets": ["6bd70c5f-f778-45a5-a4f3-5952d619717d"]
+      },
+      {
+        "port": "hardpoint_class_4_nose",
+        "size": 3,
+        "turrets": ["d342658d-9562-4b07-aa26-7a47b6ed6fd3"]
+      }
+    ],
+    "anvl_hornet_f7c_wildfire": [
+      {
+        "port": "hardpoint_class_4_nose",
+        "size": 3,
+        "turrets": ["d342658d-9562-4b07-aa26-7a47b6ed6fd3"]
+      }
+    ],
+    "anvl_hornet_f7cs_mk2": [
+      {
+        "port": "hardpoint_weapon_center",
+        "size": 5,
+        "stock": "Anvil Hornet Ghost Mk II Center Cap",
+        "turrets": [
+          "4b2e4ce4-ac79-4923-bfdd-ccce02129b27",
+          "ea532b81-bbe5-4cc1-aede-4566ab44607e",
+          "34121f6a-0c88-4c0d-948d-8fd5c1f24c2e"
+        ]
+      },
+      {
+        "port": "hardpoint_weapon_nose",
+        "size": 3,
+        "turrets": ["8b896a16-2f1f-4c1a-9a91-cad86863004d"]
+      }
+    ],
+    "anvl_hornet_f7c_mk2": [
+      {
+        "port": "hardpoint_weapon_center",
+        "size": 5,
+        "stock": "Stor*All Big Box Model H2",
+        "turrets": [
+          "4b2e4ce4-ac79-4923-bfdd-ccce02129b27",
+          "ea532b81-bbe5-4cc1-aede-4566ab44607e",
+          "34121f6a-0c88-4c0d-948d-8fd5c1f24c2e"
+        ]
+      },
+      {
+        "port": "hardpoint_weapon_nose",
+        "size": 3,
+        "turrets": ["8b896a16-2f1f-4c1a-9a91-cad86863004d"]
+      }
+    ],
+    "anvl_hornet_f7cr_mk2": [
+      {
+        "port": "hardpoint_weapon_center",
+        "size": 5,
+        "held": true,
+        "turrets": [
+          "4b2e4ce4-ac79-4923-bfdd-ccce02129b27",
+          "ea532b81-bbe5-4cc1-aede-4566ab44607e",
+          "34121f6a-0c88-4c0d-948d-8fd5c1f24c2e"
+        ]
+      },
+      {
+        "port": "hardpoint_weapon_nose",
+        "size": 3,
+        "turrets": ["8b896a16-2f1f-4c1a-9a91-cad86863004d"]
+      }
+    ],
+    "anvl_hornet_f7c": [
+      {
+        "port": "hardpoint_class_4_center",
+        "size": 5,
+        "stock": "Stor*All Big Box Model H",
+        "turrets": ["6bd70c5f-f778-45a5-a4f3-5952d619717d"]
+      },
+      {
+        "port": "hardpoint_class_4_nose",
+        "size": 3,
+        "turrets": ["d342658d-9562-4b07-aa26-7a47b6ed6fd3"]
+      }
+    ]
+  },
+  "turrets": {
+    "4b2e4ce4-ac79-4923-bfdd-ccce02129b27": {
+      "name": "TMSB-5 Ball Turret",
+      "size": 5,
+      "sub": "BallTurret",
+      "guns": [
+        {
+          "min": 4,
+          "max": 4,
+          "sub": ["Gun"],
+          "n": 2
+        }
+      ]
+    },
+    "d342658d-9562-4b07-aa26-7a47b6ed6fd3": {
+      "name": "Anvil Hornet F7C Nose Turret",
+      "size": 3,
+      "sub": "CanardTurret",
+      "guns": [
+        {
+          "min": 1,
+          "max": 1,
+          "sub": ["Gun"],
+          "n": 2,
+          "item": "c9c2bb19-3298-448e-a117-043e082a1c74"
+        }
+      ]
+    },
+    "ea532b81-bbe5-4cc1-aede-4566ab44607e": {
+      "name": "C5-173f S5 Hornet Mk II Ball Turret",
+      "size": 5,
+      "sub": "BallTurret",
+      "guns": [
+        {
+          "min": 3,
+          "max": 3,
+          "sub": ["Gun"],
+          "n": 2,
+          "item": "2f9fad1d-f591-4e69-ae64-af5ba0a883f7"
+        }
+      ]
+    },
+    "34121f6a-0c88-4c0d-948d-8fd5c1f24c2e": {
+      "name": "Anvil F7C-M Mk II Ball Turret",
+      "size": 5,
+      "sub": "BallTurret",
+      "guns": [
+        {
+          "min": 3,
+          "max": 3,
+          "sub": ["Gun"],
+          "n": 2
+        }
+      ]
+    },
+    "6bd70c5f-f778-45a5-a4f3-5952d619717d": {
+      "name": "C4-160f S5 Hornet Ball Turret",
+      "size": 5,
+      "sub": "BallTurret",
+      "guns": [
+        {
+          "min": 2,
+          "max": 2,
+          "sub": ["Gun"],
+          "n": 2,
+          "item": "5453a817-dfd4-4143-aa11-840ca428540c"
+        }
+      ]
+    },
+    "8b896a16-2f1f-4c1a-9a91-cad86863004d": {
+      "name": "Anvil Hornet Mk II S2 Nose Turret",
+      "size": 3,
+      "sub": "CanardTurret",
+      "guns": [
+        {
+          "min": 2,
+          "max": 2,
+          "sub": ["Gun"],
+          "n": 2
+        }
+      ]
+    }
+  }
+}

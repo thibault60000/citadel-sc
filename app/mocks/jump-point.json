@@ -1,0 +1,29 @@
+[
+  {
+    "id": "14-06",
+    "n": 143,
+    "date": "2026-12-18",
+    "title": "It’s Beginning to Look Like Luminalia",
+    "pages": 42,
+    "url": "https://robertsspaceindustries.com/comm-link/transmission/21495-Jump-Point-Now-Available",
+    "articles": [
+      ["behind", "Gatac Hyün"],
+      ["other", "A Year In The 'Verse: 2956"],
+      ["behind", "Drake Marauder"],
+      ["portfolio", "Genesis Terraforming"]
+    ]
+  },
+  {
+    "id": "14-05",
+    "n": 142,
+    "date": "2026-10-30",
+    "title": "Constellation of the Heart",
+    "pages": 30,
+    "url": "https://robertsspaceindustries.com/en/comm-link/transmission/21427-Jump-Point-Now-Available",
+    "articles": [
+      ["behind", "RSI Constellation MK V Centaurus"],
+      ["behind", "RSI Skylark"],
+      ["story", "The Death of Everything"]
+    ]
+  }
+]

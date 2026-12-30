@@ -1,0 +1,712 @@
+/* the styles of components/cargo-plan/ (« Ma cargaison »), loaded with it */
+
+.cp {
+  display: grid;
+  gap: 18px;
+}
+
+/* ------------------------------------------------------------------ the ship and its gauges -- */
+.cp > .cp-ship {
+  /* opaque: the blurred glow of the page background showed through the panel */
+  background: var(--panel-solid);
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+}
+.cp input {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.04);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+}
+/* the selects (components/select.tsx) as wide and round as the fields beside them */
+.cp .sel--md {
+  width: 100%;
+  height: 40px;
+  border-radius: 0;
+}
+.cp input:focus-visible,
+.cp button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+.cp-gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+/* on a phone: loaded and free side by side, the biggest crate under them */
+@media (max-width: 600px) {
+  .cp-gauges {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .cp-gauges > .cp-max {
+    grid-column: 1 / -1;
+  }
+}
+.cp-gauge,
+.cp-max {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.02);
+}
+.cp-gauge span,
+.cp-max span {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cp-gauge b,
+.cp-max b {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 600;
+}
+.cp-gauge b small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.cp-gauge i {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 4px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  overflow: hidden;
+}
+.cp-gauge i::after {
+  content: '';
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width 0.25s ease;
+}
+.cp-gauge--green i::after {
+  background: var(--green-ink);
+}
+.cp-warn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--red-ink);
+}
+
+/* ------------------------------------------------------------------ the two columns -- */
+.cp-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+.cp-list {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.cp-view {
+  position: sticky;
+  top: 76px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cp-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.cp-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cp-tabs button.is-on {
+  color: var(--cyan-ink);
+  border-bottom-color: var(--cyan);
+}
+.cp-n {
+  padding: 1px 8px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  font: 500 12px var(--font-mono);
+}
+
+/* ------------------------------------------------------------------ adding a delivery -- */
+.cp-add {
+  padding: 0;
+}
+.cp-add summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.cp-add summary::-webkit-details-marker {
+  display: none;
+}
+.cp-add[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.cp-add form {
+  display: grid;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+.cp-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cp label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.cp label > span,
+.cp legend {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cp-crates {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cp-steppers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+.cp-step {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.cp-step > span {
+  font: 600 13px var(--font-mono);
+  color: var(--ink-2);
+}
+.cp-step > div {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  gap: 4px;
+}
+.cp-step button {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.04);
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+}
+.cp-step button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cp-step input {
+  padding: 6px 2px;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+.cp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+.cp-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------------ a delivery -- */
+.cp-deliveries {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-card {
+  --dc: var(--ink-3);
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--dc);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.02);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.cp-card.is-lit {
+  background: color-mix(in srgb, var(--dc) 9%, transparent);
+  border-color: color-mix(in srgb, var(--dc) 55%, var(--line));
+}
+.cp-card.is-loaded h3::after {
+  content: '✓';
+  margin-left: 8px;
+  color: var(--green-ink);
+}
+.cp-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.cp-card header > i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: var(--dc);
+}
+.cp-card h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cp-tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+}
+/* asking « remove? »: the question takes the place of the arrows and is not squeezed into a square button */
+.cp-tools:has(.confirm) > button {
+  display: none;
+}
+.cp-tools .confirm button {
+  width: auto;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+}
+.cp-tools .confirm-ask {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+.cp-tools button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.cp-tools button:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+.cp-tools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.cp-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.cp-route b {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  color: var(--green-ink);
+}
+.cp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.cp-card footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.cp-card footer .cp-bay {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cp-card footer .cp-bay span {
+  flex: none;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.cp-card footer .sel {
+  flex: 1;
+}
+.cp-card footer .btn {
+  justify-content: center;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.cp-card footer .btn.is-on {
+  border-color: var(--green-ink);
+  color: var(--green-ink);
+}
+.cp-card--done {
+  opacity: 0.85;
+}
+.cp-empty {
+  margin: 4px 0;
+}
+.cp-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+.cp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.cp-stats > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.cp-stats dt {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cp-stats dd {
+  margin: 2px 0 0;
+  font: 600 17px var(--font-mono);
+}
+.cp-stats dd.is-gain {
+  color: var(--green-ink);
+}
+
+/* ------------------------------------------------------------------ the hold -- */
+.cp-stage svg {
+  cursor: default;
+}
+.cp-stage polygon {
+  transition: opacity 0.15s;
+}
+.cp-dim {
+  opacity: 0.18;
+}
+.cp-bay-no {
+  font: 700 5px var(--font-mono);
+  fill: rgba(var(--line-rgb), 0.9);
+  pointer-events: none;
+}
+.cp-stage-empty {
+  position: absolute;
+  inset: auto 0 14px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+}
+.cp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+.cp-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  opacity: 0.8;
+}
+.cp-legend li.is-lit {
+  opacity: 1;
+  font-weight: 600;
+}
+.cp-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+}
+.cp-legend small {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+}
+.cp-bays-wrap summary {
+  padding: 6px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.cp-bays {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-bays li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 13px;
+}
+.cp-bays i {
+  height: 5px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  overflow: hidden;
+}
+.cp-bays i::after {
+  content: '';
+  display: block;
+  width: var(--w);
+  height: 100%;
+  background: var(--ink);
+}
+.cp-bays b {
+  font: 500 12px var(--font-mono);
+}
+.cp-bays small {
+  grid-column: 2 / -1;
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .cp-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-view {
+    position: static;
+    order: -1;
+  }
+}
+@media (max-width: 560px) {
+  .cp-fields,
+  .cp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-gauge i::after,
+  .cp-card,
+  .cp-stage polygon {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ the ship chooser -- */
+.csel {
+  display: grid;
+  gap: 14px;
+}
+.csel-now {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.csel-now-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.csel-now-text b {
+  font-size: 18px;
+}
+.csel-pic {
+  /* the picture's glow is positioned against this box, not the whole panel */
+  position: relative;
+  flex: none;
+  display: block;
+  width: 96px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.05);
+}
+.csel-pic--sm {
+  width: 56px;
+  border-radius: 0;
+}
+.csel-mine {
+  display: grid;
+  gap: 8px;
+}
+.csel-mine .eyebrow {
+  margin: 0;
+}
+.csel-tiles {
+  display: flex;
+  gap: 10px;
+  margin: 0 -4px;
+  padding: 4px 4px 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.csel-tile {
+  display: grid;
+  gap: 2px;
+  width: 132px;
+  padding: 6px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.03);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    transform 0.15s;
+}
+.csel-tile .csel-pic {
+  width: 100%;
+  margin-bottom: 4px;
+}
+.csel-tile b {
+  overflow: hidden;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.csel-tile small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.csel-tile:hover {
+  border-color: var(--line-2);
+  transform: translateY(-1px);
+}
+.csel-tile.is-on {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}
+.csel-empty {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: 0;
+  font-size: 14px;
+}
+.csel-all {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.csel-panel {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+.csel-rows {
+  display: grid;
+  gap: 4px;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+.csel-rows button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.csel-rows button:hover {
+  background: rgba(var(--wash-rgb), 0.05);
+}
+.csel-rows button.is-on {
+  border-color: var(--cyan);
+}
+.csel-row-name {
+  flex: 1;
+  min-width: 0;
+}
+.csel-row-scu {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.csel-more {
+  margin: 0;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .csel-tile {
+    transition: none;
+  }
+}

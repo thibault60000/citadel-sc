@@ -1,0 +1,757 @@
+/* the styles of components/wikelo-tracker.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.flt-empty-icon--amber {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+
+/* a small segmented choice */
+.flt-seg {
+  display: inline-flex;
+  flex: none;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.55);
+  scrollbar-width: none;
+}
+
+.flt-seg button {
+  flex: none;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* the wikelo tracker, v2: contracts on the left, the checklist on the right */
+.wk-start {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 24px;
+}
+
+.wk-start h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.wk-start p {
+  margin: 0;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.wk-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.wk-side {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wk-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.wk-side-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.wk-add {
+  padding: 6px 12px;
+  border: 1px dashed color-mix(in srgb, var(--amber) 60%, transparent);
+  border-radius: 0;
+  background: none;
+  color: var(--amber-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wk-add:hover {
+  border-style: solid;
+  background: var(--amber-soft);
+}
+
+.wk-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.wk-tab--all {
+  margin-bottom: 4px;
+}
+
+.wk-tab-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 36px;
+  border-radius: 0;
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+}
+
+.wk-tab-pic {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 36px;
+  border-radius: 0;
+  overflow: hidden;
+  background: rgba(var(--sunk-rgb), 0.6);
+}
+
+.wk-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wk-tab-body b {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wk-tab-body small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.wk-tab-n {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.wk-mini {
+  --r: 0;
+  display: block;
+  height: 4px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.07);
+  overflow: hidden;
+}
+
+.wk-mini i {
+  display: block;
+  width: calc(var(--r) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--amber);
+}
+
+.wk-sheet {
+  padding: 0;
+  overflow: hidden;
+}
+
+.wk-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 190px;
+  padding: 20px 22px;
+}
+
+.wk-sheet-art {
+  position: absolute;
+  inset: 0;
+}
+
+.wk-sheet-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wk-sheet-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(var(--bg-rgb), 0.15) 0%, rgba(var(--float-rgb), 0.7) 55%, var(--panel-solid) 100%);
+}
+
+.wk-sheet-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.wk-sheet-title h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.wk-sheet-title p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.wk-sheet-plain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px 6px;
+}
+
+.wk-sheet-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 22px 6px;
+  font-size: 13px;
+}
+
+.wk-check {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 12px 8px;
+  list-style: none;
+}
+
+.wk-check li {
+  display: grid;
+  grid-template-columns: 30px 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 0;
+}
+
+.wk-check li + li {
+  border-top: 1px solid var(--line);
+}
+
+.wk-check li:hover {
+  background: rgba(var(--wash-rgb), 0.025);
+}
+
+.wk-state {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  border: 1.5px solid color-mix(in srgb, var(--amber) 70%, transparent);
+  color: var(--amber-ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.wk-check-pic {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  overflow: hidden;
+  background: rgba(var(--sunk-rgb), 0.6);
+}
+
+.wk-check-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.wk-tab-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wk-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wk-check-body a {
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wk-check-body a:hover {
+  color: var(--amber-ink);
+}
+
+.wk-check-body small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.wk-check-none {
+  display: block !important;
+  padding: 18px 10px !important;
+}
+
+.wk-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.wk-sheet-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.wk-prio {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.wk-prio button,
+.wk-x {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.wk-prio button:hover:not(:disabled),
+.wk-x:hover {
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+
+.wk-prio button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.wk-link {
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.wk-link:hover {
+  color: var(--red-ink);
+}
+
+.wk-handin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 14px 22px 0;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+  font-size: 14px;
+}
+
+.wk-handin > b {
+  flex-basis: 100%;
+}
+
+.wk-handin label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.wk-handin-btns {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* contracts to pick: inline on an empty tracker, in a dialog otherwise */
+.wk-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wk-pick-search {
+  max-width: none;
+}
+
+.wk-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.wk-pick-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.wk-pick-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+
+.wk-pick-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: rgba(var(--sunk-rgb), 0.6);
+}
+
+.wk-pick-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wk-pick-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 0;
+  background: rgba(var(--float-rgb), 0.8);
+  color: var(--amber-ink);
+  font-size: 11.5px;
+}
+
+.wk-pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 4px;
+}
+
+.wk-pick-body b {
+  font-size: 14.5px;
+}
+
+.wk-pick-body small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.wk-pick-add {
+  margin-top: auto;
+  padding: 6px 12px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber-ink);
+}
+
+.wk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(var(--float-rgb), 0.72);
+  animation: wk-fade 0.18s ease;
+}
+
+.wk-modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(980px, 100%);
+  max-height: min(820px, calc(100dvh - 48px));
+  padding: 18px 20px 20px;
+  overflow: auto;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+
+.wk-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wk-modal-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.wk-more {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+}
+
+.wk-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.wk-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wk-more > summary svg {
+  color: var(--green-ink);
+}
+
+.wk-more > summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+.wk-more[open] > summary::after {
+  content: '−';
+}
+
+.wk-done {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 16px 12px;
+  list-style: none;
+}
+
+.wk-done li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.wk-done li a {
+  flex: 1;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .wk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .wk-side {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .wk-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+  }
+}
+
+@media (max-width: 900px) {
+  .wk-tabs li {
+    flex: 0 0 240px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-check {
+    padding: 0 4px 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-check li {
+    grid-template-columns: 26px 36px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-state {
+    width: 26px;
+    height: 26px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-check-pic {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-sheet-head {
+    min-height: 160px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-sheet-title h3 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-sheet-foot,
+  .wk-sheet-bar,
+  .wk-sheet-plain {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-sheet-tools {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-handin {
+    margin: 12px 16px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-modal {
+    padding: 0;
+    place-items: end stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-modal-card {
+    max-height: 88dvh;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .wk-pick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.wk-pick .wk-pick-search {
+  flex: none;
+  max-width: none;
+}
+
+/* the inventory's pictures: a thin ring in their grade's colour on the small thumbnails */
+.wk-tab-pic .pic-glow,
+.wk-check-pic .pic-glow {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g) 55%, transparent);
+}
+.wk-tab-pic .pic-glow::before,
+.wk-check-pic .pic-glow::before {
+  opacity: 0.45;
+}
+/* the items handed to wikelo: his amber */
+.wk-check-pic {
+  --glow: var(--amber);
+}

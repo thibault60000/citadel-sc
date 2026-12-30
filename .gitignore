@@ -1,0 +1,34 @@
+# dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# generated data, rebuilt by npm run collect
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# scratch artefacts
+_travail/_samples/
+_travail/captures/
+
+# env files never committed
+.env
+.env.*
+
+# local database snapshots
+backups/
+
+# git archives produced for pushing from another machine
+_travail/*.bundle
+
+
+# the desktop app's installers, copied here at deploy time
+app/private-downloads/
+
+# the desktop app installers built by hand, never committed
+/installateurs/
+
+# the real data, copied here at deploy time: never committed
+app/data-snapshot/

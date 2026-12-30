@@ -1,0 +1,121 @@
+/* the styles of components/cards.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.card-body {
+  padding: 4px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  margin-top: -28px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ingredient avatars */
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--panel-hi);
+  border: 1px solid var(--line-2);
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* no aUEC in the files: a short word on what pays instead */
+.reward--none {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: normal;
+  text-align: right;
+}
+
+.type-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel-hi);
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+/* compact facts inside cards */
+.facts-inline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.facts-inline li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.facts-inline svg {
+  color: var(--ink-3);
+}
+
+.card--amber {
+  --glow: var(--amber);
+}
+
+.stat-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.stat-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-sub--tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}

@@ -1,0 +1,6 @@
+/* the styles every page needs after the global sheet, as one file: each one on its own would hold the first paint up */
+@import './side-nav.css';
+@import './theme-light.css';
+@import './lang-switch.css';
+@import './whats-new.css';
+@import './discord-button.css';

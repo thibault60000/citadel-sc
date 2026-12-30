@@ -1,0 +1,1479 @@
+/* a blueprint's page (/crafting/<slug>), DA Hangar (design/HANGAR.md), built like the ship sheet: a header where the
+   item, drawn on its blueprint grid, melts into the page under its name; its figures placed among the comparable
+   plans; then the recipe in three numbered steps beside the card of what the materials give */
+
+[data-lay='craft'] {
+  --sheet-gap: 16px;
+  --zone-c: var(--violet);
+}
+
+/* ==========================================================================
+   the header
+   ========================================================================== */
+.bpx {
+  position: relative;
+  /* the list of hidden blocks opens over the blocks below */
+  z-index: 5;
+  display: grid;
+  min-height: 460px;
+  padding: 0 0 24px;
+}
+/* the blueprint sheet: a fine grid and a coarser one, the item laid on it, both fading into the page */
+.bpx-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  max-height: 520px;
+  /* the render brought closer must not widen the page */
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(var(--line-rgb), 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--line-rgb), 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(var(--line-rgb), 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--line-rgb), 0.035) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  background-position: right top;
+  /* the mask makes its own layer: the page colour under the render lets its black melt away (mix-blend-mode) */
+  background-color: var(--bg);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%), linear-gradient(180deg, transparent 0%, #000 14%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%), linear-gradient(180deg, transparent 0%, #000 14%, #000 70%, transparent 100%);
+  mask-composite: intersect;
+}
+.bpx-img .bp-art {
+  position: absolute;
+  inset: 0;
+  background: none;
+  color: var(--ink-3);
+}
+/* the renders are dim greys on black: lifted a little, the black stays black and melts away */
+.bpx-img .bp-art img {
+  padding: 2% 0 6% 14%;
+  object-fit: contain;
+  filter: var(--grade) brightness(1.3) contrast(1.06);
+  /* the renders leave a wide black margin around the item: brought closer, the mask trims the edges */
+  transform: scale(1.3);
+  transform-origin: 62% 50%;
+}
+/* an armour piece fills its frame on a white body: whole, and not lifted */
+.bpx-img.is-worn .bp-art img {
+  padding: 3% 0 3% 22%;
+  filter: var(--grade);
+  transform: none;
+}
+.bpx-img .pic-glow {
+  display: none;
+}
+/* no picture: the drawn glyph of its kind, large and quiet */
+.bpx-img.is-drawn .bp-art svg {
+  width: 44%;
+  height: 44%;
+  margin-left: 16%;
+  stroke-width: 1.2;
+}
+.bpx-body {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  margin-top: 8px;
+  padding-left: 22px;
+  border-left: 6px solid var(--zone-c);
+}
+.bpx-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpx-kind {
+  padding: 3px 8px;
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.bpx h1 {
+  margin: -4px 0 0;
+  font-size: clamp(72px, 9vw, 136px);
+  font-weight: 900;
+  line-height: 0.84;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 30px rgba(var(--bg-rgb), 0.55);
+}
+.bpx h1.is-long {
+  font-size: clamp(56px, 6.2vw, 96px);
+}
+.bpx h1.is-longer {
+  font-size: clamp(44px, 4.8vw, 74px);
+  line-height: 0.88;
+}
+/* what it is, in one line of text: a dot between the facts, no tags */
+.bpx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.bpx-meta > span + span::before {
+  content: '·';
+  margin-right: 12px;
+  color: var(--ink-3);
+}
+.bpx-meta .bpx-alt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+/* the key figures: one compact row, label over figure, each label leads to its step */
+.bpx-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 2px solid var(--line);
+}
+.bpx-figs > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bpx-figs dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpx-figs dt .ilink {
+  color: inherit;
+}
+.bpx-figs dt .ilink:hover {
+  color: var(--cyan-ink);
+}
+.bpx-figs dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.bpx-figs b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.bpx-figs small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+/* one yellow button (rule 1): « Je l'ai déjà »; the rest a single quiet toolbar */
+.bpx-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 4px;
+}
+.bpx-acts > .btn {
+  height: 48px;
+  margin-right: 12px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--cyan);
+  color: #12110e;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bpx-acts > .btn:hover {
+  filter: none;
+  background: var(--ink);
+  color: var(--bg);
+}
+/* already owned: a quiet state, the tick in green */
+.bpx-acts > .btn.bp-own-on {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--line-2);
+  color: var(--ink);
+}
+.bpx-acts > .btn.bp-own-on svg {
+  color: var(--green-ink);
+}
+.bpx-acts > .btn.bp-own-on:hover {
+  background: var(--panel-hi);
+}
+.bpx-acts > .btn:disabled {
+  cursor: default;
+}
+.bpx-acts :is(.bpx-act, .tour-btn, button.cart-add) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bpx-acts :is(.bpx-act, .tour-btn, button.cart-add) svg {
+  color: inherit;
+}
+.bpx-acts :is(.bpx-act, .tour-btn, button.cart-add):hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+  text-decoration: none;
+}
+.bpx-acts .cart-add.is-in {
+  height: 44px;
+  border: 0;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--line-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bpx-acts .cart-add.is-in a {
+  align-self: stretch;
+  padding: 0 4px 0 12px;
+}
+.bpx-acts .cart-add.is-in button {
+  align-self: stretch;
+  border-left: 2px solid var(--line-2);
+}
+/* sources, guide and « Personnaliser »: one line of small print */
+.bpx-fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.bpx-fine :is(.src-links, .lay-bar) {
+  margin: 0;
+}
+.bpx-fine .src-links {
+  display: inline-flex;
+  gap: 12px;
+}
+.bpx-fine :is(.src-link, .lay-bar button, a) {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bpx-fine :is(.src-link, .lay-bar button, a):is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: none;
+}
+/* « Personnaliser » lives in the header: the bar under it shows only while the page is arranged */
+.bpx + .lay-bar:not(.is-editing) {
+  display: none;
+}
+[data-lay='craft'] .bpx + .lay-bar.is-editing {
+  margin: var(--sheet-gap) 0 0;
+}
+
+/* the figures of the finished item: the ship sheet's tiles (globals.css, .glance) */
+[data-lay='craft'] .lay-zone[data-zone='top'] {
+  margin-top: var(--sheet-gap);
+}
+.bpx-glance {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   the recipe: the steps on the left, the result in view on the right
+   ========================================================================== */
+.bpx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: var(--sheet-gap) 32px;
+  align-items: start;
+  margin-top: 56px;
+}
+.bpx-grid > .lay-block {
+  grid-column: 1;
+}
+/* the column runs the height of the steps: the shortcut scrolls away with step 01, the result card then stays in view */
+.bpx-side {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sheet-gap);
+}
+.bpx-side > [data-block='result'] {
+  position: sticky;
+  top: calc(var(--wide-top, 112px) + 12px);
+}
+
+/* a step: a plate, its number in a square, its title in big letters */
+.bpx-step {
+  padding: 24px 28px 28px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  scroll-margin-top: 128px;
+}
+.bpx-step-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 18px;
+  margin-bottom: 22px;
+}
+.bpx-step-n {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--line-2);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+.bpx-step-n.is-done {
+  border-color: var(--green);
+  background: var(--green);
+  color: #12110e;
+}
+.bpx-step-head h2 {
+  margin-top: 2px;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 900;
+  line-height: 0.9;
+}
+.bpx-step-head p {
+  max-width: 640px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.bpx-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- 01 the plan ---------- */
+.bpx-how {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 28px;
+}
+.bpx-how > p {
+  margin: 0;
+}
+.bpx-how-big {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.4vw, 60px);
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bpx-how-text {
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.bpx-how > :not(.bpx-how-big, .bpx-how-text) {
+  grid-column: 1 / -1;
+}
+.bpx-how-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+/* the reputation asked: three plates on 2px seams */
+.bpx-rep {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  border: 2px solid var(--line);
+  background: var(--line);
+}
+.bpx-rep > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 16px;
+  background: var(--panel);
+}
+.bpx-rep dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpx-rep dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.bpx-contracts {
+  margin-top: 24px;
+}
+.bpx-contracts ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.bpx-contract {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 16px;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: background 0.12s;
+}
+.bpx-contract:hover {
+  background: var(--panel-hi);
+  text-decoration: none;
+}
+.bpx-contract:hover b {
+  color: var(--cyan-ink);
+}
+.bpx-contract-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.bpx-contract-main b {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.bpx-contract-main span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.bpx-contract-tags {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: right;
+}
+.bpx-contract-pay {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--amber-ink);
+  white-space: nowrap;
+}
+.bpx-contract-pay small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.bpx-contract-go {
+  transform: rotate(-90deg);
+  color: var(--ink-3);
+}
+.bpx-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+.bpx-more > summary::-webkit-details-marker {
+  display: none;
+}
+.bpx-more > summary:hover {
+  background: var(--panel-hi);
+}
+.bpx-more > summary svg {
+  color: var(--ink-3);
+  transition: transform 0.15s;
+}
+.bpx-more[open] > summary svg {
+  transform: rotate(180deg);
+}
+.bpx-more:not([open]) .bpx-more-close,
+.bpx-more[open] .bpx-more-open {
+  display: none;
+}
+.bpx-more > ol {
+  border-top: 0;
+}
+.bpx-contracts > .bpx-how-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+/* the plan owned: the step folds into one line */
+.bpx-owned {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--line-2);
+}
+.bpx-owned p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.bpx-owned p b {
+  color: var(--ink);
+}
+.bpx-owned-ico {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--green);
+  color: #12110e;
+}
+.bpx-owned-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bpx-owned-acts button,
+.bpx-fold {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bpx-owned-acts button:hover,
+.bpx-fold:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.bpx-fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -10px 0 12px -10px;
+}
+
+/* ---------- 02 the materials ---------- */
+.bpx-mats {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bpx-mat {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'pic main qty'
+    '. q q';
+  gap: 0 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.bpx-mat:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.bpx-mat-pic {
+  grid-area: pic;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: var(--bg-2);
+}
+.bpx-mat-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bpx-mat-slot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpx-mat h3 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 0.95;
+}
+.bpx-mat h3 .ilink {
+  color: var(--ink);
+}
+.bpx-mat h3 .ilink:hover {
+  color: var(--cyan-ink);
+}
+.bpx-src {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bpx-src li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.bpx-src li > svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.bpx-src li > b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.bpx-src li > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+}
+.bpx-src .pc-btn {
+  margin-left: 2px;
+}
+.bpx-price {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber-ink);
+}
+.bpx-mat-qty {
+  grid-area: qty;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+}
+.bpx-mat-qty > b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.bpx-mat-qty > span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.bpx-mat-qty > .bpx-price {
+  font-size: 13px;
+  color: var(--amber-ink);
+}
+/* a minimum quality: needs attention, a yellow outline (rule 3) */
+.bpx-mat-qty > .bpx-min {
+  padding: 2px 7px;
+  border: 2px solid var(--cyan);
+  color: var(--cyan-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bpx-mat-qty .cart-add--icon {
+  padding: 6px 8px;
+}
+
+/* the quality of a material: a slider of 0 to 1000, the minimum marked in red on the track */
+.bpq {
+  grid-area: q;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(var(--wash-rgb), 0.035);
+}
+.bpq-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.bpq-head > span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpq-head output {
+  min-width: 3.2ch;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.bpq.is-low output {
+  color: var(--red-ink);
+}
+.bpq-fx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.bpq-fx b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.bpq-fx .is-good b {
+  color: var(--green-ink);
+}
+.bpq-fx .is-bad b {
+  color: var(--red-ink);
+}
+/* the range input, square and flat: the filled part in ink, the thumb in yellow (what you touch) */
+.bpq input[type='range'] {
+  --track: linear-gradient(90deg, var(--ink) 0 var(--p), var(--line-2) var(--p) 100%);
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.bpq input[type='range'].has-min {
+  --track:
+    linear-gradient(90deg, transparent calc(var(--min) - 1px), var(--red) calc(var(--min) - 1px) calc(var(--min) + 2px), transparent calc(var(--min) + 2px)),
+    linear-gradient(90deg, var(--ink) 0 var(--p), var(--line-2) var(--p) 100%);
+}
+.bpq input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--track);
+}
+.bpq input[type='range']::-moz-range-track {
+  height: 6px;
+  background: var(--track);
+}
+.bpq input[type='range']::-webkit-slider-thumb {
+  width: 14px;
+  height: 24px;
+  margin-top: -9px;
+  border: 0;
+  border-radius: 0;
+  background: var(--cyan);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.bpq input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--cyan);
+}
+.bpq input[type='range']:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.bpq input[type='range']:hover::-webkit-slider-thumb {
+  background: var(--ink);
+}
+.bpq input[type='range']:hover::-moz-range-thumb {
+  background: var(--ink);
+}
+
+/* the sum of what can be bought, and all of it into the cart */
+.bpx-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-top: 4px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+.bpx-total p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+.bpx-total p > span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpx-total p > b {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 0.95;
+}
+.bpx-total p > small {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+/* the second button of the step: an ink outline */
+.bpx-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bpx-cart:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+.bpx-cart.is-in {
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.bpx-cart.is-in svg {
+  color: var(--green-ink);
+}
+.bpx-cart.is-in:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+
+/* ---------- 03 make it ---------- */
+.bpx-step--make .bpx-step-head {
+  margin-bottom: 14px;
+}
+.bpx-make-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.bpx-make-time b {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.bpx-make-need {
+  max-width: 720px;
+  margin: 0 0 0 78px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   the card of what the materials give: a card (cut corner), the gauge of each stat from quality 0 to 1000
+   ========================================================================== */
+.bpr {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 22px 20px;
+  background: var(--panel);
+  clip-path: var(--cut);
+}
+.bpr-head {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas:
+    't t'
+    'p n';
+  align-items: center;
+  gap: 14px 14px;
+}
+.bpr-head h2 {
+  grid-area: t;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 0.9;
+}
+/* the renders sit on black: a dark screen in both themes */
+.bpr-pic {
+  grid-area: p;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  background: #0b0a08;
+  clip-path: var(--cut-s);
+}
+.bpr-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  filter: var(--grade);
+}
+.bpr-pic .pic-glow {
+  display: none;
+}
+.bpr-pic .bp-art {
+  background: none;
+  color: #8c8577;
+}
+.bpr-name {
+  grid-area: n;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+.bpr-name b {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.bpr-name span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+/* the three settings for every material at once: what is chosen is in yellow (rule 1) */
+.bpr-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--line-2);
+}
+.bpr-presets button {
+  height: 38px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bpr-presets button + button {
+  border-left: 2px solid var(--line-2);
+}
+.bpr-presets button:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.bpr-presets button[aria-pressed='true'] {
+  background: var(--cyan);
+  color: #12110e;
+}
+.bpr-mean {
+  margin: -4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.bpr-mean b {
+  margin-left: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.bpr-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bpr-rows li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.bpr-rows li > p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+.bpr-rows li > p:first-child span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.bpr-rows li > p:first-child b {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.bpr-rows li.is-good > p:first-child b {
+  color: var(--green-ink);
+}
+.bpr-rows li.is-bad > p:first-child b {
+  color: var(--red-ink);
+}
+/* the gauge: it informs, never yellow (design/HANGAR.md §4) */
+.bpr-bar {
+  position: relative;
+  height: 8px;
+  margin: 10px 0 8px;
+  background: var(--line-2);
+}
+.bpr-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.bpr-zero {
+  top: -4px !important;
+  bottom: -4px !important;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink-3);
+}
+.bpr-fill {
+  background: var(--ink-2);
+  transition:
+    left 0.12s,
+    width 0.12s;
+}
+.is-good .bpr-fill {
+  background: var(--green);
+}
+.is-bad .bpr-fill {
+  background: var(--red);
+}
+.bpr-mark {
+  top: -5px !important;
+  bottom: -5px !important;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--ink);
+  transition: left 0.12s;
+}
+.bpr-span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.bpr-span small {
+  font-size: 10px;
+  color: var(--ink-3);
+  opacity: 0.8;
+}
+.bpr-val {
+  color: var(--ink-2);
+  text-align: center;
+}
+.bpr-val b {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* under the minimum: the machine refuses, danger is a red ground (rule 3) */
+.bpr-warn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--red);
+  color: #12110e;
+  font-size: 13px;
+  font-weight: 600;
+}
+.bpr-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+/* the shortcut: bought ready made */
+.bpx-shop {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  scroll-margin-top: 128px;
+}
+.bpx-shop h2 {
+  font-size: 26px;
+  font-weight: 900;
+}
+.bpx-shop-sub {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.bpx-shop ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bpx-shop li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.bpx-shop-where {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bpx-shop li > .bpx-price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.bpx-shop li > .bpx-price small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.bpx-shop .cart-pin {
+  position: static;
+}
+
+[data-lay='craft'] .lay-zone[data-zone='more'] {
+  margin-top: 72px;
+}
+.bpx-family {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   narrower screens
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .bpx-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 40px;
+  }
+  /* the result right after the materials, before the machine */
+  .bpx-side {
+    order: 2;
+  }
+  .bpx-side > [data-block='result'] {
+    position: static;
+  }
+  .bpx-grid > [data-block='make'] {
+    order: 3;
+  }
+}
+/* a tablet and a phone: the item on top, faded towards the bottom, the name riding up over it */
+@media (max-width: 960px) {
+  .bpx {
+    min-height: 0;
+  }
+  .bpx-img {
+    position: relative;
+    width: auto;
+    height: 300px;
+    margin: 0 -20px;
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+  }
+  .bpx-img .bp-art img {
+    padding: 4% 8% 18%;
+  }
+  .bpx-img.is-drawn .bp-art svg {
+    margin-left: 0;
+  }
+  .bpx-body {
+    max-width: none;
+    margin-top: -90px;
+  }
+}
+@media (max-width: 640px) {
+  [data-lay='craft'] {
+    --sheet-gap: 12px;
+  }
+  .bpx-img {
+    height: 230px;
+  }
+  .bpx-body {
+    margin-top: -70px;
+    padding-left: 14px;
+    border-left-width: 5px;
+  }
+  .bpx h1 {
+    font-size: clamp(52px, 16vw, 84px);
+  }
+  .bpx h1.is-long {
+    font-size: clamp(42px, 12vw, 64px);
+  }
+  .bpx h1.is-longer {
+    font-size: clamp(34px, 9.6vw, 50px);
+  }
+  .bpx-meta {
+    font-size: 15px;
+  }
+  .bpx-figs {
+    gap: 10px 20px;
+  }
+  .bpx-figs b {
+    font-size: 24px;
+  }
+  .bpx-acts > .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-right: 0;
+  }
+  .bpx-acts :is(.bpx-act, .tour-btn, button.cart-add) {
+    flex: 1 1 0;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .bpx-step {
+    margin: 0 -20px;
+    padding: 20px 16px 22px;
+    border-width: 1px 0;
+  }
+  .bpx-step-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 14px;
+  }
+  .bpx-step-n {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+  .bpx-step-head p {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+  .bpx-step-head > div {
+    display: contents;
+  }
+  .bpx-step-head h2 {
+    align-self: center;
+    font-size: 30px;
+  }
+  .bpx-make-time {
+    grid-column: 1 / -1;
+  }
+  .bpx-make-need {
+    margin-left: 0;
+  }
+  .bpx-how {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .bpx-how-big {
+    white-space: normal;
+  }
+  .bpx-rep {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bpx-rep > div {
+    padding: 8px 10px;
+  }
+  .bpx-contract {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 4px;
+  }
+  .bpx-contract-tags {
+    grid-column: 1;
+    text-align: left;
+  }
+  .bpx-contract-pay {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .bpx-contract-go {
+    display: none;
+  }
+  .bpx-owned {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .bpx-owned-acts {
+    grid-column: 1 / -1;
+  }
+  .bpx-mat {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas:
+      'pic main'
+      'qty qty'
+      'q q';
+    gap: 0 12px;
+  }
+  .bpx-mat-pic {
+    width: 48px;
+    height: 48px;
+  }
+  .bpx-mat h3 {
+    font-size: 24px;
+  }
+  .bpx-mat-qty {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 12px;
+    text-align: left;
+  }
+  .bpx-mat-qty > b {
+    font-size: 24px;
+  }
+  .bpx-mat-qty .cart-add {
+    margin-left: auto;
+  }
+  .bpq {
+    padding: 8px 10px;
+  }
+  .bpq-head {
+    flex-basis: 100%;
+  }
+  .bpx-total p > b {
+    font-size: 30px;
+  }
+  .bpx-cart {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .bpr {
+    padding: 18px 16px;
+  }
+}
+
+/* the paper theme: the renders sit on black, so the item keeps a dark screen instead of melting into the page */
+:root[data-theme='light'] .bpx-img {
+  top: 8px;
+  height: calc(100% - 32px);
+  background-color: #0b0a08;
+  /* the grid of the dark theme, drawn in the dark theme's ink */
+  background-image:
+    linear-gradient(rgba(236, 230, 216, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(236, 230, 216, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(236, 230, 216, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(236, 230, 216, 0.035) 1px, transparent 1px);
+  -webkit-mask-image: none;
+  mask-image: none;
+  clip-path: var(--cut);
+}
+:root[data-theme='light'] .bpx-img .bp-art {
+  color: #8c8577;
+}
+@media (min-width: 961px) {
+  :root[data-theme='light'] .bpx-img {
+    width: 46%;
+  }
+}
+@media (max-width: 960px) {
+  :root[data-theme='light'] .bpx-img {
+    top: 0;
+    height: 240px;
+    margin: 0;
+  }
+  :root[data-theme='light'] .bpx-body {
+    margin-top: 20px;
+  }
+}

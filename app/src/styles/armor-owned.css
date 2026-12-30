@@ -1,0 +1,257 @@
+/* manual owned-armor tracking (components/armor-owned.tsx) */
+.arm-check {
+  position: absolute;
+  right: 10px;
+  top: 42px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 5px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--float-rgb), 0.88);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.card-shell:hover .arm-check {
+  transform: translateY(-3px);
+}
+.arm-check:hover {
+  color: var(--ink);
+  border-color: var(--green-ink);
+}
+.arm-check-box {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--line-2);
+  color: #12110e;
+}
+.arm-check.is-on {
+  border-color: rgba(var(--green-rgb), 0.65);
+  color: var(--green-ink);
+}
+.arm-check.is-on .arm-check-box {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.arm-own-on {
+  border-color: var(--green-ink);
+  color: var(--green-ink);
+}
+
+/* compact set progress + bulk toggle on SetCard */
+.arm-set-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  background: rgba(var(--wash-rgb), 0.03);
+  font-size: 12px;
+}
+.arm-set-bar.is-all {
+  border-color: rgba(var(--green-rgb), 0.5);
+  background: rgba(var(--green-rgb), 0.08);
+}
+.arm-set-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arm-set-bar.is-some .arm-set-stat,
+.arm-set-bar.is-all .arm-set-stat {
+  color: var(--green-ink);
+}
+.arm-set-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.arm-set-btn:hover {
+  border-color: var(--green-ink);
+  color: var(--ink);
+}
+.arm-set-bar.is-all .arm-set-btn {
+  border-color: rgba(var(--green-rgb), 0.55);
+  color: var(--green-ink);
+}
+
+/* inline colorway toggle in /gear/set/[slug] <summary> */
+.arm-row-own {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--wash-rgb), 0.03);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.arm-row-own:hover {
+  border-color: var(--green-ink);
+  color: var(--ink);
+}
+.arm-row-own.is-some {
+  border-color: rgba(var(--green-rgb), 0.4);
+  color: var(--green-ink);
+}
+.arm-row-own.is-all {
+  border-color: rgba(var(--green-rgb), 0.65);
+  background: rgba(var(--green-rgb), 0.14);
+  color: var(--green-ink);
+}
+
+/* hero progress + bulk toggle on /gear/set/[slug] */
+.arm-hero-own {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.arm-hero-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  height: 36px;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--wash-rgb), 0.03);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arm-hero-stat.is-some {
+  border-color: rgba(var(--green-rgb), 0.5);
+  color: var(--green-ink);
+}
+
+/* "Mes armures" tab & view on /gear (reuses bp-tabs / bpm styles) */
+.arm-my-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.arm-my-modes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: rgba(var(--wash-rgb), 0.03);
+}
+.arm-my-modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.arm-my-modes button:hover {
+  color: var(--ink);
+}
+.arm-my-modes button.is-on {
+  background: rgba(var(--violet-rgb), 0.18);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(var(--violet-rgb), 0.45);
+}
+.arm-my-modes em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.arm-my-set {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.arm-my-set-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.arm-my-set-hd h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.arm-my-set-hd h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.arm-my-set-hd h3 a:hover {
+  color: var(--cyan-ink);
+}
+.arm-my-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.arm-my-piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(var(--green-rgb), 0.4);
+  background: rgba(var(--green-rgb), 0.08);
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: none;
+}
+.arm-my-piece:hover {
+  border-color: var(--cyan);
+}
+.arm-my-piece small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+.arm-my-piece-x {
+  margin-left: 2px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.arm-my-piece-x:hover {
+  color: var(--red, #ff5b62);
+}

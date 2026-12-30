@@ -1,0 +1,36 @@
+[
+  {
+    "makerCode": "DRAK",
+    "name": "Cutlass Black",
+    "scmSpeed": 200,
+    "afterburnerSpeed": 1310,
+    "beam": 26.5,
+    "length": 37.5,
+    "height": 11.5,
+    "mass": 218060,
+    "cargoCapacity": 46,
+    "crewMin": 3,
+    "crewMax": 3,
+    "productionStatus": "flight-ready",
+    "timeModified": "1 week ago",
+    "image": "https://media.robertsspaceindustries.com/56iszc92bl9oi/store_slideshow_large.jpg",
+    "url": "/pledge/ships/drake-cutlass/Cutlass-Black"
+  },
+  {
+    "makerCode": "AEGS",
+    "name": "Avenger Titan",
+    "scmSpeed": 260,
+    "afterburnerSpeed": 1490,
+    "beam": 15,
+    "length": 20,
+    "height": 6.5,
+    "mass": 56014.9,
+    "cargoCapacity": 8,
+    "crewMin": 1,
+    "crewMax": 1,
+    "productionStatus": "flight-ready",
+    "timeModified": "1 week ago",
+    "image": "https://media.robertsspaceindustries.com/dogyaf0p2eup4/store_slideshow_large.jpg",
+    "url": "/pledge/ships/aegis-avenger/Avenger-Titan"
+  }
+]

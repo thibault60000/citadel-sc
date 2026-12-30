@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-06T14:05:13.842Z",
+  "offers": [
+    {
+      "sku": "19728",
+      "name": "Skylark",
+      "ship": "Skylark",
+      "kind": "ship",
+      "warbond": true,
+      "price": 40,
+      "url": "/pledge/Standalone-Ships/Skylark-Warbond",
+      "live": true,
+      "lastSeen": "2026-12-06T14:05:13.842Z"
+    },
+    {
+      "sku": "19641",
+      "name": "Constellation Mk V Centaurus",
+      "ship": "Constellation Mk V Centaurus",
+      "kind": "ship",
+      "warbond": true,
+      "price": 260,
+      "url": "/pledge/Standalone-Ships/Constellation-Mk-V-Centaurus-Warbond",
+      "live": false,
+      "lastSeen": "2026-11-26T14:31:15.945Z"
+    }
+  ]
+}

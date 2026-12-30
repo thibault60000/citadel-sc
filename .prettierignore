@@ -1,0 +1,6 @@
+data-snapshot/
+**/node_modules/
+**/.next/
+**/dist/
+**/target/
+**/.cache/

@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "adp-mk4-core-justified-2",
+    "uuid": "bdc57882-359e-4ba1-a8d3-9bb645ebea8b",
+    "name": "ADP-mk4 Helmet Justified",
+    "nameFr": null,
+    "kind": "armor",
+    "piece": "helmet",
+    "weight": "heavy",
+    "family": "ADP-mk4",
+    "variant": "Justified",
+    "rarity": "Common",
+    "manufacturer": "Clark Defense Systems",
+    "image": "https://example.com/mock/4svm23.png",
+    "thumb": "https://example.com/mock/8idj9v.png",
+    "lootable": true,
+    "craftable": false,
+    "event": [],
+    "shops": [],
+    "stats": [],
+    "description": null,
+    "armor": {
+      "reduction": 40,
+      "tempMin": -80,
+      "tempMax": 100,
+      "radiation": 24050,
+      "capacity": null
+    },
+    "weapon": null,
+    "blueprintFrom": [],
+    "loot": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description."
+  },
+  {
+    "slug": "antium-helmet-jet",
+    "uuid": "4ddd8283-1b5c-422b-825d-5dee1e776fcf",
+    "name": "Antium Helmet Jet",
+    "nameFr": null,
+    "kind": "armor",
+    "piece": "helmet",
+    "weight": "heavy",
+    "family": "Antium",
+    "variant": "Jet",
+    "rarity": "Uncommon",
+    "manufacturer": "Quirinus Tech",
+    "image": "https://example.com/mock/8nq71d.png",
+    "thumb": "https://example.com/mock/g9q8ew.png",
+    "lootable": true,
+    "craftable": true,
+    "event": [],
+    "shops": [],
+    "stats": [],
+    "description": null,
+    "armor": {
+      "reduction": 40,
+      "tempMin": -85,
+      "tempMax": 120,
+      "radiation": 23800,
+      "capacity": null
+    },
+    "weapon": null,
+    "blueprintFrom": [
+      {
+        "id": "6e8b61d3-a08a-4f8e-aa61-0a84b6e35754",
+        "title": "Niveau Orange : Renvoyer l'Ascenseur"
+      },
+      {
+        "id": "b0da62b2-a43c-42e6-9588-a293f890ce4e",
+        "title": "Contrat de niveau Orange: Tendre une embuscade"
+      }
+    ],
+    "loot": "Sites PAF Hathor sur Daymar ou Aberdeen (Stanton)."
+  }
+]

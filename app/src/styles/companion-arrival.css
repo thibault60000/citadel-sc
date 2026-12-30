@@ -1,0 +1,177 @@
+/* the app's arrival title on /companion (components/companion/arrival.tsx): the end of a jump at Everus Harbor */
+.car-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 76vh;
+  margin-inline: auto;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: radial-gradient(circle at 50% 44%, #0b1726, #02040a 60%);
+}
+.car-place,
+.car-place img,
+.car-streaks,
+.car-flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.car-place img {
+  object-fit: cover;
+  /* the station sits left of its picture's middle */
+  object-position: 34% 40%;
+}
+.car-place .pic-glow {
+  display: none;
+}
+.car-place {
+  overflow: hidden;
+}
+/* a far disc first, the whole view at the end of the jump, then a slow drift */
+.is-live .car-place {
+  animation:
+    car-near 900ms 1700ms cubic-bezier(0.75, 0, 0.9, 0.25) both,
+    car-drift 14s 2600ms linear forwards;
+}
+.car-streaks {
+  transition: opacity 260ms ease-out;
+}
+.is-here .car-streaks {
+  opacity: 0;
+}
+.car-flash {
+  background: radial-gradient(circle at 50% 44%, rgba(225, 242, 255, 0.85), rgba(170, 215, 255, 0.25) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.is-live.is-here .car-flash {
+  animation: car-flash 620ms ease-out both;
+}
+@keyframes car-near {
+  from {
+    opacity: 0;
+    transform: scale(0.012);
+    clip-path: circle(28% at 50% 50%);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    clip-path: circle(34% at 50% 50%);
+  }
+  to {
+    transform: scale(1);
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes car-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+@keyframes car-flash {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.car-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: end;
+  margin-top: 18px;
+}
+.car-group {
+  display: grid;
+  gap: 6px;
+}
+.car-label {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.car-picks {
+  display: flex;
+  flex-wrap: wrap;
+}
+.car-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 40px;
+  margin-left: -1px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 14px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.car-pick:first-child {
+  margin-left: 0;
+}
+.car-pick:hover {
+  color: var(--ink);
+}
+.car-pick[aria-pressed='true'] {
+  position: relative;
+  border-color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.14);
+  color: var(--ink);
+}
+.car-ink {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+}
+.car-ink--theme {
+  background: conic-gradient(#ff3dc8, #ffe14a, #5dff8f, #35c9ff, #ff3dc8);
+  border-radius: 50%;
+}
+.car-ink--cyan {
+  background: var(--cyan);
+}
+.car-ink--amber {
+  background: var(--amber);
+}
+.car-ink--green {
+  background: var(--green);
+}
+.car-ink--violet {
+  background: var(--violet);
+}
+.car-again {
+  margin-left: auto;
+}
+
+.cmh-arrival .section-head p:last-child {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.cmh-arrival .cmh-points {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 26px;
+}
+@media (max-width: 640px) {
+  .car-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 800px) {
+  .cmh-arrival .cmh-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .car-again {
+    margin-left: 0;
+  }
+}

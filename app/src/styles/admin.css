@@ -1,0 +1,30 @@
+/* the private home page (/admin) */
+.admin-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.admin-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+}
+.admin-page:hover {
+  border-color: var(--line-2);
+}
+.admin-page > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ink-3);
+}
+.admin-page span {
+  display: block;
+}
+.admin-page b {
+  display: block;
+  margin-bottom: 4px;
+}

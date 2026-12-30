@@ -1,0 +1,3 @@
+# generated data files, folded in pull request diffs: the pull request body says what moved in them
+app/data-snapshot/updates.json linguist-generated=true
+app/data-snapshot/quality/*.json linguist-generated=true

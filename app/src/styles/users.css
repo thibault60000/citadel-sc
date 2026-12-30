@@ -1,0 +1,41 @@
+/* the accounts of the site (/users) */
+.uadm-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.uadm {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+.uadm th {
+  padding: 12px 16px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.uadm td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.uadm tr:last-child td {
+  border-bottom: 0;
+}
+.uadm td b,
+.uadm td .muted {
+  display: block;
+}
+.uadm td .chip + .muted {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.uadm-err {
+  display: block;
+  margin-top: 6px;
+  color: var(--red-ink);
+  font-size: 13px;
+}

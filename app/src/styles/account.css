@@ -1,0 +1,121 @@
+/* the account page (components/account-panel.tsx) */
+.acc {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+.acc-card h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.acc-card p {
+  margin: 0 0 12px;
+}
+.acc-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.acc-pic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.acc-msg {
+  margin: 0;
+  color: var(--ink-2);
+}
+.acc-who p {
+  margin: 2px 0 0;
+}
+.acc-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* what the account keeps (components/account-saved.tsx) */
+.acc-saved {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.acc-saved li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.acc-saved li:last-child {
+  border-bottom: 0;
+}
+.acc-saved-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.06);
+  color: var(--ink-2);
+}
+.acc-saved-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.acc-saved-text small {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.acc-saved li.is-empty .acc-saved-text b {
+  color: var(--ink-3);
+}
+.acc-saved-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.acc-saved-state.is-ok {
+  color: var(--green-ink);
+}
+.acc-saved-note {
+  margin: 0;
+  font-size: 13px;
+}
+
+.acc-saved-del {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.acc-saved-del:hover:not(:disabled) {
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+.acc-saved-del:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

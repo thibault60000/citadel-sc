@@ -1,0 +1,164 @@
+/* the owned blueprints on the list of the plans (components/blueprint-owned.tsx, my-blueprints.tsx) */
+.bp-cell {
+  position: relative;
+  display: grid;
+}
+.bp-check {
+  position: absolute;
+  right: 8px;
+  top: 132px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--float-rgb), 0.82);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bp-check:hover {
+  color: var(--ink);
+  border-color: var(--green-ink);
+}
+.bp-check-box {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 0;
+  color: #12110e;
+}
+.bp-check.is-on {
+  border-color: rgba(var(--green-rgb), 0.6);
+  color: var(--green-ink);
+}
+.bp-check.is-on .bp-check-box {
+  border-color: var(--green);
+  background: var(--green);
+}
+.bp-check:disabled {
+  cursor: default;
+}
+.bp-own-on {
+  border-color: var(--green-ink);
+  color: var(--green-ink);
+}
+.bp-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 16px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.03);
+}
+.bp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 0;
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bp-tab:hover {
+  color: var(--ink);
+  background: rgba(var(--wash-rgb), 0.05);
+}
+.bp-tab.is-on {
+  color: var(--ink);
+  background: rgba(var(--violet-rgb), 0.16);
+  box-shadow: inset 0 0 0 1px rgba(var(--violet-rgb), 0.45);
+}
+.bp-tab-n {
+  padding: 1px 8px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.bpm {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.bpm-sum {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+}
+.bpm-sum-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.bpm-sum p {
+  margin: 0;
+  font-size: 13px;
+}
+.bpm-bar {
+  height: 8px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.08);
+  overflow: hidden;
+}
+.bpm-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: calc(var(--r, 0) * 100%);
+  border-radius: inherit;
+  background: var(--green);
+}
+.bpm-empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 22px;
+}
+.bpm-empty p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.bpm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bpm-loading {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+@media (max-width: 520px) {
+  .bp-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .bp-tab {
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  .bp-tab svg {
+    display: none;
+  }
+}

@@ -1,0 +1,153 @@
+/* the styles of components/station-fit.tsx (« Pour mon vaisseau » on a shop place), loaded with it */
+
+.sfit {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.sfit-pick {
+  display: grid;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.sfit-pick span {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.sfit-pick .sel {
+  height: 44px;
+  border-radius: 0;
+}
+
+.sfit-hint,
+.sfit-sum {
+  margin: 0;
+}
+
+.sfit-sum {
+  color: var(--ink-2);
+}
+
+.sfit-wait {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+}
+
+.sfit-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.sfit-group {
+  padding: 14px 16px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.sfit-group h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.sfit-stock,
+.sfit-opt {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.sfit-stock {
+  border-bottom: 1px dashed var(--line-2);
+}
+
+.sfit-tag {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border: 1px solid var(--line-2);
+}
+
+.sfit-opts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sfit-opt + .sfit-opt {
+  border-top: 1px solid var(--line);
+}
+
+.sfit-opt.is-better {
+  box-shadow: inset 3px 0 0 var(--green);
+  padding-left: 10px;
+}
+
+.sfit-stat {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.sfit-stat b {
+  color: var(--ink);
+}
+
+.sfit-price {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.sfit-more summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 720px) {
+  .sfit-stock,
+  .sfit-opt {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* nothing wider than the screen: the grid cells may shrink and the tags wrap */
+.sfit,
+.sfit-group,
+.sfit-stock > *,
+.sfit-opt > * {
+  min-width: 0;
+}
+
+.sfit .upg-head {
+  min-width: 0;
+}
+
+.sfit .upg-tags {
+  flex-wrap: wrap;
+}
+
+.sfit-pick {
+  width: 100%;
+}
+
+.sfit-pick .sel {
+  width: 100%;
+}

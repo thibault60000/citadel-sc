@@ -1,0 +1,97 @@
+/* the small menu a part's name opens (components/item-menu.tsx): its page, its blueprint, compare it, buy it */
+.item-menu {
+  position: fixed;
+  z-index: 320;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--float-rgb), 0.96);
+  box-shadow: 0 14px 34px -12px rgba(var(--shadow-rgb), calc(0.8 * var(--shadow-k)));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  animation: sp-fade 0.12s ease-out;
+}
+.item-menu.is-up {
+  transform: translateY(-100%);
+}
+.item-menu-name {
+  margin: 2px 8px 4px;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 0.74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-menu > a,
+.item-menu > button,
+.item-menu-pair > a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.item-menu svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.item-menu > a:hover,
+.item-menu > a:focus-visible,
+.item-menu > button:hover,
+.item-menu > button:focus-visible,
+.item-menu-pair > a:hover,
+.item-menu-pair > a:focus-visible {
+  background: rgba(var(--cyan-rgb), 0.12);
+  outline: none;
+}
+.item-menu-pair {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.item-menu-pair > a {
+  flex: 1;
+  color: var(--green);
+}
+.item-menu-pair > a svg {
+  color: var(--green);
+}
+.item-menu-pair small {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.item-menu-pair > button {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.item-menu-pair > button:hover,
+.item-menu-pair > button:focus-visible {
+  background: rgba(var(--red-rgb), 0.14);
+  color: var(--red);
+  outline: none;
+}

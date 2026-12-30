@@ -1,0 +1,35 @@
+{
+  "ship": {
+    "rsi-apollo-medivac": "https://example.com/mock/fpzv24.webp",
+    "rsi-constellation-taurus-gs": "https://example.com/mock/6tjw0j.webp"
+  },
+  "gear": {
+    "monolith-helmet": "https://example.com/mock/aa7t43.png",
+    "monolith-helmet-blackheart": "https://example.com/mock/eo60h0.png"
+  },
+  "component": {
+    "briskair-ic-10-cooler-1": "https://example.com/mock/uwruk.webp",
+    "frost-star-sl-cooler-1": "https://example.com/mock/c2a0n6.webp"
+  },
+  "mining": {
+    "arbor-mhv-mining-laser": "https://example.com/mock/2w9qzh.jpg",
+    "lawson-mining-laser": "https://example.com/mock/4ejffl.jpg",
+    "s0-helix": "https://example.com/mock/14j56o.jpg",
+    "s00-hofstede": "https://example.com/mock/flyzyi.jpg",
+    "greycat-roc-ds-ore-pod": "https://example.com/mock/7sa3m4.jpg",
+    "deluge-module": "https://example.com/mock/bcxaqc.jpg",
+    "overrun-module": "https://example.com/mock/bwxv2x.jpg"
+  },
+  "place": {
+    "benson-mining-outpost": "https://example.com/mock/7se0fq.webp",
+    "bountiful-harvest-hydroponics": "https://example.com/mock/cm4f9c.webp"
+  },
+  "body": {
+    "glaciem-ring": "https://example.com/mock/dfdfah.webp",
+    "keeger-belt": "https://example.com/mock/29hht7.png"
+  },
+  "item": {
+    "monolith-armor-legs-shadowflux": "https://example.com/mock/86dkhe.png",
+    "monolith-helmet": "https://example.com/mock/dpkvx7.png"
+  }
+}

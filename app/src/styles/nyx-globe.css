@@ -1,0 +1,453 @@
+/* the styles of components/nyx-globe/, loaded with it: the globe of Nyx I and what grows where */
+
+.nyxg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.nyxg-main,
+.nyxg-side,
+.nyxg-card,
+.nyxg-point {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nyxg-side {
+  gap: 18px;
+}
+
+.nyxg h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.nyxg h3 {
+  margin: 0 0 8px;
+  color: var(--ink-3);
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nyxg p {
+  margin: 0;
+}
+
+.nyxg-stage {
+  position: relative;
+  height: clamp(380px, 74vh, 800px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  /* space stays dark in both themes, as photos do */
+  background: #0b0a08;
+  color: #ece6d8;
+  user-select: none;
+}
+
+.nyxg-stage--flat {
+  height: auto;
+  aspect-ratio: 2;
+  cursor: crosshair;
+}
+
+.nyxg-stage > canvas:not(.nyxg-flat) {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab;
+}
+
+.nyxg-stage > canvas:not(.nyxg-flat):active {
+  cursor: grabbing;
+}
+
+.nyxg-flat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nyxg-pins {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nyxg-pins[hidden] {
+  display: none;
+}
+
+.nyxg-pin,
+.nyxg-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.nyxg-pin {
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* a place is a diamond with its name on a dark plate; a sector, bare capitals; a biome, a light tag under the pointer */
+.nyxg-pin::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #12110e;
+  background: var(--dot);
+  outline: 1px solid var(--dot);
+  transform: rotate(45deg);
+}
+
+/* a comfortable target around the small mark */
+.nyxg-pin::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+}
+
+.nyxg-pin > span {
+  position: absolute;
+  top: -12px;
+  left: 12px;
+  padding: 2px 8px;
+  border-left: 3px solid var(--dot);
+  background: #12110e;
+  color: #fff;
+  font: 600 13.5px/20px var(--font-body);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.nyxg-pin[data-named='left'] > span {
+  right: 12px;
+  left: auto;
+  border-right: 3px solid var(--dot);
+  border-left: 0;
+}
+
+.nyxg-pin[data-named='yes'] > span,
+.nyxg-pin[data-named='left'] > span,
+.nyxg-pin:hover > span,
+.nyxg-pin:focus-visible > span {
+  opacity: 1;
+}
+
+.nyxg-pin:hover,
+.nyxg-pin:focus-visible {
+  z-index: 3;
+}
+
+.nyxg-pin:hover > span,
+.nyxg-pin:focus-visible > span {
+  outline: 2px solid #f2c230;
+}
+
+.nyxg-pin--hub,
+.nyxg-dot--hub {
+  --dot: #fff;
+}
+
+.nyxg-pin--science,
+.nyxg-dot--science {
+  --dot: #55b4e0;
+}
+
+.nyxg-pin--cave,
+.nyxg-dot--cave {
+  --dot: #ee8d45;
+}
+
+.nyxg-pin.nyxg-pin--sector {
+  pointer-events: none;
+}
+
+.nyxg-pin--sector::before,
+.nyxg-pin--sector::after {
+  display: none;
+}
+
+.nyxg-pin--sector > span {
+  top: -62px;
+  left: 0;
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ece6d8;
+  font: 800 20px/22px var(--font-display);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-shadow:
+    0 0 3px #0b0a08,
+    0 0 3px #0b0a08,
+    0 0 8px #0b0a08;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.nyxg-pin--sector small {
+  order: -1;
+  color: #ece6d8;
+  font: 600 10.5px/14px var(--font-mono);
+}
+
+.nyxg-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px 6px 8px;
+  background: #ece6d8;
+  color: #12110e;
+  font: 700 15px var(--font-body);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.nyxg-hover[hidden] {
+  display: none;
+}
+
+.nyxg-hover small {
+  color: #5c574c;
+  font: 600 11px var(--font-mono);
+  text-transform: uppercase;
+}
+
+.nyxg-hover .nyxg-swatch {
+  width: 18px;
+  height: 18px;
+  border-color: #12110e;
+}
+
+.nyxg-spot::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #f2c230;
+  outline: 1px solid #12110e;
+}
+
+.nyxg-wait {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 8px 14px;
+  background: #1c1a16;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.nyxg-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.nyxg-zoom button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(236, 230, 216, 0.24);
+  border-radius: 0;
+  background: #1c1a16;
+  color: inherit;
+  font: 600 20px var(--font-mono);
+  cursor: pointer;
+}
+
+.nyxg-bar,
+.nyxg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nyxg-biomes h3 {
+  margin-bottom: 8px;
+}
+
+.nyxg-flatten {
+  margin-left: auto;
+}
+
+.nyxg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 14px var(--font-body);
+  cursor: pointer;
+}
+
+.nyxg-chip:hover {
+  background: var(--panel-hi);
+}
+
+.nyxg-chip[aria-pressed='true'] {
+  border-color: var(--cyan);
+  box-shadow: inset 0 0 0 1px var(--cyan);
+}
+
+.nyxg-chip small {
+  color: var(--ink-3);
+  font: 400 11px var(--font-mono);
+}
+
+.nyxg-dot {
+  transform: rotate(45deg);
+}
+
+.nyxg-dot,
+.nyxg-swatch {
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--line-2);
+  background: var(--dot);
+}
+
+.nyxg-card,
+.nyxg-point {
+  padding: 16px;
+}
+
+.nyxg-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-2);
+  font: 400 13px var(--font-mono);
+}
+
+.nyxg-share b {
+  font: 800 26px var(--font-display);
+}
+
+.nyxg-best {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nyxg-best li {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+}
+
+.nyxg-best button {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 10px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel-hi);
+  color: var(--ink);
+  font: 400 14px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nyxg-best button:hover {
+  box-shadow: inset 2px 0 0 var(--cyan);
+}
+
+.nyxg-best small {
+  color: var(--ink-3);
+  grid-row: 2;
+}
+
+.nyxg-best button > span {
+  align-self: center;
+  font: 600 14px var(--font-mono);
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.nyxg-best a {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  background: var(--panel-hi);
+  font-size: 13px;
+}
+
+.nyxg-note {
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .nyxg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nyxg-stage:not(.nyxg-stage--flat) {
+    height: min(100vw, 68vh);
+    min-height: 320px;
+  }
+
+  .nyxg-chip {
+    min-height: 40px;
+  }
+}
+
+.nyxg-about {
+  display: grid;
+  gap: 8px;
+  max-width: 75ch;
+  margin-top: 28px;
+}
+
+/* the map is under 600px wide: sector names give way to the places */
+@media (max-width: 640px) {
+  .nyxg-pin--sector > span {
+    top: -46px;
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .nyxg-pin--sector small {
+    font-size: 9.5px;
+    line-height: 12px;
+  }
+}

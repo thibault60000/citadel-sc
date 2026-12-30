@@ -1,0 +1,61 @@
+/* the ships not in the game yet (components/concept-sheet.tsx) */
+/* the same space between cards as the columns of a ship sheet */
+.concept-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+.concept-stack .concept-stack {
+  margin-top: 0;
+}
+/* on a ship sheet (the Javelin), before its first zone */
+.concept-stack + .lay-zone {
+  margin-top: 16px;
+}
+.concept-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(var(--amber-rgb), 0.4);
+  border-radius: 0;
+  background: rgba(var(--amber-rgb), 0.1);
+  color: var(--amber-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* a ship flown in the game, not yet in its files */
+.concept-notice--out {
+  border-color: rgba(var(--green-rgb), 0.4);
+  background: rgba(var(--green-rgb), 0.1);
+  color: var(--green-ink);
+}
+.concept-notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+.concept-summary {
+  margin: 0;
+}
+.concept-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  line-height: 1.5;
+}
+.concept-text {
+  margin: 0;
+  line-height: 1.5;
+}
+.concept-loaners {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.concept-credit {
+  margin: 12px 0 0;
+  font-size: 13px;
+}

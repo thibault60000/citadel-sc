@@ -1,0 +1,50 @@
+{
+  "zones": ["granite1", "granite2"],
+  "zoneShare": {
+    "granite1": 18,
+    "granite2": 33.3
+  },
+  "biomes": ["ocean", "coast"],
+  "biomeShare": {
+    "ocean": 59.4,
+    "coast": 0.1
+  },
+  "sectors": [
+    {
+      "name": "Western Expanse",
+      "biome": "mountains",
+      "lat": 28.98,
+      "lon": 167.27,
+      "mix": [0, 0, 1, 0, 0, 0, 77, 19, 3, 0]
+    },
+    {
+      "name": "Unified Autonomous Region",
+      "biome": "alpine",
+      "lat": 41.03,
+      "lon": 43.88,
+      "mix": [0, 0, 4, 0, 0, 1, 40, 47, 8, 0]
+    }
+  ],
+  "places": [
+    {
+      "name": "Dulcet Retreat",
+      "kind": "area",
+      "sector": "Western Expanse",
+      "area": null,
+      "lat": 25.65,
+      "lon": 176.08,
+      "biome": 6,
+      "zones": [10, 12, 49, 0, 57, 0, 16, 60, 3, 0, 0, 3, 3, 49, 60]
+    },
+    {
+      "name": "Shubin Research Facility NFI-154",
+      "kind": "science",
+      "sector": "Western Expanse",
+      "area": "Dulcet Retreat",
+      "lat": 25.67,
+      "lon": 176.09,
+      "biome": 6,
+      "zones": [10, 12, 49, 0, 57, 0, 15, 61, 3, 0, 0, 3, 3, 50, 61]
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+/* the styles of components/price-chart.tsx, loaded with it on the first click of a chart button */
+
+html:has(dialog.pc[open]) {
+  overflow: hidden;
+}
+
+.pc {
+  /* the reset of the site sets every margin to 0: a modal dialog centres itself with auto margins */
+  margin: auto;
+  width: min(820px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(var(--shadow-rgb), calc(0.8 * var(--shadow-k)));
+}
+
+.pc::backdrop {
+  background: rgba(var(--sunk-rgb), 0.7);
+}
+
+.pc[open] {
+  animation: sp-pop 0.18s ease-out;
+}
+
+.pc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 24px 20px;
+}
+
+.pc-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -24px;
+  padding: 18px 24px 16px;
+  background: var(--panel-solid);
+  border-bottom: 1px solid var(--line);
+}
+
+.pc-top-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 0;
+  border: 1px solid rgba(var(--blue-rgb), 0.35);
+  background: var(--panel-hi);
+  color: var(--ink-2);
+}
+
+.pc-top-text {
+  min-width: 0;
+  margin-right: auto;
+}
+
+.pc-top-text .eyebrow {
+  margin: 0;
+  font-size: 12px;
+}
+
+.pc-top-text h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.pc-sub {
+  margin: 2px 0 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.pc-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pc-close:hover {
+  color: var(--ink);
+  border-color: var(--cyan);
+}
+
+/* the period and the prices shown: one row above the chart */
+.pc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.pc-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(var(--wash-rgb), 0.04);
+}
+
+.pc-seg button {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.11s,
+    background 0.11s;
+}
+
+.pc-seg button:hover {
+  color: var(--ink);
+}
+
+.pc-seg button.is-on {
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+  box-shadow: inset 0 0 0 1px var(--cyan);
+}
+
+.pc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* the series key: a short stroke of its colour, never the text itself */
+.pc-key {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 4px;
+  border-radius: 0;
+  vertical-align: middle;
+  background: var(--k);
+}
+
+.pc .is-cyan {
+  --k: var(--ink-2);
+}
+
+.pc .is-amber {
+  --k: var(--amber);
+}
+
+.pc-plot {
+  position: relative;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: rgba(var(--sunk-rgb), 0.35);
+  touch-action: pan-y;
+  outline-offset: 2px;
+}
+
+.pc-plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.pc-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.pc-ytick,
+.pc-xtick {
+  fill: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-ytick {
+  text-anchor: end;
+}
+
+.pc-line {
+  fill: none;
+  stroke: var(--k);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pc-area {
+  fill: var(--k);
+  opacity: 0.1;
+}
+
+.pc-mark circle,
+.pc-end circle,
+.pc-cursor circle {
+  fill: var(--k);
+  stroke: var(--panel-solid);
+  stroke-width: 2;
+}
+
+.pc-mark text,
+.pc-end text {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.pc-end text {
+  fill: var(--ink);
+  font-weight: 500;
+}
+
+.pc-cursor line {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.pc-tip {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  min-width: 150px;
+  padding: 8px 10px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--float-rgb), 0.94);
+  box-shadow: var(--shadow);
+  transform: translateX(12px);
+  pointer-events: none;
+}
+
+.pc-tip.is-left {
+  transform: translateX(calc(-100% - 12px));
+}
+
+.pc-tip-date {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.pc-tip-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pc-tip-row b {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pc-tip-row small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.pc-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pc-note {
+  margin: -6px 0 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* the figures of each series: last price, change over the period, lowest and highest */
+.pc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.pc-stat {
+  padding: 10px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.pc-stat dt {
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.pc-stat dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 6px 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.pc-stat dd b {
+  margin-left: 3px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.pc-stat dd b.pc-big {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pc-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pc-stat dd b.pc-delta.is-up {
+  color: var(--green-ink);
+}
+
+.pc-stat dd b.pc-delta.is-down {
+  color: var(--red-ink);
+}
+
+.pc-stat dd b.pc-delta.is-flat {
+  color: var(--ink-3);
+}
+
+.pc-table summary {
+  width: fit-content;
+  color: var(--ink-3);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pc-table summary:hover {
+  color: var(--ink);
+}
+
+.pc-table table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pc-table th,
+.pc-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pc-table th:first-child {
+  text-align: left;
+}
+
+.pc-table thead th {
+  color: var(--ink-3);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.pc-table tbody th {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.pc-table td {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-table {
+  overflow-x: auto;
+}
+
+.pc-empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 0;
+  border: 1px dashed var(--line-2);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.pc-empty p {
+  margin: 0 0 12px;
+}
+
+.pc-empty p:last-child {
+  margin-bottom: 0;
+}
+
+.pc-source {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .pc {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .pc-box {
+    padding: 0 14px 20px;
+  }
+
+  .pc-top {
+    margin: 0 -14px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .pc-top-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pc-top-text h2 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc[open] {
+    animation: none;
+  }
+}

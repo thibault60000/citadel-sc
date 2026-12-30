@@ -1,0 +1,368 @@
+/* the styles of app/ships/[slug]/page.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+.link-more--wrap {
+  white-space: normal;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b131d;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ship page flight modes: SCM and NAV side by side, the default power pips of each system like the in-game power screen */
+
+.resists-head {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* the ore hold: its tanks on a deck plate, next to the cargo hold when the ship has both */
+.hold-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  align-items: start;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .hold-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hold-side {
+  display: grid;
+  gap: 16px;
+}
+
+.block-note {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   ship parts: thumbnails in the loadout, the upgrade window
+   ========================================================================== */
+
+/* ==========================================================================
+   the header (DA Hangar, design/HANGAR.md): the picture fills the right and melts into the page, the name runs
+   over it in big letters; on the left, under the blue edge of the « Vaisseaux » section, the identity, the prices
+   and what to do with the ship. One spacing for the whole sheet: --sheet-gap between every card
+   ========================================================================== */
+[data-lay='ship'] {
+  --sheet-gap: 16px;
+}
+
+/* between the cards: the same gap everywhere */
+[data-lay='ship'] .lay-zone[data-zone='top'] {
+  --zone-gap: var(--sheet-gap);
+  margin-top: var(--sheet-gap);
+}
+[data-lay='ship'] .glance {
+  margin-top: 0;
+}
+[data-lay='ship'] .ship-grid {
+  gap: var(--sheet-gap);
+  margin-top: var(--sheet-gap);
+}
+[data-lay='ship'] :is(.ship-main, .ship-side) {
+  gap: var(--sheet-gap);
+}
+/* the groups of the main column: its blocks stay one list, each group is a column on a wide screen (wide.css) */
+.ship-col {
+  display: contents;
+}
+[data-lay='ship'] .ship-grid + [data-zone='bottom'] {
+  margin-top: 48px;
+}
+[data-lay='ship'] .ship-desc {
+  margin: 4px 4px 0;
+}
+
+/* a phone (375 × 812): the header is kept short so the stats at a glance start on the first screen. A shorter
+   picture, tighter gaps, the actions on one row (the main one with its words, the others as icons, their names kept
+   for screen readers), smaller small print, and a tighter head for « En un coup d'œil » */
+@media (max-width: 640px) {
+  [data-lay='ship'] {
+    --sheet-gap: 12px;
+  }
+  [data-lay='ship'] .back {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  [data-lay='ship'] .glance-head {
+    margin-bottom: 10px;
+  }
+  [data-lay='ship'] .glance-head h2 {
+    font-size: 30px;
+  }
+  [data-lay='ship'] .glance-head p {
+    font-size: 13px;
+  }
+}
+
+/* the power pips a part draws, in the components list */
+
+/* « Ravitailler et réarmer »: what a full restock draws from a service bay, a line per supply */
+.rs-lead {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+}
+.rs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.rs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rs-row:last-child {
+  border-bottom: 0;
+}
+.rs-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+  background: var(--cyan-soft);
+  color: var(--cyan-ink);
+}
+.rs-ico--violet {
+  background: rgba(var(--violet-rgb), 0.13);
+  color: var(--violet-ink);
+}
+.rs-ico--amber {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+.rs-ico--red {
+  background: rgba(var(--red-rgb), 0.12);
+  color: var(--red-ink);
+}
+.rs-ico--green {
+  background: rgba(var(--green-rgb), 0.12);
+  color: var(--green-ink);
+}
+.rs-ico--muted {
+  background: none;
+  border: 1px dashed var(--line-2);
+  color: var(--muted);
+}
+.rs-what {
+  flex: 1;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.rs-what b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.rs-what small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.rs-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+}
+.rs-total > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+}
+.rs-total > span > svg {
+  color: var(--amber-ink);
+}
+
+.rs-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+}
+
+/* the figure at the end of a line: a button opening the card that explains its price */
+.rs-tip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -3px -6px -3px 0;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: help;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.rs-tip > span {
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(var(--cyan-rgb), 0.5);
+  text-underline-offset: 4px;
+}
+.rs-tip svg {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.rs-tip:hover,
+.rs-tip:focus-visible,
+.rs-tip[aria-expanded='true'] {
+  background: var(--cyan-soft);
+  color: var(--cyan-ink-hi, var(--cyan-ink));
+}
+.rs-tip:hover svg,
+.rs-tip:focus-visible svg,
+.rs-tip[aria-expanded='true'] svg {
+  color: var(--cyan-ink);
+}
+.rs-tip:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+.rs-tip.is-none {
+  color: var(--muted);
+  font-weight: 400;
+}
+.rs-tip.is-none > span {
+  text-decoration: none;
+}
+.rs-total .rs-tip {
+  color: var(--amber-ink);
+  font-size: 17px;
+}
+.rs-total .rs-tip > span {
+  text-decoration-color: rgba(var(--amber-rgb), 0.55);
+}
+
+/* the card: the price kept, how the places spread, the sum, the source */
+.ftip > .rs-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.rs-pop-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rs-pop-head small {
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rs-pop-head b {
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.rs-dist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rs-dist-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.rs-dist-row b {
+  font-weight: 600;
+  text-align: right;
+}
+.rs-dist-row > span:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.rs-dist-bar {
+  height: 6px;
+  border-radius: 0;
+  background: rgba(var(--line-rgb, 140, 160, 190), 0.14);
+  overflow: hidden;
+}
+.rs-dist-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(var(--cyan-rgb), 0.55);
+}
+.rs-dist-row.is-kept b {
+  color: var(--amber-ink);
+}
+.rs-dist-row.is-kept .rs-dist-bar i {
+  background: var(--amber-ink);
+}
+.rs-dist-more {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rs-pop-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+}
+.rs-calc {
+  padding: 6px 9px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb, 255, 255, 255), 0.05);
+  font-variant-numeric: tabular-nums;
+}
+.rs-calc b {
+  color: var(--amber-ink);
+}
+.rs-pop-note {
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.rs-pop-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+/* the toolbar's icons take the colour of their label: one colour per button, yellow only on the main one */
+.shx-acts :is(.cmp-toggle, .shp-open) svg {
+  color: currentColor;
+}

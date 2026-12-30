@@ -1,0 +1,284 @@
+/* the styles of app/trade/promos/page.tsx and components/promo-board.tsx, loaded with them.
+   Flat on purpose: solid cards, the picture first, the deal and the Warbond mark as solid labels. No glow */
+
+/* the counts, one quiet line */
+.promo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0 0 18px;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.promo-summary span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.promo-summary b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.promo-summary .is-live b {
+  color: var(--green);
+}
+
+.promo-summary .is-wb b {
+  color: var(--amber);
+}
+
+.promo-foot {
+  margin-top: 26px;
+  font-size: 13px;
+}
+
+/* the board: filters, then the groups of cards */
+.pb {
+  display: grid;
+  gap: 22px;
+}
+
+.pb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.pb-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pb-kinds button,
+.pb-wb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.pb-kinds button span {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-kinds button.is-on {
+  border-color: rgb(var(--cyan-rgb));
+  background: rgba(var(--cyan-rgb), 0.16);
+  color: var(--ink);
+}
+
+.pb-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pb-wb {
+  border-color: rgba(var(--amber-rgb), 0.45);
+  color: var(--amber);
+}
+
+.pb-wb.is-on {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #12110e;
+  font-weight: 700;
+}
+
+.pb-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.pb-group h2 small {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+/* a card: the picture with the marks on it, then the price and the way to the store */
+.pb-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+}
+
+.pb-card.is-wb {
+  border-color: rgba(var(--amber-rgb), 0.5);
+}
+
+.pb-pic {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+}
+
+.pb-pic.is-tile {
+  aspect-ratio: 16 / 5;
+}
+
+.pb-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a picture here carries no light of its own */
+.pb .pic-glow {
+  display: none;
+}
+
+.pb-tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-2);
+  color: var(--ink-3);
+}
+
+.pb-kind {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 0;
+  background: rgba(var(--bg-rgb), 0.82);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* the deal, big, the first thing the eye lands on */
+.pb-off {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 12px;
+  border-radius: 0;
+  background: var(--green);
+  color: #12110e;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* the Warbond mark: a solid band along the foot of the picture */
+.pb-ribbon {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 5px 14px 5px 12px;
+  border-top-right-radius: 10px;
+  background: var(--amber);
+  color: #12110e;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pb-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+
+.pb-body h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.pb-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.pb-price b {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.pb-card.is-wb .pb-price b {
+  color: var(--amber);
+}
+
+.pb-price s {
+  color: var(--ink-3);
+}
+
+.pb-price em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.pb-real {
+  margin: 0;
+  color: var(--amber);
+  font-size: 12.5px;
+}
+
+.pb-meta {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.pb-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .pb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* what to do on RSI's page once the ship's name is copied (components/rsi-link.tsx) */
+.rsi-hint {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--ink-3);
+}

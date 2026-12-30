@@ -1,0 +1,106 @@
+{
+  "ships": [
+    {
+      "className": "aegs_avenger_titan",
+      "slug": "aegs-avenger-titan",
+      "at": "2026-11-28T19:03:20Z",
+      "checked": "2026-12-05T13:54:52.576Z",
+      "flight": {
+        "angled": ["https://example.com/mock/4gt93z.webp", 0.6738],
+        "angledRear": ["https://example.com/mock/32n5n3.webp", 0.5199],
+        "top": ["https://example.com/mock/19gtpn.webp", 0.6831],
+        "bottom": ["https://example.com/mock/cwsbru.webp", 0.6831],
+        "side": ["https://example.com/mock/1j4le3.webp", 0.2168],
+        "starboard": ["https://example.com/mock/g792vx.webp", 0.2832],
+        "front": ["https://example.com/mock/8d12fd.webp", 0.362],
+        "rear": ["https://example.com/mock/bllest.webp", 0.3841]
+      },
+      "landed": {
+        "angled": ["https://example.com/mock/fwc9nz.webp", 0.824],
+        "angledRear": ["https://example.com/mock/cas03v.webp", 0.616],
+        "top": ["https://example.com/mock/dw29s0.webp", 0.6831],
+        "bottom": ["https://example.com/mock/7uhymf.webp", 0.6831],
+        "side": ["https://example.com/mock/f8yf6c.webp", 0.3138],
+        "starboard": ["https://example.com/mock/4s65sp.webp", 0.2615],
+        "front": ["https://example.com/mock/bqimkf.webp", 0.4336],
+        "rear": ["https://example.com/mock/dtk26j.webp", 0.45]
+      },
+      "iso": 21.95,
+      "landedDims": {
+        "length": 24.59,
+        "beam": 16.79
+      },
+      "isoLanded": 20.57,
+      "model": "https://example.com/mock/6wwdju",
+      "paints": [
+        {
+          "slug": "copernicus",
+          "name": "Copernicus",
+          "base": "https://example.com/mock/6asmvm",
+          "orm": "https://example.com/mock/dlbak",
+          "stencil": "https://example.com/mock/e9b1jg",
+          "image": "https://example.com/mock/cc5r7t.jpg"
+        },
+        {
+          "slug": "de-biasio",
+          "name": "De Biasio",
+          "base": "https://example.com/mock/8icghs",
+          "orm": "https://example.com/mock/9nod65",
+          "stencil": "https://example.com/mock/3iw48g",
+          "image": "https://example.com/mock/4craqy.jpg"
+        }
+      ]
+    },
+    {
+      "className": "aegs_gladius",
+      "slug": "aegs-gladius",
+      "at": "2026-11-28T19:05:01Z",
+      "checked": "2026-12-03T04:29:41.955Z",
+      "flight": {
+        "angled": ["https://example.com/mock/czlzp.webp", 0.6135],
+        "angledRear": ["https://example.com/mock/4hajji.webp", 0.562],
+        "top": ["https://example.com/mock/caza6y.webp", 0.8137],
+        "bottom": ["https://example.com/mock/204ncj.webp", 0.8137],
+        "side": ["https://example.com/mock/fg7yu7.webp", 0.2732],
+        "starboard": ["https://example.com/mock/2zxoir.webp", 0.2181],
+        "front": ["https://example.com/mock/ceixm5.webp", 0.3192],
+        "rear": ["https://example.com/mock/3aec0u.webp", 0.2695]
+      },
+      "landed": {
+        "angled": ["https://example.com/mock/w64cg.webp", 0.6204],
+        "angledRear": ["https://example.com/mock/doohfs.webp", 0.6737],
+        "top": ["https://example.com/mock/cjee2a.webp", 0.8137],
+        "bottom": ["https://example.com/mock/ewhx3h.webp", 0.8137],
+        "side": ["https://example.com/mock/3qh9xr.webp", 0.2333],
+        "starboard": ["https://example.com/mock/53j123.webp", 0.239],
+        "front": ["https://example.com/mock/c6tw8.webp", 0.267],
+        "rear": ["https://example.com/mock/fxk4v5.webp", 0.355]
+      },
+      "iso": 16.89,
+      "landedDims": {
+        "length": 21.33,
+        "beam": 17.36
+      },
+      "isoLanded": 19.12,
+      "model": "https://example.com/mock/1ray1x",
+      "paints": [
+        {
+          "slug": "deck-the-hull",
+          "name": "Deck the Hull",
+          "base": "https://example.com/mock/37gy3l",
+          "orm": "https://example.com/mock/9acnnl",
+          "stencil": null,
+          "image": "https://example.com/mock/7ufa6q.jpg"
+        },
+        {
+          "slug": "disrupt-camo",
+          "name": "Disrupt Camo",
+          "base": "https://example.com/mock/8kxz6",
+          "orm": "https://example.com/mock/excjwl",
+          "stencil": null,
+          "image": "https://example.com/mock/3zkp7g.jpg"
+        }
+      ]
+    }
+  ]
+}

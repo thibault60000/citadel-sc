@@ -1,0 +1,118 @@
+/* the import of the owned blueprints (components/blueprint-import.tsx) */
+.bpx {
+  margin: auto;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--panel-solid);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(var(--shadow-rgb), calc(0.8 * var(--shadow-k)));
+}
+.bpx::backdrop {
+  background: rgba(var(--float-rgb), 0.7);
+}
+.bpx[open] {
+  animation: sp-pop 0.18s ease-out;
+}
+.bpx-box {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+.bpx-box p {
+  margin: 0;
+}
+.bpx-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bpx-head h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.bpx-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bpx-close:hover {
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+.bpx-lead {
+  color: var(--ink-2);
+}
+.bpx-pick {
+  display: grid;
+  gap: 10px;
+}
+.bpx-pick > .btn {
+  justify-self: start;
+}
+.bpx-more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.bpx-more ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.bpi-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.bpi-path code {
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.bpi-paste {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bpi-paste textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font: inherit;
+}
+.bpi-paste .btn {
+  justify-self: start;
+}
+.bpx-hints {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.04);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

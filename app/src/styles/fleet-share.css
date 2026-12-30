@@ -1,0 +1,89 @@
+/* the styles of components/fleet-share.tsx, loaded with it: the share button of « Ma flotte » */
+
+.flt-bar-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fsh {
+  position: relative;
+}
+.fsh-open {
+  height: 46px;
+  font-size: 15px;
+}
+.fsh-pop {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 18px;
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+.fsh-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+.fsh-sub {
+  margin: -6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.fsh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.fsh-field input,
+.fsh-url {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: rgba(var(--sunk-rgb), 0.6);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  outline: none;
+}
+.fsh-field input:focus,
+.fsh-url:focus {
+  border-color: var(--cyan);
+}
+.fsh-url {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  text-overflow: ellipsis;
+}
+.fsh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fsh-actions .btn {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14.5px;
+}
+@media (max-width: 760px) {
+  .flt-bar-end {
+    width: 100%;
+  }
+  .flt-bar-end .flt-sort {
+    flex: 1;
+  }
+}

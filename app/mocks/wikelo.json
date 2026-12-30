@@ -1,0 +1,146 @@
+{
+  "contracts": [
+    {
+      "id": "trade-council-scrip-for-favors",
+      "name": "Trade Council Scrip for Favors?",
+      "category": "monnaie",
+      "image": null,
+      "quote": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+      "reputationMin": null,
+      "reputationGain": null,
+      "requires": ["Wikelo Arrive to System"],
+      "orders": [
+        {
+          "id": "council-scrip",
+          "name": "Council Scrip",
+          "quantity": 50,
+          "unit": "x"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "wikelo-favor",
+          "name": "Wikelo Favor",
+          "quantity": 1,
+          "unit": "x"
+        }
+      ],
+      "alternatives": null
+    },
+    {
+      "id": "armor-with-horn-and-string",
+      "name": "Armor with horn and string",
+      "category": "armures",
+      "image": null,
+      "quote": "<p>Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.</p>",
+      "reputationMin": null,
+      "reputationGain": 25,
+      "requires": ["Wikelo Arrive to System"],
+      "orders": [
+        {
+          "id": "carinite-pure",
+          "name": "Carinite (Pure)",
+          "quantity": 1,
+          "unit": "x"
+        },
+        {
+          "id": "antium-core",
+          "name": "Antium Core",
+          "quantity": 1,
+          "unit": "x"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "ana-arms-endro",
+          "name": "Ana Arms Endro",
+          "quantity": 1,
+          "unit": "x"
+        },
+        {
+          "id": "ana-legs-endro",
+          "name": "Ana Legs Endro",
+          "quantity": 1,
+          "unit": "x"
+        }
+      ],
+      "alternatives": null,
+      "source": "game"
+    }
+  ],
+  "items": {
+    "council-scrip": {
+      "id": "council-scrip",
+      "name": "Council Scrip",
+      "type": "Currency",
+      "rarity": "Rare",
+      "manufacturer": "Unknown",
+      "className": "Carryable_1H_CY_Physical_Currency_Scrip_Council_1",
+      "uuid": "cea4af31-612e-4d1c-9a03-e358898b5691",
+      "image": "https://example.com/mock/bfl6o7.webp",
+      "summary": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "description": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur.",
+      "places": ["Wikelo Emporium"],
+      "acquisition": {
+        "flags": [
+          {
+            "key": "buy",
+            "value": "unknown"
+          },
+          {
+            "key": "loot",
+            "value": "yes"
+          }
+        ],
+        "missions": [],
+        "notes": [],
+        "tables": []
+      },
+      "specs": [],
+      "descriptionFr": null,
+      "nameFr": null,
+      "summaryFr": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur."
+    },
+    "wikelo-favor": {
+      "id": "wikelo-favor",
+      "name": "Wikelo Favor",
+      "type": "Misc item",
+      "rarity": null,
+      "manufacturer": "Unknown",
+      "className": "Carryable_1H_CY_banu_favour_Wikelo",
+      "uuid": "3b1cf59f-1e6b-4a91-9edb-f8c5ddf791ae",
+      "image": "https://example.com/mock/lozat.webp",
+      "summary": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+      "description": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "places": ["Wikelo Emporium"],
+      "acquisition": {
+        "flags": [
+          {
+            "key": "buy",
+            "value": "unknown"
+          },
+          {
+            "key": "loot",
+            "value": "no"
+          }
+        ],
+        "missions": [],
+        "notes": ["50 Carinite (hologram says 40, but contract requires 50)", "50 Council Scrip"],
+        "tables": [
+          {
+            "title": "Deposit one of the following at Wikelo Emporium",
+            "summary": null,
+            "headers": [],
+            "rows": [
+              ["50 MG Scrip"]
+            ]
+          }
+        ]
+      },
+      "specs": [],
+      "descriptionFr": null,
+      "nameFr": null,
+      "summaryFr": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur."
+    }
+  }
+}

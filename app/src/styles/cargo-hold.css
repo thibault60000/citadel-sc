@@ -1,0 +1,358 @@
+/* the styles of components/cargo-hold.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* the hold in 3d: the grids at true size, filled with crates, one colour per crate size */
+.ch3d {
+  display: grid;
+  gap: 12px;
+}
+
+.ch3d-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ch3d-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+}
+
+.ch3d-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.ch3d-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ch3d-stage polygon,
+.ch3d-stage path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+.ch3d-floor polygon {
+  fill: rgba(var(--line-rgb), 0.05);
+  stroke: rgba(var(--line-rgb), 0.45);
+  stroke-width: 1;
+}
+
+.ch3d-floor path {
+  fill: none;
+  stroke: rgba(var(--line-rgb), 0.12);
+  stroke-width: 0.75;
+}
+
+.ch3d-floor .ch3d-post {
+  stroke: rgba(var(--line-rgb), 0.24);
+}
+
+.ch3d-cage {
+  fill: none;
+  stroke: rgba(var(--line-rgb), 0.32);
+  stroke-width: 1;
+}
+
+.ch3d-lid {
+  fill: none;
+  stroke-width: 0.6;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ch3d-hi polygon {
+  fill: rgba(var(--wash-rgb), 0.16);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+.ch3d-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 5px;
+  border-radius: 0;
+  font: 600 11px/1 var(--font-mono);
+  color: var(--ink-2);
+  background: rgba(var(--bg-rgb), 0.72);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.ch3d-tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 7px 10px;
+  transform: translate(-50%, calc(-100% - 14px));
+  border-radius: 0;
+  background: var(--panel-solid);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ch3d-tip b {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.ch3d-tip span {
+  color: var(--ink-3);
+}
+
+.ch3d-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.ch3d-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.ch3d-total b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--amber-ink);
+}
+
+.ch3d-bar {
+  width: 96px;
+  height: 6px;
+  margin-left: 4px;
+  overflow: hidden;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.07);
+}
+
+.ch3d-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--amber);
+}
+
+.ch3d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.ch3d-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ch3d-swatch {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.ch3d-legend .ch3d-legend-ext {
+  font-family: var(--font-body);
+  color: var(--ink-3);
+}
+
+.ch3d-legend-ext i {
+  width: 14px;
+  height: 10px;
+  border-radius: 0;
+  border: 1.5px dashed rgba(var(--violet-rgb), 0.8);
+  background: rgba(var(--violet-rgb), 0.1);
+}
+
+.ch3d-grids {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch3d-grids li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 0;
+  background: rgba(var(--wash-rgb), 0.025);
+  border: 1px solid var(--line);
+}
+
+.ch3d-grids li:hover {
+  border-color: rgba(var(--cyan-rgb), 0.35);
+}
+
+.ch3d-grids li > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ch3d-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  font: 600 12px/1 var(--font-mono);
+  color: var(--ink-2);
+  background: var(--panel-hi);
+  border: 1px solid var(--line-2);
+}
+
+.ch3d-grid-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.ch3d-grid-head b {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.ch3d-grid-dims {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.ch3d-grid-fill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.ch3d-grid-fill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ch3d-grid-fill em {
+  font-style: normal;
+  font-family: var(--font-body);
+  color: var(--ink-3);
+}
+
+/* the hold's detail folded away (comparator) */
+.ch3d-fold {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.ch3d-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.ch3d-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ch3d-fold > summary:hover {
+  color: var(--ink);
+}
+
+.ch3d-fold > summary svg {
+  transition: transform 0.2s;
+}
+
+.ch3d-fold[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.ch3d-fold[open] > summary {
+  margin-bottom: 10px;
+}
+
+/* the hold: loaded at the freight terminal (the game's crate limit) or by hand (what physically fits) */
+.ch3d-load {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 3px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(var(--bg-rgb), 0.5);
+}
+
+.ch3d-load button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ch3d-load button span {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.ch3d-hand {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+}
+
+/* the module switch over the hold of a modular ship (the Galaxy) */
+.hold-mods {
+  flex-wrap: wrap;
+  max-width: 100%;
+}

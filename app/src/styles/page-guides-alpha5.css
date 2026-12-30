@@ -1,0 +1,183 @@
+/* the alpha 5.0 preview page (guides/alpha-5): source legend, timeline, sections of sourced points, bars of Nyx I */
+
+.a5-legend {
+  padding: 14px 18px;
+  margin: 0 0 18px;
+}
+.a5-legend ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.a5-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.a5-time {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+.a5-time::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2px solid var(--line-2);
+}
+.a5-time li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.a5-time li::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background: var(--green);
+}
+.a5-time li.a5-time-next::before {
+  background: var(--bg);
+  border: 2px dashed var(--amber);
+}
+.a5-time time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.a5-time-next span {
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.a5-intro {
+  max-width: 75ch;
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.a5-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.a5-fig {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+  background: color-mix(in srgb, var(--green) 6%, var(--bg-2));
+}
+.a5-fig b {
+  font:
+    800 30px/1 'Big Shoulders Display',
+    sans-serif;
+  color: var(--green-ink-hi, var(--green));
+}
+.a5-fig span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.a5-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a5-points li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.a5-points .a5-badge {
+  min-width: 92px;
+  justify-content: center;
+}
+
+.a5-bars {
+  margin: 16px 0 0;
+  padding: 16px 18px;
+}
+.a5-bars figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0 0 12px;
+}
+.a5-bars ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.a5-bars li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.a5-bar-label {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.a5-bar {
+  height: 10px;
+  width: var(--w);
+  min-width: 2px;
+  background: linear-gradient(90deg, rgba(var(--green-rgb), 0.85), rgba(var(--cyan-rgb), 0.7));
+}
+.a5-bar-n {
+  font-family: 'JetBrains Mono', monospace;
+  text-align: right;
+  color: var(--ink-3);
+}
+
+.a5-note {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+}
+
+@media (max-width: 640px) {
+  .a5-time li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .a5-time time {
+    grid-column: 1 / -1;
+  }
+  .a5-points li {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .a5-bars li {
+    grid-template-columns: 112px minmax(0, 1fr) 40px;
+    gap: 8px;
+  }
+}

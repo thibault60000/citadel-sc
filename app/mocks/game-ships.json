@@ -1,0 +1,424 @@
+{
+  "build": "13165946",
+  "note": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+  "ships": [
+    {
+      "slug": "rsi-galaxy",
+      "name": "RSI Galaxy",
+      "nameEn": "RSI Galaxy",
+      "className": "RSI_Galaxy",
+      "manufacturer": "Roberts Space Industries",
+      "makerCode": "RSI",
+      "career": "Multi-Role",
+      "role": "Modular",
+      "size": 5,
+      "kind": "ship",
+      "status": "flight-ready",
+      "wikelo": false,
+      "msrp": 430,
+      "description": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "images": [],
+      "dims": {
+        "length": 110,
+        "beam": 60,
+        "height": 25
+      },
+      "mass": 5254810,
+      "crew": {
+        "min": 6,
+        "max": 6,
+        "weapon": 3
+      },
+      "cargo": 64,
+      "ore": null,
+      "hold": [
+        {
+          "w": 2,
+          "h": 4,
+          "l": 4,
+          "box": 16,
+          "n": 2
+        }
+      ],
+      "storage": 7899360,
+      "speed": {
+        "scm": 140,
+        "max": 900,
+        "boost": 350,
+        "toScm": 4.1,
+        "boostBack": 140,
+        "toMax": 24.57,
+        "scmToZero": 8.22,
+        "maxToZero": 57.58
+      },
+      "power": {
+        "gen": 28,
+        "systems": {
+          "WeaponGun": 4,
+          "Shield": 8,
+          "Radar": 8,
+          "LifeSupportGenerator": 3,
+          "Cooler": 8,
+          "FlightController": 10
+        },
+        "scm": 41,
+        "nav": 33
+      },
+      "agility": {
+        "pitch": 14,
+        "yaw": 14,
+        "roll": 23
+      },
+      "quantum": {
+        "speed": 478208660,
+        "range": 359635623280,
+        "spool": 8.2,
+        "fuel": 19.5
+      },
+      "fuel": 63.7,
+      "hull": 141630,
+      "armor": {
+        "hp": 33470,
+        "physical": 0.8,
+        "energy": 0.5,
+        "distortion": 1,
+        "deflect": {
+          "physical": 390,
+          "energy": 390
+        },
+        "resist": {
+          "physical": 0.92,
+          "energy": 1.45
+        }
+      },
+      "shield": {
+        "hp": 190020,
+        "regen": 40550,
+        "faces": "Quadrant",
+        "full": 5
+      },
+      "signature": {
+        "ir": 8010,
+        "em": 55510,
+        "emIdle": 36000,
+        "cs": 35700
+      },
+      "dps": {
+        "pilot": 7647.8,
+        "turret": null,
+        "alpha": 648.4,
+        "missiles": 55590
+      },
+      "portTags": ["rsi_galaxy"],
+      "turrets": {
+        "manned": 0,
+        "remote": 3,
+        "pdc": 0
+      },
+      "weapons": [
+        {
+          "name": "CF-557 Galdereen Repeater",
+          "size": 5,
+          "grade": "A",
+          "class": null,
+          "count": 6,
+          "uuid": "4170fcb0-0cef-4228-a3d5-7efc41ba4ea3",
+          "dps": 1368
+        }
+      ],
+      "missiles": [
+        {
+          "name": "Tempest II Missile",
+          "size": 2,
+          "grade": "A",
+          "class": null,
+          "count": 32,
+          "uuid": "4317f2fc-4044-454e-8400-25c2e3c65136"
+        }
+      ],
+      "utility": [],
+      "countermeasures": 4,
+      "decoys": 50,
+      "noise": 20,
+      "components": [
+        {
+          "type": "Générateurs",
+          "items": [
+            {
+              "name": "NewDawn",
+              "size": 3,
+              "grade": "C",
+              "class": "Civil",
+              "count": 2,
+              "uuid": "397bd43e-fdbf-45b3-ba56-79647656f23e"
+            }
+          ]
+        },
+        {
+          "type": "Refroidisseurs",
+          "items": [
+            {
+              "name": "Frost-Star XL",
+              "size": 3,
+              "grade": "C",
+              "class": "Civil",
+              "count": 2,
+              "uuid": "bea66e66-0d30-4f9c-8eaa-b15002fb2299"
+            }
+          ]
+        }
+      ],
+      "buy": [],
+      "rent": [],
+      "insurance": {
+        "claim": 35,
+        "expedite": 10,
+        "cost": 22650
+      },
+      "release": {
+        "patch": "4.10.3",
+        "pledge": null
+      },
+      "gameBuild": "4.10.3-LIVE",
+      "loaners": [],
+      "features": {
+        "beds": 1,
+        "medical": null,
+        "medicalBeds": 0,
+        "medicalTiers": {},
+        "stations": 6,
+        "ejection": 0,
+        "pods": 0,
+        "racks": {
+          "count": 5,
+          "rifle": 0,
+          "pistol": 36
+        },
+        "garage": false,
+        "hangar": true,
+        "bay": {
+          "length": 6.25,
+          "width": 3.125,
+          "height": 6.25
+        }
+      }
+    },
+    {
+      "slug": "anvl-liberator",
+      "name": "Anvil Liberator",
+      "nameEn": "Anvil Liberator",
+      "className": "ANVL_Liberator",
+      "manufacturer": "Anvil Aerospace",
+      "makerCode": "ANVL",
+      "career": "Transporter",
+      "role": "Light Carrier",
+      "size": 6,
+      "kind": "ship",
+      "status": "flight-ready",
+      "wikelo": false,
+      "msrp": 510,
+      "description": "Les données factices gardent la forme des vraies données, pas leur contenu. Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur.",
+      "images": [],
+      "dims": {
+        "length": 119,
+        "beam": 67,
+        "height": 25
+      },
+      "mass": 3923210,
+      "crew": {
+        "min": 2,
+        "max": 3,
+        "weapon": 3
+      },
+      "cargo": 440,
+      "ore": null,
+      "hold": [
+        {
+          "w": 6,
+          "h": 4,
+          "l": 8,
+          "box": 32,
+          "n": 1
+        },
+        {
+          "w": 4,
+          "h": 4,
+          "l": 8,
+          "box": 32,
+          "n": 1
+        }
+      ],
+      "storage": 17131810,
+      "speed": {
+        "scm": 130,
+        "max": 1000,
+        "boost": 280,
+        "toScm": 4.14,
+        "boostBack": 270,
+        "toMax": 42.38,
+        "scmToZero": 8.44,
+        "maxToZero": 68.51
+      },
+      "power": {
+        "gen": 24,
+        "systems": {
+          "FlightController": 4,
+          "Cooler": 10,
+          "LifeSupportGenerator": 3,
+          "Radar": 8,
+          "Shield": 10,
+          "WeaponGun": 4
+        },
+        "scm": 39,
+        "nav": 29
+      },
+      "agility": {
+        "pitch": 9,
+        "yaw": 9,
+        "roll": 16
+      },
+      "quantum": {
+        "speed": 355030090,
+        "range": 135120884940,
+        "spool": 8.3,
+        "fuel": 18
+      },
+      "fuel": 48.7,
+      "hull": 237640,
+      "armor": {
+        "hp": 42820,
+        "physical": 0.84,
+        "energy": 0.7,
+        "distortion": 1,
+        "deflect": {
+          "physical": 400,
+          "energy": 350
+        },
+        "resist": {
+          "physical": 0.79,
+          "energy": 1.38
+        }
+      },
+      "shield": {
+        "hp": 184340,
+        "regen": 44030,
+        "faces": "Quadrant",
+        "full": 5.4
+      },
+      "signature": {
+        "ir": 11410,
+        "em": 56390,
+        "emIdle": 35350,
+        "cs": 43080
+      },
+      "dps": {
+        "pilot": 2567.8,
+        "turret": 2333.6,
+        "alpha": 190.2,
+        "missiles": 21930
+      },
+      "portTags": ["anvl_liberator"],
+      "turrets": {
+        "manned": 1,
+        "remote": 2,
+        "pdc": 2
+      },
+      "weapons": [
+        {
+          "name": "CF-557 Galdereen Repeater",
+          "size": 5,
+          "grade": "A",
+          "class": null,
+          "count": 2,
+          "uuid": "35d956a4-8297-4327-bb05-415af9f6531a",
+          "dps": 1068.1
+        },
+        {
+          "name": "CF-337 Panther Repeater",
+          "size": 3,
+          "grade": "A",
+          "class": null,
+          "count": 4,
+          "uuid": "bd13235d-1261-4b71-b32f-aed1a8beb526",
+          "dps": 540
+        }
+      ],
+      "missiles": [
+        {
+          "name": "Arrester III Missile",
+          "size": 3,
+          "grade": "A",
+          "class": null,
+          "count": 8,
+          "uuid": "dee6efca-71ef-438c-b762-624f9ce649f3"
+        }
+      ],
+      "utility": [],
+      "countermeasures": 4,
+      "decoys": 96,
+      "noise": 10,
+      "components": [
+        {
+          "type": "Générateurs",
+          "items": [
+            {
+              "name": "SuperDrive",
+              "size": 3,
+              "grade": "C",
+              "class": "Militaire",
+              "count": 1,
+              "uuid": "202db33c-6b87-4210-9392-6d5368bc3436"
+            }
+          ]
+        },
+        {
+          "type": "Refroidisseurs",
+          "items": [
+            {
+              "name": "Mercury",
+              "size": 3,
+              "grade": "C",
+              "class": "Militaire",
+              "count": 2,
+              "uuid": "335e94ef-d8e9-4ac3-8966-655881c1ea14"
+            }
+          ]
+        }
+      ],
+      "buy": [],
+      "rent": [],
+      "insurance": {
+        "claim": 45,
+        "expedite": 15,
+        "cost": 20300
+      },
+      "release": {
+        "patch": "4.10.3",
+        "pledge": null
+      },
+      "gameBuild": "4.10.3-LIVE",
+      "loaners": [],
+      "features": {
+        "beds": 1,
+        "medical": null,
+        "medicalBeds": 0,
+        "medicalTiers": {},
+        "stations": 3,
+        "ejection": 0,
+        "pods": 0,
+        "racks": {
+          "count": 27,
+          "rifle": 6,
+          "pistol": 48
+        },
+        "garage": true,
+        "hangar": false,
+        "bay": {
+          "length": 12.5,
+          "width": 9.375,
+          "height": 6.25
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "fetched": 1776235600,
+  "commodities": [
+    {
+      "slug": "steel",
+      "name": "Acier",
+      "nameEn": "Steel",
+      "raw": false,
+      "refined": true,
+      "harvestable": false,
+      "code": "STEE",
+      "kind": "Alloy",
+      "illegal": false,
+      "mineral": false,
+      "buy": [
+        {
+          "terminal": "Everus Harbor",
+          "place": "Everus Harbor",
+          "system": "Stanton",
+          "price": 1400,
+          "scu": 3050,
+          "avg": 1290,
+          "status": 6,
+          "seen": 1765407890,
+          "check": {
+            "price": 1450,
+            "at": 1918635320
+          },
+          "planet": "Hurston",
+          "moon": null,
+          "kind": "station",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        },
+        {
+          "terminal": "Nyx Gateway",
+          "place": "Nyx Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 1660,
+          "scu": 1210,
+          "avg": 1520,
+          "status": 4,
+          "seen": 2054431270,
+          "check": {
+            "price": 1800,
+            "at": 1848579280
+          },
+          "planet": null,
+          "moon": null,
+          "kind": "gateway",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        }
+      ],
+      "sell": [
+        {
+          "terminal": "Levski",
+          "place": "Levski",
+          "system": "Nyx",
+          "price": 2330,
+          "scu": 3690,
+          "avg": 2440,
+          "status": 1,
+          "seen": 1623223630,
+          "check": {
+            "price": 2020,
+            "at": 1824276340
+          },
+          "planet": null,
+          "moon": null,
+          "kind": "gateway",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        },
+        {
+          "terminal": "Endgame",
+          "place": "Endgame",
+          "system": "Pyro",
+          "price": 2060,
+          "scu": 1450,
+          "avg": 2010,
+          "status": 1,
+          "seen": 1627278860,
+          "check": {
+            "price": 2160,
+            "at": 1889779970
+          },
+          "planet": "Pyro IV",
+          "moon": null,
+          "kind": "station",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        }
+      ]
+    },
+    {
+      "slug": "copper",
+      "name": "Cuivre",
+      "nameEn": "Copper",
+      "raw": false,
+      "refined": true,
+      "harvestable": false,
+      "code": "COPP",
+      "kind": "Metal",
+      "illegal": false,
+      "mineral": true,
+      "buy": [
+        {
+          "terminal": "Megumi Refueling",
+          "place": "Megumi Refueling",
+          "system": "Pyro",
+          "price": 2690,
+          "scu": 100,
+          "avg": 2740,
+          "status": 3,
+          "seen": 1985033450,
+          "check": {
+            "price": 2300,
+            "at": 1652642280
+          },
+          "planet": "Terminus",
+          "moon": null,
+          "kind": "station",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        },
+        {
+          "terminal": "Orbituary",
+          "place": "Orbituary",
+          "system": "Pyro",
+          "price": 2820,
+          "scu": 230,
+          "avg": 3230,
+          "status": 4,
+          "seen": 1955282390,
+          "check": {
+            "price": 2880,
+            "at": 1846196140
+          },
+          "planet": "Bloom",
+          "moon": null,
+          "kind": "station",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        }
+      ],
+      "sell": [
+        {
+          "terminal": "Terra Gateway",
+          "place": "Terra Gateway (Stanton)",
+          "system": "Stanton",
+          "price": 4660,
+          "scu": 4060,
+          "avg": 3450,
+          "status": 2,
+          "seen": 1569452200,
+          "check": {
+            "price": 3740,
+            "at": 1906215180
+          },
+          "planet": null,
+          "moon": null,
+          "kind": "gateway",
+          "elevator": true,
+          "autoLoad": true,
+          "maxBox": 32
+        },
+        {
+          "terminal": "Stanton Gateway",
+          "place": "Stanton Gateway (Pyro)",
+          "system": "Pyro",
+          "price": 5010,
+          "scu": 800,
+          "avg": 4540,
+          "status": 1,
+          "seen": 1751139830,
+          "check": null,
+          "planet": null,
+          "moon": null,
+          "kind": "gateway",
+          "elevator": true,
+          "autoLoad": false,
+          "maxBox": 32
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "commodity": "Cuivre",
+      "slug": "copper",
+      "illegal": false,
+      "from": {
+        "terminal": "Megumi Refueling",
+        "place": "Megumi Refueling",
+        "system": "Pyro",
+        "price": 3050,
+        "scu": 100,
+        "avg": 2440,
+        "status": 3,
+        "seen": 1924790860,
+        "check": {
+          "price": 2990,
+          "at": 1943113890
+        },
+        "planet": "Terminus",
+        "moon": null,
+        "kind": "station",
+        "elevator": true,
+        "autoLoad": true,
+        "maxBox": 32
+      },
+      "to": {
+        "terminal": "Stanton Gateway",
+        "place": "Stanton Gateway (Pyro)",
+        "system": "Pyro",
+        "price": 5010,
+        "scu": 810,
+        "avg": 4300,
+        "status": 1,
+        "seen": 1722344280,
+        "check": null,
+        "planet": null,
+        "moon": null,
+        "kind": "gateway",
+        "elevator": true,
+        "autoLoad": false,
+        "maxBox": 32
+      },
+      "margin": 1760,
+      "marginPct": 0.6041,
+      "profit96": 164940
+    },
+    {
+      "commodity": "Cuivre",
+      "slug": "copper",
+      "illegal": false,
+      "from": {
+        "terminal": "Orbituary",
+        "place": "Orbituary",
+        "system": "Pyro",
+        "price": 3200,
+        "scu": 310,
+        "avg": 2490,
+        "status": 4,
+        "seen": 1922062020,
+        "check": {
+          "price": 2850,
+          "at": 2041709610
+        },
+        "planet": "Bloom",
+        "moon": null,
+        "kind": "station",
+        "elevator": true,
+        "autoLoad": true,
+        "maxBox": 32
+      },
+      "to": {
+        "terminal": "Stanton Gateway",
+        "place": "Stanton Gateway (Pyro)",
+        "system": "Pyro",
+        "price": 4710,
+        "scu": 860,
+        "avg": 4390,
+        "status": 1,
+        "seen": 1561323670,
+        "check": null,
+        "planet": null,
+        "moon": null,
+        "kind": "gateway",
+        "elevator": true,
+        "autoLoad": false,
+        "maxBox": 32
+      },
+      "margin": 1280,
+      "marginPct": 0.5572,
+      "profit96": 128840
+    }
+  ]
+}

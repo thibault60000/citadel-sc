@@ -1,0 +1,837 @@
+/* the telemetry guide (/companion/telemetry), Hangar look (design/HANGAR.md) laid out like a flight manual: numbered
+   chapters, a sticky index, plates on 2px seams. Blue is the Cockpit's section (Vaisseaux); yellow only on what you
+   touch (buttons, choices, links); instruments in ink, a state colour only for a state */
+
+.tlm {
+  --tlm-seam: 2px;
+}
+
+/* --------------------------------------------------------------------------------------------- crumbs and hero -- */
+.tlm-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tlm-crumbs a {
+  color: var(--cyan-ink);
+  text-decoration: none;
+}
+.tlm-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.tlm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: center;
+  padding: 22px 0 8px;
+}
+.tlm-hero h1 {
+  margin: 10px 0 18px;
+  font-size: clamp(48px, 6.6vw, 96px);
+  font-weight: 900;
+  line-height: 0.88;
+}
+.tlm-lead {
+  max-width: 560px;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.tlm-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* the four figures under the hero */
+.tlm-spec {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--tlm-seam);
+  margin: 36px 0 0;
+  padding: 0;
+  border: var(--tlm-seam) solid var(--line);
+  background: var(--line);
+  list-style: none;
+}
+.tlm-spec li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--panel);
+}
+.tlm-spec b {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tlm-spec span {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* -------------------------------------------------------------------------------------------- the manual's body -- */
+.tlm-body {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 44px;
+  margin-top: 56px;
+}
+.tlm-toc {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+  display: grid;
+  gap: 18px;
+}
+.tlm-toc summary {
+  margin-bottom: 10px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: default;
+  pointer-events: none;
+}
+.tlm-toc summary::-webkit-details-marker {
+  display: none;
+}
+.tlm-toc ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+.tlm-toc a {
+  display: flex;
+  gap: 10px;
+  margin-left: -2px;
+  padding: 7px 0 7px 12px;
+  border-left: 2px solid transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-decoration: none;
+}
+.tlm-toc a span {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.tlm-toc a:hover {
+  border-left-color: var(--cyan);
+  color: var(--ink);
+}
+.tlm-toc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyan-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.tlm-sec {
+  scroll-margin-top: 90px;
+}
+.tlm-sec + .tlm-sec {
+  margin-top: 76px;
+}
+.tlm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.tlm-head-no {
+  flex: none;
+  padding-right: 18px;
+  border-right: 2px solid var(--blue);
+  color: var(--ink-3);
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 0.85;
+}
+.tlm-head h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 900;
+  line-height: 0.95;
+}
+.tlm-head p {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 01 · the chain from the game to your screens */
+.tlm-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 1.1fr) minmax(0, 1fr) 36px minmax(0, 1.2fr);
+  align-items: center;
+}
+.tlm-node {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: var(--tlm-seam) solid var(--line);
+  background: var(--panel);
+}
+.tlm-node svg {
+  margin-bottom: 4px;
+  color: var(--ink-2);
+}
+.tlm-node b {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tlm-node small {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.tlm-node--blue {
+  border-top: 4px solid var(--blue);
+}
+.tlm-node--blue svg {
+  color: var(--blue);
+}
+.tlm-wire {
+  display: grid;
+  gap: 6px;
+  padding: 0 8px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.tlm-wire-line {
+  position: relative;
+  display: block;
+  height: 2px;
+  background: var(--ink-3);
+}
+/* data one way (arrow right), the keys back the other (dotted: 5.0 only) */
+.tlm-wire-line::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -2px;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 8px solid var(--ink-3);
+}
+.tlm-wire-back {
+  padding-top: 6px;
+  border-top: 2px dotted var(--line-2);
+  color: var(--ink-3);
+}
+.tlm-wire--fan {
+  padding: 0;
+}
+.tlm-fan {
+  display: grid;
+  gap: var(--tlm-seam);
+}
+.tlm-fan .tlm-node {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 14px;
+}
+.tlm-fan .tlm-node svg {
+  grid-row: span 2;
+  margin: 0;
+}
+.tlm-fan .tlm-node b {
+  font-size: 18px;
+}
+
+.tlm-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tlm-seam);
+  margin-top: 28px;
+  border: var(--tlm-seam) solid var(--line);
+  background: var(--line);
+}
+.tlm-facts > div {
+  padding: 18px 20px 20px;
+  background: var(--panel);
+}
+.tlm-facts svg {
+  color: var(--blue);
+}
+.tlm-facts h3 {
+  margin: 12px 0 6px;
+  font-size: 22px;
+  font-weight: 900;
+}
+.tlm-facts p {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* not official, may change: uncertain, so dotted (rule 3) */
+.tlm-aside {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-2);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tlm-aside svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ink-3);
+}
+
+.tlm-sheet-steps {
+  display: grid;
+  gap: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tlm-step;
+}
+.tlm-sheet-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 20px;
+  counter-increment: tlm-step;
+}
+/* the steps hang on one line, like a route */
+.tlm-sheet-steps > li::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 19px;
+  width: 2px;
+  background: var(--line);
+}
+.tlm-sheet-steps > li:last-child {
+  padding-bottom: 0;
+}
+.tlm-sheet-steps > li:last-child::before {
+  display: none;
+}
+.tlm-sheet-glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.tlm-sheet-glyph::after {
+  content: counter(tlm-step);
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  background: var(--blue);
+  color: var(--on-accent);
+  font: 700 11px/1 var(--font-mono);
+}
+.tlm-sheet-steps h4 {
+  padding-top: 2px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+.tlm-sheet-body {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tlm-sheet-body ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: square;
+}
+.tlm-sheet-body li::marker {
+  color: var(--ink-3);
+}
+.tlm-sheet-body a {
+  color: var(--cyan-ink);
+}
+
+/* 05 · the data, one Cockpit tab at a time */
+.tlm-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tlm-seam);
+  margin-bottom: var(--tlm-seam);
+}
+.tlm-cat-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tlm-cat-tabs button small {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+.tlm-cat-tabs button:hover {
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.tlm-cat-tabs button.is-on {
+  border-bottom-color: var(--cyan);
+  background: var(--panel-hi);
+  color: var(--ink);
+}
+.tlm-cat-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 24px;
+  padding: 22px;
+  background: var(--panel);
+}
+.tlm-cat-panel header h3 {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tlm-cat-panel header p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.tlm-cat-count {
+  display: grid;
+  gap: 2px;
+  color: var(--ink-3) !important;
+  font-family: var(--font-mono);
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+}
+.tlm-cat-panel ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tlm-cat-panel li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tlm-cat-glyph,
+.tlm-not-glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: rgba(var(--blue-rgb), 0.12);
+  color: var(--blue-ink);
+}
+.tlm-cat-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.tlm-cat-text b,
+.tlm-not b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.tlm-cat-text small,
+.tlm-not small {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.tlm-key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* a heavy action: danger, red ground (rule 3) */
+.tlm-key--heavy {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--on-accent);
+}
+
+.tlm-not {
+  margin-top: 28px;
+}
+.tlm-not h3 {
+  font-size: 26px;
+  font-weight: 900;
+}
+.tlm-not > p {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+.tlm-not ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tlm-not li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tlm-not li > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+/* crossed out: never sent */
+.tlm-not-glyph {
+  position: relative;
+  background: var(--bg-2);
+  color: var(--ink-3);
+}
+.tlm-not-glyph::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 44px;
+  background: var(--ink-3);
+  transform: rotate(45deg);
+}
+
+/* 06 · the diagnosis, link after link */
+.tlm-chain {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tlm-check {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 22px;
+}
+.tlm-check::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  left: 21px;
+  width: 2px;
+  background: var(--line-2);
+}
+.tlm-check:last-child::before {
+  display: none;
+}
+.tlm-check-node {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line-2);
+  background: var(--panel);
+  color: var(--ink-2);
+}
+.tlm-check h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-top: 4px;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.tlm-check-no {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+}
+.tlm-only {
+  padding: 1px 6px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font: 600 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.tlm-check p {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tlm-led {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+}
+.tlm-led--ok {
+  background: var(--green);
+}
+.tlm-led--ko {
+  background: var(--red);
+}
+.tlm-tips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tlm-seam);
+  margin-top: 18px;
+  border: var(--tlm-seam) solid var(--line);
+  background: var(--line);
+}
+.tlm-tips > div {
+  display: flex;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--panel);
+}
+.tlm-tips svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--blue);
+}
+.tlm-tips p {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.tlm-tips b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+/* 07 · questions */
+.tlm-faqs {
+  border-top: 2px solid var(--line);
+}
+.tlm-faq {
+  border-bottom: 2px solid var(--line);
+}
+.tlm-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 2px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  list-style: none;
+  cursor: pointer;
+}
+.tlm-faq summary::-webkit-details-marker {
+  display: none;
+}
+.tlm-faq summary svg {
+  flex: none;
+  color: var(--ink-3);
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+.tlm-faq[open] summary svg {
+  transform: rotate(-90deg);
+}
+.tlm-faq summary:hover {
+  color: var(--cyan-ink);
+}
+.tlm-faq > div {
+  max-width: 760px;
+  padding: 0 2px 18px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.tlm-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 76px;
+  padding: 28px;
+  border-top: 4px solid var(--blue);
+  background: var(--panel);
+}
+.tlm-end h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 900;
+}
+.tlm-end p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.tlm-end .tlm-cta {
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------------------------------------------------ narrower -- */
+@media (max-width: 1180px) {
+  .tlm-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .tlm-toc {
+    position: static;
+  }
+  .tlm-toc summary {
+    margin-bottom: 8px;
+  }
+  .tlm-toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tlm-seam);
+    border: 0;
+  }
+  .tlm-toc a {
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    background: var(--panel);
+  }
+  .tlm-toc a:hover {
+    background: var(--panel-hi);
+  }
+}
+@media (max-width: 1000px) {
+  .tlm-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .tlm-spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tlm-flow {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+  .tlm-wire {
+    padding: 10px 0;
+  }
+  .tlm-wire-line {
+    width: 2px;
+    height: 26px;
+    margin: 0 auto;
+  }
+  .tlm-wire-line::after {
+    top: auto;
+    right: -5px;
+    bottom: -2px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top: 8px solid var(--ink-3);
+  }
+  .tlm-wire-back {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .tlm-facts,
+  .tlm-tips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tlm-cat-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .tlm-spec,
+  .tlm-cat-panel ul,
+  .tlm-not ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tlm-head-no {
+    padding-right: 12px;
+    font-size: 42px;
+  }
+  .tlm-cat-panel,
+  .tlm-end {
+    padding: 18px 16px;
+  }
+  .tlm-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .tlm-cat-tabs button {
+    flex: 1 1 auto;
+    padding: 0 10px;
+  }
+}
+
+/* the app's own screen beside the title (components/companion/cockpit.tsx) */
+.tlm-hero-screen .cmc-screen {
+  border: 1px solid var(--line-2);
+}

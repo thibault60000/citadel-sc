@@ -1,0 +1,199 @@
+[
+  {
+    "key": "rsi-discovery-month",
+    "name": "RSI Discovery Month",
+    "missionsEvent": "RSI Discovery Month",
+    "start": "2026-10-09",
+    "end": "2026-10-30",
+    "image": "https://example.com/mock/cdcjzi.webp",
+    "intro": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur. Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+    "tracks": [
+      {
+        "id": "transport",
+        "name": "Transport",
+        "cap": 8800,
+        "tiers": [
+          {
+            "points": 1880,
+            "rewards": [
+              {
+                "name": "Zeus Mk II - Keelback Paint",
+                "label": "Peinture Keelback · Zeus Mk II",
+                "kind": "paint",
+                "image": "https://example.com/mock/dnf1hh.webp"
+              },
+              {
+                "name": "BriskAir IC-20",
+                "label": "Refroidisseur BriskAir IC-20",
+                "kind": "cooler",
+                "image": "https://example.com/mock/ak6xvv.webp"
+              }
+            ]
+          },
+          {
+            "points": 4270,
+            "rewards": [
+              {
+                "name": "Zeus Mk II CL PHB Flight Blade",
+                "label": "Flight Blade PHB (maniabilité) · Zeus Mk II CL",
+                "kind": "blade",
+                "image": "https://example.com/mock/1u8vnw.png"
+              },
+              {
+                "name": "Zeus Mk II CL TSB Flight Blade",
+                "label": "Flight Blade TSB (vitesse) · Zeus Mk II CL",
+                "kind": "blade",
+                "image": "https://example.com/mock/ax67e7.png"
+              }
+            ]
+          }
+        ],
+        "contracts": [
+          {
+            "name": "Courier Run (Exp. E)",
+            "title": "RSI Disc. Month : Livraison par coursier (Débutant)",
+            "missionId": "ecf969e3-3fee-43b6-95c0-d440796121f3",
+            "group": "Coursier",
+            "contractor": "FTL Courier Service",
+            "required": 0,
+            "points": 430,
+            "split": false,
+            "uec": 47500,
+            "once": false,
+            "runs": 24
+          },
+          {
+            "name": "Package Recovery (Exp. E)",
+            "title": "RSI Disc. Month : Récupération de colis (Débutant)",
+            "missionId": "bb97936d-1955-42a6-9e87-f9a31fa1c258",
+            "group": "Coursier · combat spatial",
+            "contractor": "FTL Courier Service",
+            "required": 0,
+            "points": 350,
+            "split": false,
+            "uec": 45500,
+            "once": false,
+            "runs": 32
+          }
+        ]
+      },
+      {
+        "id": "defense",
+        "name": "Défense",
+        "cap": 8510,
+        "tiers": [
+          {
+            "points": 1800,
+            "rewards": [
+              {
+                "name": "Scorpius - Echo Paint",
+                "label": "Peinture Echo · Scorpius",
+                "kind": "paint",
+                "image": "https://example.com/mock/fjcwa6.webp"
+              },
+              {
+                "name": "Sovereign IP-20",
+                "label": "Générateur Sovereign IP-20",
+                "kind": "powerplant",
+                "image": "https://example.com/mock/8px8mu.webp"
+              }
+            ]
+          },
+          {
+            "points": 3700,
+            "rewards": [
+              {
+                "name": "Meteor PHB Flight Blade",
+                "label": "Flight Blade PHB (maniabilité) · Meteor",
+                "kind": "blade",
+                "image": "https://example.com/mock/buzuc.jpg"
+              },
+              {
+                "name": "Meteor TSB Flight Blade",
+                "label": "Flight Blade TSB (vitesse) · Meteor",
+                "kind": "blade",
+                "image": "https://example.com/mock/an7n6f.jpg"
+              }
+            ]
+          }
+        ],
+        "contracts": [
+          {
+            "name": "Eliminate Known Outlaw",
+            "title": "RSI Disc. Month : Éliminer un hors-la-loi connu",
+            "missionId": "f4ea9291-e218-4baa-9fb6-e9f7c2a3c06b",
+            "group": "Combat au sol",
+            "contractor": "Northrock Service Group",
+            "required": 0,
+            "points": 130,
+            "split": false,
+            "uec": 38710,
+            "once": false,
+            "runs": 80
+          },
+          {
+            "name": "Clear Hostiles from Site",
+            "title": "RSI Disc. Month : Nettoyer un site de ses ennemis",
+            "missionId": "3584e763-182b-4ba3-9de7-4d79ec5935e5",
+            "group": "Combat au sol",
+            "contractor": "Northrock Service Group",
+            "required": 110,
+            "points": 160,
+            "split": false,
+            "uec": 61300,
+            "once": false,
+            "runs": 61
+          }
+        ]
+      }
+    ],
+    "picks": [
+      {
+        "track": "transport",
+        "contract": "Relay Race",
+        "badge": "Pour démarrer",
+        "why": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices."
+      },
+      {
+        "track": "transport",
+        "contract": "Ling Small Haul",
+        "badge": "Petit cargo",
+        "why": "Les données factices gardent la forme des vraies données, pas leur contenu."
+      }
+    ],
+    "tips": [
+      "Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+      "Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "Patrouilles et ravitaillement rapportent peu de points pour le temps passé.",
+      "Un contrat absent n’est pas un bug : il se débloque avec les points de sa piste.",
+      "Texte d’exemple : ce passage remplace une description du jeu dans les données factices."
+    ],
+    "faq": [
+      {
+        "q": "Comment avoir le Constellation Mk V ?",
+        "a": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu."
+      },
+      {
+        "q": "Peut-on tout faire en solo ?",
+        "a": "Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur."
+      }
+    ],
+    "twitch": {
+      "start": "2026-10-14",
+      "end": "2026-10-27",
+      "reward": "Phoenix Insignia Display",
+      "about": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+      "hours": 4,
+      "steps": [
+        "Les données factices gardent la forme des vraies données, pas leur contenu.",
+        "Les données factices gardent la forme des vraies données, pas leur contenu.",
+        "Réclame la récompense dans l'inventaire Drops de Twitch : elle arrive sur ton compte SC."
+      ],
+      "note": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+      "url": "https://robertsspaceindustries.com/comm-link/transmission/21341-Twitch-Drops-RSI-Discovery-Month"
+    }
+  }
+]

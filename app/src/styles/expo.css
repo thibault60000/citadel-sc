@@ -1,0 +1,505 @@
+/* the page of a ship show (events/expo/[key]): the day by day schedule with the makers' posters, the ships, the patch */
+
+.expo-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.expo-day {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.expo-day.is-now {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px rgba(var(--green-rgb), 0.35);
+}
+.expo-day.is-past {
+  opacity: 0.62;
+}
+.expo-day--show,
+.expo-day--finale {
+  background: color-mix(in srgb, var(--amber) 8%, var(--panel));
+  border-color: rgba(var(--amber-rgb), 0.35);
+}
+.expo-day--finale {
+  grid-column: 1 / -1;
+}
+/* four makers in a day: twice as wide, their posters stay readable */
+@media (min-width: 900px) {
+  .expo-day:has(.expo-posters--4) {
+    grid-column: span 2;
+  }
+}
+.expo-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.expo-day-head b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--amber);
+}
+.expo-day-head span:not(.chip) {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.expo-day-head .chip {
+  margin-left: auto;
+}
+.expo-day-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.expo-day-note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* the posters of the day's makers, side by side */
+.expo-posters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 8px;
+}
+.expo-posters--1 {
+  --cols: 1;
+}
+.expo-posters--2 {
+  --cols: 2;
+}
+.expo-posters--3 {
+  --cols: 3;
+}
+.expo-posters--4 {
+  --cols: 4;
+}
+.expo-posters li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.expo-posters img,
+.expo-poster-none {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 2;
+  object-fit: cover;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+}
+/* one maker alone: the top of its poster, the ship, not the show's logo */
+.expo-posters--1 img {
+  aspect-ratio: 4 / 3;
+  object-position: top;
+}
+.expo-poster-none {
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+.expo-posters--1 .expo-poster-none {
+  aspect-ratio: 4 / 3;
+}
+.expo-maker {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.expo-figure {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-top: 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel-solid);
+}
+.expo-figure img,
+.expo-figure .placeholder-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.expo-sure {
+  font-size: 11px;
+  padding: 2px 8px;
+  vertical-align: 1px;
+}
+
+/* the ships, one card each */
+.expo-ships {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.expo-ship {
+  padding: 16px 18px;
+}
+.expo-ship--removed {
+  opacity: 0.75;
+}
+.expo-ship-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.expo-ship-head small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.expo-ship p {
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* the patch: its test builds, then what it changes by theme */
+.expo-builds {
+  margin-bottom: 14px;
+}
+.expo-patch {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.expo-patch-group {
+  padding: 16px 18px;
+  border-radius: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.expo-patch-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.expo-patch-group h3 svg {
+  color: var(--ink-3);
+}
+.expo-patch-group ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.expo-patch-group li + li {
+  margin-top: 6px;
+}
+
+/* the lore, as a timeline */
+.expo-lore {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid rgba(var(--amber-rgb), 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.expo-lore li {
+  position: relative;
+}
+.expo-lore li::before {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.expo-lore b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--amber);
+}
+.expo-lore p {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+
+.expo-sources {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+@media (max-width: 640px) {
+  .expo-day--finale {
+    grid-column: auto;
+  }
+  .expo-ships,
+  .expo-patch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the ships open for rental on a maker's day, folded under the posters */
+.expo-lineup {
+  font-size: 13px;
+}
+.expo-lineup summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.expo-lineup-maker {
+  margin: 10px 0 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.expo-lineup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.expo-lineup li {
+  padding: 2px 8px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+}
+
+/* the store, day by day: the day and its makers on the left, the price list on the right, read like a shop's board */
+.shop-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 18px;
+  font-size: 13.5px;
+}
+.shop-index > span {
+  color: var(--ink-3);
+}
+.shop-index a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+.shop-index a:hover,
+.shop-index a:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--amber);
+}
+.shop-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.shop-day {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  gap: 18px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+.shop-day:target {
+  background: color-mix(in srgb, var(--amber) 6%, transparent);
+}
+.shop-when-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.shop-when-col > b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--amber);
+}
+.shop-when-col > span:not(.chip) {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.shop-who {
+  margin: 6px 0 0;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.shop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.shop-group h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.shop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 720px;
+}
+.shop-deal {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 15px;
+}
+.shop-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.shop-name a {
+  color: inherit;
+}
+/* the tags, then a dotted leader to the price */
+.shop-tags {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.shop-tags::after {
+  content: '';
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--line-2);
+  transform: translateY(-4px);
+}
+.shop-tag {
+  padding: 0 6px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.shop-tag--wb {
+  border-color: rgba(var(--violet-rgb), 0.45);
+  color: var(--violet-ink-hi);
+}
+.shop-when {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.shop-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.shop-price s {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.shop-price b {
+  color: var(--ink);
+}
+.shop-range + .shop-range {
+  margin-top: 10px;
+}
+.shop-range-maker {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.shop-range ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shop-range li > a,
+.shop-range li:not(:has(a)) {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.shop-range li > a:hover,
+.shop-range li > a:focus-visible {
+  border-color: var(--line-2);
+}
+.shop-range li span {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.shop-notes {
+  list-style: none;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-2);
+  max-width: 720px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .shop-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .shop-when-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .shop-who {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .shop-deal {
+    flex-wrap: wrap;
+  }
+}

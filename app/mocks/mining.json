@@ -1,0 +1,123 @@
+{
+  "version": "4.10.3-live.13165946",
+  "ores": [
+    {
+      "slug": "quantainium-raw",
+      "name": "Quantainium (brut)",
+      "nameEn": "Quantainium (Raw)",
+      "rarity": "legendary",
+      "instability": 1000,
+      "resistance": 0.99,
+      "density": 23,
+      "signature": 2950,
+      "description": "Un minéral hautement instable utilisé dans la production du carburant quantum.",
+      "methods": ["ship"],
+      "spots": [
+        {
+          "location": "Calliope",
+          "system": "Stanton",
+          "type": "moon",
+          "method": "ship",
+          "chance": 0.0177,
+          "minPct": 5.5,
+          "maxPct": 74.2
+        },
+        {
+          "location": "microTech",
+          "system": "Stanton",
+          "type": "planet",
+          "method": "ship",
+          "chance": 0.02,
+          "minPct": 6.1,
+          "maxPct": 87.6
+        }
+      ],
+      "refineries": [
+        {
+          "name": "Levski",
+          "system": "Nyx",
+          "bonus": 5
+        },
+        {
+          "name": "Nyx Gateway (Stanton)",
+          "system": "Stanton",
+          "bonus": 3
+        }
+      ],
+      "tradeRaw": null,
+      "tradeRefined": "quantainium"
+    },
+    {
+      "slug": "ouratite-raw",
+      "name": "Ouratite (brut)",
+      "nameEn": "Ouratite (Raw)",
+      "rarity": "epic",
+      "instability": 550,
+      "resistance": 0.6,
+      "density": 1.1,
+      "signature": 3140,
+      "description": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+      "methods": ["ship"],
+      "spots": [
+        {
+          "location": "Yela Asteroid Belt",
+          "system": "Stanton",
+          "type": "belt",
+          "method": "ship",
+          "chance": 0.0886,
+          "minPct": 2.4,
+          "maxPct": 93.82
+        },
+        {
+          "location": "Arial",
+          "system": "Stanton",
+          "type": "moon",
+          "method": "ship",
+          "chance": 0.1,
+          "minPct": 2.86,
+          "maxPct": 82.2
+        }
+      ],
+      "refineries": [],
+      "tradeRaw": null,
+      "tradeRefined": "ouratite"
+    }
+  ],
+  "refineries": [
+    {
+      "name": "Nyx Gateway (Pyro)",
+      "system": "Pyro"
+    },
+    {
+      "name": "Pyro Gateway (Nyx)",
+      "system": "Nyx"
+    }
+  ],
+  "harvestables": [
+    {
+      "name": "Plant GoldenMedmon",
+      "locations": [
+        {
+          "location": "microTech",
+          "system": "Stanton",
+          "chance": 0.2234
+        },
+        {
+          "location": "Hurston",
+          "system": "Stanton",
+          "chance": 0.1798
+        }
+      ]
+    },
+    {
+      "name": "Plant HeartoftheWoods",
+      "locations": [
+        {
+          "location": "microTech",
+          "system": "Stanton",
+          "chance": 0.2182
+        }
+      ]
+    }
+  ]
+}

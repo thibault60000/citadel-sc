@@ -1,0 +1,302 @@
+/* the extended display on every other page (src/lib/wide.ts, the ship sheets and crafting in wide.css): each page
+   that carries <WidePage /> spreads out in its own way on a wide screen. Nothing here applies under 1600 px or with
+   « Standard » chosen in the footer (html[data-wide='off']), where the pages read as they always did.
+   --wide-top (wide.css) is where a column sticks, under the site header */
+
+/* a listing's two columns (<ListSplit>): no box of their own until the extended display spreads them */
+.lst,
+.lst-side,
+.lst-main {
+  display: contents;
+}
+
+@media (min-width: 1600px) {
+  /* ---------- listings: the search and every filter open in a column of their own, in view while the results
+     scroll beside them (five cards a row instead of four) ---------- */
+  html:not([data-wide='off']) .lst {
+    display: grid;
+    grid-template-columns: 284px minmax(0, 1fr);
+    gap: 0 32px;
+    align-items: start;
+  }
+  html:not([data-wide='off']) .lst-side {
+    display: block;
+    position: sticky;
+    top: var(--wide-top);
+    /* clear of the « bug » button in the bottom corner */
+    max-height: calc(100vh - var(--wide-top) - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border-radius: 0;
+  }
+  html:not([data-wide='off']) .lst-main {
+    display: block;
+    min-width: 0;
+  }
+  html:not([data-wide='off']) .lst-side .sf {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+  }
+  html:not([data-wide='off']) .lst-side .sf-panel > summary {
+    display: none;
+  }
+  /* open before the script opens it: no jump while the page loads */
+  html:not([data-wide='off']) .lst-side .sf-panel::details-content {
+    content-visibility: visible;
+  }
+  html:not([data-wide='off']) .lst-side .sf-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 16px;
+    animation: none;
+  }
+  html:not([data-wide='off']) .lst-main > :first-child {
+    margin-top: 0;
+  }
+  html:not([data-wide='off']) .lst-main .grid:not(.grid--wide) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  /* trade routes: the three settings of the loop stacked above the filters, each panel opening in place */
+  html:not([data-wide='off']) .lst-side .rs-setup {
+    grid-template-columns: minmax(0, 1fr);
+    box-shadow: none;
+  }
+  html:not([data-wide='off']) .lst-side .rs-field + .rs-field::before {
+    left: 14px;
+    right: 14px;
+    top: -4px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  html:not([data-wide='off']) .lst-side .rs-field summary {
+    height: auto;
+  }
+  html:not([data-wide='off']) .lst-side :is(.rs-pop, .rs-field:last-child .rs-pop) {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-top: 6px;
+    box-shadow: none;
+  }
+  /* where anchor positioning works, the panel pops out beside the column, over the results, instead of squeezing
+     into it (the ship and its crates need the room); it stays under the site header and clear of the bottom corner */
+  @supports (anchor-name: --a) {
+    html:not([data-wide='off']) .lst-side:has(.rs-field[open]) {
+      z-index: 30;
+    }
+    html:not([data-wide='off']) .lst-side .rs-field[open] {
+      anchor-name: --rs-field;
+    }
+    html:not([data-wide='off']) .lst-side :is(.rs-pop, .rs-field:last-child .rs-pop) {
+      position: fixed;
+      position-anchor: --rs-field;
+      /* level with its field, raised as needed so 700 px fit above the bottom margin */
+      top: clamp(var(--wide-top), anchor(top), calc(100vh - 764px));
+      left: calc(anchor(right) + 14px);
+      width: 820px;
+      max-height: min(700px, calc(100vh - var(--wide-top) - 64px));
+      margin: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-top: 2px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+  }
+}
+
+/* ---------- home: the event of the moment and what comes next side by side, its contracts under both; the cards
+   of Wikelo and the fleet in rows of six. A fourth event and the four last ships only show there ---------- */
+.home-top {
+  display: contents;
+}
+@media (max-width: 1599.98px) {
+  .home-next .timeline > :nth-child(n + 4),
+  .home-fleet > :nth-child(n + 9) {
+    display: none;
+  }
+}
+html[data-wide='off'] :is(.home-next .timeline > :nth-child(n + 4), .home-fleet > :nth-child(n + 9)) {
+  display: none;
+}
+@media (min-width: 1600px) {
+  html:not([data-wide='off']) .home-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: 0 28px;
+  }
+  html:not([data-wide='off']) .home-top > .hero {
+    grid-area: 1 / 1;
+  }
+  html:not([data-wide='off']) .home-top > .home-next {
+    grid-area: 1 / 2;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  html:not([data-wide='off']) .home-top > .home-live {
+    grid-column: 1 / -1;
+  }
+  /* no event to put forward: the calendar keeps its row */
+  html:not([data-wide='off']) .home-top:not(:has(> .hero)) > .home-next {
+    grid-column: 1 / -1;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .timeline {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 10px;
+  }
+  /* always in view at the top of the page: skipped (globals.css), each card would hold its 320px placeholder and
+     the equal rows would stretch the column and the hero until a scroll lays them out */
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .timeline > .card {
+    content-visibility: visible;
+  }
+  /* each event a line: its picture on the left, the date and the name beside it */
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next :is(a.event-card, .event-card--open > summary) {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card .card-media {
+    flex: none;
+    width: 34%;
+    aspect-ratio: auto;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card .card-media img {
+    position: absolute;
+    inset: 0;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card .card-media::after {
+    background: linear-gradient(270deg, rgba(var(--surface-rgb), 0.95), transparent 60%);
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card .card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 44px 12px 16px;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card :is(.event-date > div, .card-sub) {
+    margin-top: 0;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card :is(.mission-text, .badge-corner) {
+    display: none;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card .card-title {
+    font-size: 19px;
+  }
+  html:not([data-wide='off']) .home-top:has(> .hero) .home-next .event-card .card-foot {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+  }
+  html:not([data-wide='off']) .home-live .grid--wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- every page that spreads out: lines of text keep a readable length, and the head of a sheet (its
+   picture, then its name and figures) gives the picture a little less of the width ---------- */
+@media (min-width: 1600px) {
+  :where(html:not([data-wide='off']) .page > .wrap:has([data-wide-page])) p {
+    max-width: 96ch;
+  }
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .detail {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* ---------- a guide (and a contested zone): the steps at a readable width, what to bring, earn and know in two
+   balanced columns beside them, half as tall so they stay in view ---------- */
+@media (min-width: 1600px) {
+  html:not([data-wide='off']) .guide-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+    gap: 28px;
+  }
+  html:not([data-wide='off']) .guide-side {
+    display: block;
+    columns: 2;
+    column-gap: 14px;
+    top: var(--wide-top);
+  }
+  html:not([data-wide='off']) .guide-side > * {
+    break-inside: avoid;
+    margin: 0 0 14px;
+  }
+}
+
+/* the tracks of an event: one under the other until the extended display sets them side by side */
+.ig-tracks {
+  display: contents;
+}
+
+/* ---------- an event (its expo or past page): the words and key figures on the left, the big picture beside them
+   instead of a band as tall as the screen under them ---------- */
+@media (min-width: 1600px) {
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .ig-head:has(> .past-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-auto-rows: min-content;
+    column-gap: 40px;
+  }
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .ig-head:has(> .past-hero) > :not(.past-hero) {
+    grid-column: 1;
+  }
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .ig-head > .past-hero {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    align-self: stretch;
+    min-height: 380px;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .ig-head:has(> .past-hero) .ig-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* its tracks side by side, to compare them tier by tier */
+  html:not([data-wide='off']) .ig-tracks:has(> .ig-track + .ig-track) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 40px;
+  }
+  html:not([data-wide='off']) .ig-tracks:has(> .ig-track + .ig-track) > .ig-track {
+    margin-top: 0;
+  }
+}
+
+/* ---------- the search page: its groups of results three by three ---------- */
+@media (min-width: 1600px) {
+  html:not([data-wide='off']) .page > .wrap:has([data-wide-page]) .sr-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- the promotions of the store: a group is only as wide as its cards, so the short ones (a ship, a CCU)
+   stand side by side instead of each taking a row of their own ---------- */
+@media (min-width: 1600px) {
+  html:not([data-wide='off']) .pb {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 26px 16px;
+    align-items: start;
+  }
+  html:not([data-wide='off']) .pb-bar {
+    grid-column: 1 / -1;
+  }
+  html:not([data-wide='off']) .pb-group {
+    grid-column: span var(--n, 5);
+    min-width: 0;
+  }
+  html:not([data-wide='off']) .pb-grid {
+    grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  }
+}

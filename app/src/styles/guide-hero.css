@@ -1,0 +1,383 @@
+/* the illustrated opening of the guides (components/guide-hero.tsx), and the pictures of their cards */
+
+.gh {
+  --gh: var(--cyan);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 28px;
+  padding: 26px 28px;
+  margin: 0 0 24px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--gh) 30%, transparent);
+  background: color-mix(in srgb, var(--gh) 7%, var(--bg-2));
+  overflow: hidden;
+}
+
+.gh--armor {
+  --gh: var(--cyan);
+}
+.gh--emissions {
+  --gh: var(--violet);
+}
+.gh--pledges {
+  --gh: var(--amber);
+}
+
+.gh h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.05;
+  margin: 6px 0 12px;
+}
+
+.gh-intro {
+  margin: 0;
+  font-size: 16.5px;
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+
+.gh-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gh-points li {
+  --pt: var(--gh);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 0;
+  font-size: 13px;
+  border: 1px solid color-mix(in srgb, var(--pt) 38%, transparent);
+  background: color-mix(in srgb, var(--pt) 9%, transparent);
+}
+
+.gh-points .gh-pt--violet {
+  --pt: var(--violet);
+}
+.gh-points .gh-pt--amber {
+  --pt: var(--amber);
+}
+.gh-points .gh-pt--green {
+  --pt: var(--green);
+}
+.gh-points .gh-pt--red {
+  --pt: var(--red);
+}
+
+.gh-points b {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pt);
+}
+
+.gh-points span {
+  color: var(--ink-2);
+}
+
+.gh-art {
+  width: 100%;
+  max-height: 230px;
+}
+
+@media (max-width: 760px) {
+  .gh {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+  }
+  .gh-art {
+    order: -1;
+    max-height: 150px;
+  }
+}
+
+/* armor: a bolt that bounces, one that is stopped, one that goes through */
+.gh-a-shield {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.gh-a-shield--2 {
+  stroke-width: 1.5;
+  opacity: 0.4;
+}
+.gh-a-hull {
+  fill: rgba(var(--line-rgb), 0.25);
+  stroke: var(--ink-3);
+}
+.gh-a-armor {
+  fill: rgba(var(--amber-rgb), 0.28);
+  stroke: var(--amber);
+}
+.gh-a-core {
+  fill: var(--green);
+}
+.gh-a-bolt path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 22 200;
+  animation: gh-shot 3.2s linear infinite;
+}
+.gh-a-bolt circle {
+  fill: var(--red);
+}
+.gh-a-bolt--bounce path {
+  stroke: var(--amber);
+  animation-delay: 0.9s;
+}
+.gh-a-bolt--pass path {
+  stroke: var(--green);
+  stroke-dasharray: 18 300;
+  animation-delay: 1.8s;
+}
+.gh-a-x {
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+@keyframes gh-shot {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+/* emissions: the three signatures spreading around a radar */
+.gh-e-ring {
+  fill: none;
+  stroke: rgba(var(--line-rgb), 0.28);
+}
+.gh-e-sweep {
+  fill: rgba(var(--violet-rgb), 0.22);
+  transform-origin: 0 0;
+  animation: gh-spin 5s linear infinite;
+}
+.gh-e-me {
+  fill: var(--ink);
+}
+.gh-e-wave {
+  fill: none;
+  stroke-width: 2;
+  transform-origin: 0 0;
+  animation: gh-wave 3.6s ease-out infinite;
+}
+.gh-e-wave--em {
+  stroke: var(--violet);
+}
+.gh-e-wave--ir {
+  stroke: var(--amber);
+  animation-delay: 1.2s;
+}
+.gh-e-wave--cs {
+  stroke: var(--blue);
+  animation-delay: 2.4s;
+}
+.gh-e-blip circle {
+  fill: var(--red);
+  animation: gh-blink 2.4s ease-in-out infinite;
+}
+.gh-e-blip--2 circle {
+  animation-delay: 1.2s;
+}
+.gh-e-t {
+  font: 700 14px var(--font-display);
+}
+.gh-e-t--em {
+  fill: var(--violet);
+}
+.gh-e-t--ir {
+  fill: var(--amber);
+}
+.gh-e-t--cs {
+  fill: var(--blue);
+}
+
+@keyframes gh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gh-wave {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+@keyframes gh-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* pledges: a ship at one price turning into another, the gap paid */
+.gh-p-card {
+  fill: url(#gh-p-card);
+  stroke: rgba(var(--violet-rgb), 0.5);
+}
+.gh-p-card--b {
+  stroke: var(--amber);
+}
+.gh-p-ship {
+  fill: rgba(var(--line-rgb), 0.45);
+  stroke: var(--ink-2);
+}
+.gh-p-price {
+  fill: var(--ink-2);
+  font: 700 16px var(--font-display);
+}
+.gh-p-price--b {
+  fill: var(--amber);
+}
+.gh-p-arrow path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gh-p-diff {
+  fill: var(--green);
+  font: 700 13px var(--font-display);
+}
+.gh-p-tag {
+  fill: var(--amber);
+}
+.gh-p-tagtext {
+  fill: #12110e;
+  font: 700 10px var(--font-display);
+}
+
+@keyframes gh-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-art *,
+  .gh-art {
+    animation: none !important;
+  }
+}
+
+/* the picture of a guide card */
+.guide-card-pic--art {
+  display: block;
+  padding: 10px 14px;
+  background: rgba(var(--wash-rgb), 0.03);
+}
+.guide-card-pic--art .gh-art {
+  height: 100%;
+}
+
+/* Hangar motion (design/HANGAR.md): the guide's drawings play their gesture once, then hold still — no floating, no
+   endless sweep */
+.gh-art * {
+  animation-iteration-count: 1 !important;
+}
+.gh-p-b {
+  animation: none;
+}
+
+/* alpha 5.0: Nyx I, its biomes and a station in orbit */
+.gh--alpha5 {
+  --gh: var(--green);
+}
+.gh-n-sea {
+  fill: rgba(var(--blue-rgb), 0.35);
+}
+.gh-n-land {
+  stroke: none;
+  opacity: 0.85;
+}
+.gh-n-land--forest {
+  fill: rgba(var(--green-rgb), 0.55);
+}
+.gh-n-land--desert {
+  fill: rgba(var(--amber-rgb), 0.5);
+}
+.gh-n-land--ice {
+  fill: var(--ink-2);
+  opacity: 0.55;
+}
+.gh-n-land--marsh {
+  fill: rgba(var(--violet-rgb), 0.4);
+}
+.gh-n-rim {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+.gh-n-tower {
+  fill: var(--ink-3);
+}
+.gh-n-beacon {
+  fill: var(--red);
+  animation: gh-n-blink 1.6s ease-in-out infinite;
+}
+.gh-n-orbit {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-dasharray: 3 5;
+}
+.gh-n-sat circle {
+  fill: var(--amber);
+}
+.gh-n-sat {
+  transform-origin: 190px 104px;
+  animation: gh-n-orbit 9s linear infinite;
+}
+.gh-n-v {
+  font:
+    800 38px 'Big Shoulders Display',
+    sans-serif;
+  fill: var(--green);
+}
+.gh-n-sub {
+  font:
+    600 12px 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.2em;
+  fill: var(--ink-3);
+}
+@keyframes gh-n-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes gh-n-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-n-sat,
+  .gh-n-beacon {
+    animation: none;
+  }
+}

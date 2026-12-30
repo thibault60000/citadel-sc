@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-12-06T14:05:13.835Z",
+  "eur": {
+    "rate": 1.0467,
+    "date": "2026-12-04"
+  },
+  "ships": [
+    {
+      "name": "Arrow",
+      "std": 75,
+      "wb": null
+    },
+    {
+      "name": "Avenger Titan",
+      "std": 60,
+      "wb": null
+    }
+  ]
+}

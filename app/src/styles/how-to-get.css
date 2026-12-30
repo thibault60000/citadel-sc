@@ -1,0 +1,337 @@
+/* the styles of components/how-to-get.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* ----------------------------------------------------- how to get an ore -- */
+
+.htg {
+  --lvl: var(--green);
+}
+
+.htg--moyen {
+  --lvl: var(--cyan);
+}
+
+.htg--difficile {
+  --lvl: var(--amber);
+}
+
+.htg--extreme {
+  --lvl: var(--red);
+}
+
+.htg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  border-left: 4px solid var(--lvl);
+  background: color-mix(in srgb, var(--lvl) 6%, var(--panel));
+}
+
+.htg-head h2 {
+  margin: 2px 0 6px;
+}
+
+.htg-level {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: color-mix(in srgb, var(--lvl) var(--hue-keep), var(--hue-base));
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.htg-level-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.htg-level-bars i {
+  width: 10px;
+  border-radius: 0;
+  background: var(--line-2);
+}
+
+.htg-steps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.htg-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 26px;
+}
+
+.htg-step::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(var(--line-2), transparent);
+}
+
+.htg-step:last-child::before {
+  display: none;
+}
+
+.htg-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  border: 2px solid var(--ink-3);
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.htg-step-body h3 {
+  margin: 8px 0 8px;
+  font-size: 21px;
+}
+
+.htg-verdict--amber {
+  color: var(--amber-ink-hi);
+  background: rgba(var(--amber-rgb), 0.14);
+}
+
+.htg-verdict--red {
+  color: var(--red-ink-hi);
+  background: rgba(var(--red-rgb), 0.12);
+}
+
+.htg-setups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.htg-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.htg-setup-hint {
+  margin: -4px 0 0;
+  font-size: 13px;
+}
+
+.htg-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.htg-parts li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.htg-part-kind {
+  grid-row: span 2;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.htg-meter {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.htg-meter-label {
+  grid-row: span 2;
+  color: var(--ink-3);
+}
+
+.htg-meter-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 0;
+  background: var(--panel-hi);
+  overflow: hidden;
+}
+
+.htg-meter-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+}
+
+.htg-meter-from {
+  background: rgba(var(--red-rgb), 0.35);
+}
+
+.htg-meter-to {
+  background: var(--green);
+}
+
+.htg-meter-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.htg-meter-val b {
+  color: var(--ink);
+}
+
+.htg-setup-foot {
+  margin: auto 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.htg-setup-foot b {
+  color: var(--amber-ink);
+  font-family: var(--font-mono);
+}
+
+.htg-spots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.htg-spot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+a.htg-spot:hover {
+  border-color: var(--cyan);
+}
+
+.htg-spot b {
+  font-size: 15px;
+}
+
+.htg-chance {
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+.htg-warns {
+  display: grid;
+  gap: 8px;
+}
+
+.htg-warn {
+  --t: var(--cyan);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--t) 35%, transparent);
+  background: color-mix(in srgb, var(--t) 8%, transparent);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.htg-warn svg {
+  flex: none;
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--t) var(--hue-keep), var(--hue-base));
+}
+
+.htg-warn b {
+  color: var(--ink);
+}
+
+.htg-warn--red {
+  --t: var(--red);
+}
+
+.htg-warn--amber {
+  --t: var(--amber);
+}
+
+@media (max-width: 640px) {
+  .htg-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .htg-step {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .htg-num {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .htg-step::before {
+    left: 16px;
+    top: 34px;
+  }
+}
+
+.htg-no {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.htg-no a {
+  color: var(--ink);
+}
+/* the ore's way into the mining calculator */
+.htg-calc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}

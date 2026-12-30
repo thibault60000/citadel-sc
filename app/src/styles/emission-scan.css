@@ -1,0 +1,146 @@
+/* the styles of components/emission-scan.tsx, loaded with it: only the pages that show it pay for them (moved out of globals.css) */
+
+/* scan walkthrough */
+.emi-scan {
+  padding: 18px;
+}
+
+.emi-scan-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.emi-scan-steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px 4px 6px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+
+.emi-scan-steps button span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: var(--panel-hi);
+  font-size: 12px;
+}
+
+.emi-scan-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.emi-scope {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.emi-scan-text h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.emi-scan-text ul {
+  margin: 10px 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+}
+
+.emi-scan-text li + li {
+  margin-top: 6px;
+}
+
+.emi-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.emi-keys kbd {
+  font-size: 12.5px;
+  padding: 3px 9px;
+}
+
+.emi-scan-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* quiz */
+.emi-quiz-score {
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+
+.emi-quiz-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.emi-quiz-item {
+  padding: 16px;
+}
+
+.emi-quiz-options {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.emi-quiz-option {
+  text-align: left;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 0;
+  border: 1px solid var(--line-2);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--ink);
+  font: 14px var(--font-body);
+  cursor: pointer;
+}
+
+.emi-quiz-option:hover:not(:disabled) {
+  border-color: rgba(var(--cyan-rgb), 0.5);
+}
+
+.emi-quiz-why {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .emi-scan-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .emi-scope {
+    margin: 0 auto;
+    display: block;
+    max-width: 240px;
+  }
+}

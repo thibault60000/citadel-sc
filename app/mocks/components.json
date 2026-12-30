@@ -1,0 +1,101 @@
+{
+  "components": [
+    {
+      "slug": "bracer-cooler-1",
+      "name": "Bracer",
+      "type": "cooler",
+      "size": 1,
+      "grade": "C",
+      "class": "military",
+      "maker": "Aegis Dynamics",
+      "uuid": "4ec3037b-4b6f-4837-b00d-cd9b4836a82a",
+      "image": "https://example.com/mock/3ypias.png",
+      "stats": {
+        "em": 1430,
+        "ir": 7030,
+        "health": 190,
+        "coolant": 34
+      },
+      "shops": []
+    },
+    {
+      "slug": "thermax-cooler-1",
+      "name": "Thermax",
+      "type": "cooler",
+      "size": 1,
+      "grade": "C",
+      "class": "industrial",
+      "maker": "Juno Starwerk",
+      "uuid": "bba050c3-1348-45a8-91c6-73e4ecf5082f",
+      "image": "https://example.com/mock/en9i1f.png",
+      "stats": {
+        "em": 1400,
+        "ir": 6290,
+        "health": 170,
+        "coolant": 32
+      },
+      "shops": [
+        {
+          "place": "CRU-L4 Shallow Fields Station",
+          "shop": "Platinum Bay - CRU-L4",
+          "system": "Stanton",
+          "planet": "Crusader",
+          "moon": null,
+          "price": 21720,
+          "seen": 1602183960
+        },
+        {
+          "place": "CRU-L1 Ambitious Dream Station",
+          "shop": "Platinum Bay - CRU-L1",
+          "system": "Stanton",
+          "planet": "Crusader",
+          "moon": null,
+          "price": 20640,
+          "seen": 1533617320
+        }
+      ]
+    }
+  ],
+  "mounts": {
+    "8197c45b-eaf4-4836-a8f0-837d1875cd9c": [
+      {
+        "place": "Green Imperial Housing Exchange",
+        "shop": "Dumper's Depot - GrimHEX",
+        "system": "Stanton",
+        "planet": "Crusader",
+        "moon": "Yela",
+        "price": 2300,
+        "seen": 1847560840
+      },
+      {
+        "place": "Pyro Gateway (Stanton)",
+        "shop": "Ship Weapons - Pyro Gateway (Stanton)",
+        "system": "Stanton",
+        "planet": null,
+        "moon": null,
+        "price": 2070,
+        "seen": 1865181190
+      }
+    ],
+    "ea49d194-0c0b-43e1-82fb-d72f35c1af05": [
+      {
+        "place": "Green Imperial Housing Exchange",
+        "shop": "Dumper's Depot - GrimHEX",
+        "system": "Stanton",
+        "planet": "Crusader",
+        "moon": "Yela",
+        "price": 5500,
+        "seen": 1536147990
+      },
+      {
+        "place": "Pyro Gateway (Stanton)",
+        "shop": "Ship Weapons - Pyro Gateway (Stanton)",
+        "system": "Stanton",
+        "planet": null,
+        "moon": null,
+        "price": 7040,
+        "seen": 1811171760
+      }
+    ]
+  }
+}

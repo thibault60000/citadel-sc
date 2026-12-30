@@ -1,0 +1,61 @@
+{
+  "version": "4.10.2-live.12881860",
+  "factions": [
+    {
+      "id": "d27efa13-7f10-4b3e-87aa-43759d9301da",
+      "slug": "arccorp",
+      "name": "ArcCorp",
+      "type": "Lawful",
+      "lawful": true,
+      "headquarters": "Area01, ArcCorp",
+      "founded": "2687",
+      "leadership": "Bert Astacio, CEO",
+      "focus": "Ship Components",
+      "area": "Stanton III",
+      "description": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+      "scope": "FactionReputation",
+      "ceiling": 101900,
+      "standings": [
+        {
+          "key": "FactionRep_Negative",
+          "name": "Hostile",
+          "min": -1
+        },
+        {
+          "key": "FactionRep_Neutral_Rank0",
+          "name": "Neutral",
+          "min": 0
+        }
+      ],
+      "image": "https://example.com/mock/7hjpwg.svg"
+    },
+    {
+      "id": "cd2b32d1-0362-41fb-8cfd-d29781daf789",
+      "slug": "citizens-for-prosperity",
+      "name": "Citizens For Prosperity",
+      "type": "Lawful",
+      "lawful": true,
+      "headquarters": "Lorville, Hurston",
+      "founded": "2950",
+      "leadership": "Madge \"Dash\" Harford",
+      "focus": "Security, Community Service",
+      "area": "Unclaimed Systems",
+      "description": "Les données factices gardent la forme des vraies données, pas leur contenu. Un paragraphe de démonstration, pour voir la mise en page avec un texte de cette longueur.",
+      "scope": "FactionReputation",
+      "ceiling": 101910,
+      "standings": [
+        {
+          "key": "FactionRep_Negative",
+          "name": "Hostile",
+          "min": -1
+        },
+        {
+          "key": "FactionRep_Neutral_Rank0",
+          "name": "Neutral",
+          "min": 0
+        }
+      ],
+      "image": "https://example.com/mock/2mw1kk.png"
+    }
+  ]
+}

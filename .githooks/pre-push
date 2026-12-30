@@ -1,0 +1,27 @@
+#!/bin/sh
+# Full check (types, lint, format, dead code, tests) before code leaves the machine.
+[ -n "$CI" ] && exit 0
+root=$(git rev-parse --show-toplevel) || exit 1
+zero=0000000000000000000000000000000000000000
+code='^(app/(src|scripts|tests)/|tools/|app/(package|tsconfig)[^/]*\.json$|app/(eslint\.config\.mjs|knip\.json)$|\.prettierrc\.json$)'
+
+touched=
+while read -r _ local_sha _ remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    base=$(git merge-base origin/main "$local_sha" 2>/dev/null) || base=
+  else
+    base=$remote_sha
+  fi
+  if [ -z "$base" ] || git diff --name-only "$base" "$local_sha" | grep -qE "$code"; then touched=1; fi
+done
+[ -z "$touched" ] && exit 0
+
+if [ ! -x "$root/app/node_modules/.bin/tsc" ]; then
+  echo "pre-push: run npm install in app/ first" >&2
+  exit 1
+fi
+cd "$root/app" && npm run -s check || {
+  echo "pre-push: npm run check failed, nothing was pushed" >&2
+  exit 1
+}

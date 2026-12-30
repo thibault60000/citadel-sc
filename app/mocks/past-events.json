@@ -1,0 +1,104 @@
+[
+  {
+    "key": "orison-relief-support",
+    "name": "Orison Relief Support",
+    "start": "2026-09-16",
+    "end": "2026-10-07",
+    "patch": "4.10.1",
+    "image": "https://example.com/mock/39wghs.webp",
+    "intro": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description. Texte d’exemple : ce passage remplace une description du jeu dans les données factices.",
+    "how": "Ce texte est inventé : il tient la place d’une note, d’un guide ou d’une description.",
+    "unit": "points",
+    "tracks": [
+      {
+        "id": "total",
+        "name": "Total de l’événement",
+        "tone": "cyan",
+        "note": "Récompenses attribuées au compte dès le palier atteint.",
+        "tiers": [
+          {
+            "at": 11170,
+            "label": null,
+            "rewards": [
+              {
+                "name": "S-38 \"SecondWind\" Pistol",
+                "label": "Pistolet S-38 « SecondWind »",
+                "kind": "weapon",
+                "image": "https://example.com/mock/4vl5tk.webp"
+              }
+            ]
+          },
+          {
+            "at": 17040,
+            "label": null,
+            "rewards": [
+              {
+                "name": "FBL-8a SecondWind Light Armor",
+                "label": "Armure légère FBL-8a SecondWind",
+                "kind": "armor",
+                "image": "https://example.com/mock/cw7e1z.png"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "return-of-xenothreat",
+    "name": "Return of Xenothreat",
+    "start": "2026-07-02",
+    "end": "2026-07-15",
+    "patch": "4.8.3",
+    "image": "https://example.com/mock/dx0bm9.webp",
+    "intro": "Texte d’exemple : ce passage remplace une description du jeu dans les données factices. Les données factices gardent la forme des vraies données, pas leur contenu.",
+    "how": "La progression de l’événement, de 15 % à 100 %",
+    "unit": "percent",
+    "tracks": [
+      {
+        "id": "plans",
+        "name": "Plans de fabrication",
+        "tone": "red",
+        "note": "Camouflage Purgatory quand il existe · non liés au compte.",
+        "tiers": [
+          {
+            "at": 15,
+            "label": null,
+            "rewards": [
+              {
+                "name": "Chiron armor blueprints",
+                "label": "Plans · armure Chiron",
+                "kind": "blueprint",
+                "image": "https://example.com/mock/1uphrb.webp"
+              },
+              {
+                "name": "BR-2 Shotgun blueprint",
+                "label": "Plan · fusil à pompe BR-2",
+                "kind": "blueprint",
+                "image": "https://example.com/mock/2ockkd.webp"
+              }
+            ]
+          },
+          {
+            "at": 25,
+            "label": null,
+            "rewards": [
+              {
+                "name": "Testudo armor blueprints",
+                "label": "Plans · armure Testudo",
+                "kind": "blueprint",
+                "image": "https://example.com/mock/4u7e83.webp"
+              },
+              {
+                "name": "S71 Rifle blueprint",
+                "label": "Plan · fusil S71",
+                "kind": "blueprint",
+                "image": "https://example.com/mock/8sqjqv.webp"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

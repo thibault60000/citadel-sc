@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    // scripts run by hand (npx tsx, node) besides those of package.json
+    "scripts/*.{ts,cjs}",
+    "tests/**/*.test.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.{ts,cjs,mjs}", "tests/**/*.ts"],
+  "ignoreDependencies": [
+    // installed globally where scripts/qa.ts runs
+    "playwright",
+    // postcss.config.mjs needs no direct postcss: next and @tailwindcss/postcss bring their own
+    "postcss"
+  ]
+}

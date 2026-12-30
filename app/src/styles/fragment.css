@@ -1,0 +1,326 @@
+/* « Fragment » (components/fragment/): Citadle's frame (citadle.css: the bar, the field, the dialog) around a close-up,
+   in the Hangar look (design/HANGAR.md): square corners, the cut corner on the picture, the steps as a gauge in ink */
+.frg-mark {
+  flex: none;
+  color: var(--ink);
+}
+.frg-other {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.frg-other svg {
+  transform: rotate(-90deg);
+}
+.frg-other:hover {
+  color: var(--cyan-ink);
+}
+
+/* the two modes: the ship of the day (on the board) or the FPS gear (for fun) */
+.frg-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 720px);
+  margin: 0 auto;
+  border: 2px solid var(--line-2);
+}
+.frg-modes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.frg-modes button + button {
+  border-left: 2px solid var(--line-2);
+}
+.frg-modes button span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.15;
+}
+.frg-modes b {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.frg-modes button:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+.frg-modes button[aria-selected='true'] {
+  background: var(--panel-hi);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 var(--cyan);
+}
+.frg-hero h1 {
+  font-size: clamp(26px, 3.6vw, 40px);
+}
+
+/* the close-up: a 16:10 frame, a viewfinder's corners over it, the steps under it */
+.frg-view {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+.frg-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-2);
+  clip-path: var(--cut, none);
+}
+.frg-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.6s ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.frg-view.is-over .frg-frame img {
+  object-fit: contain;
+}
+.frg-frame img.is-in {
+  opacity: 1;
+  transform: none;
+}
+.frg-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-align: center;
+}
+.frg-corners,
+.frg-corners::before,
+.frg-corners::after {
+  position: absolute;
+  pointer-events: none;
+}
+.frg-corners {
+  inset: 14px;
+  border: 0;
+  background:
+    linear-gradient(var(--ink), var(--ink)) top left / 22px 3px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) top left / 3px 22px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom right / 22px 3px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom right / 3px 22px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom left / 22px 3px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom left / 3px 22px no-repeat;
+  opacity: 0.75;
+  mix-blend-mode: difference;
+}
+.frg-view.is-over .frg-corners {
+  display: none;
+}
+.frg-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 0;
+}
+.frg-steps-label {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.frg-steps-bar {
+  display: flex;
+  gap: 3px;
+}
+.frg-steps-bar i {
+  width: 22px;
+  height: 8px;
+  background: var(--line-2);
+}
+.frg-steps-bar i.is-on {
+  background: var(--ink);
+}
+.frg-done {
+  border-left-width: 6px;
+}
+
+/* the wrong guesses, the last on top: what each one shares with the answer */
+.frg-rows {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.frg-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 6px 6px;
+  border-left: 4px solid var(--miss);
+  background: var(--panel);
+}
+.frg-row.is-fresh {
+  animation: ctd-in 0.35s ease-out;
+}
+.frg-row.is-won {
+  border-left-color: var(--hit);
+  background: color-mix(in srgb, var(--hit) 14%, var(--panel));
+}
+.frg-row-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+.frg-row-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green-ink, var(--green));
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.frg-clues {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.frg-clue {
+  --tone: var(--miss);
+  display: grid;
+  min-width: 82px;
+  max-width: 150px;
+  padding: 4px 8px;
+  border: 2px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 22%, transparent);
+  line-height: 1.15;
+}
+.frg-clue--hit {
+  --tone: var(--hit);
+}
+.frg-clue--near {
+  --tone: var(--near);
+}
+.frg-clue small {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.frg-clue span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.frg-clue span svg {
+  flex: none;
+}
+
+/* the result to share: one square per step */
+.frg-squares {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.frg-squares li {
+  width: 26px;
+  height: 26px;
+  background: var(--line-2);
+}
+.frg-squares li.is-miss {
+  background: var(--miss);
+}
+.frg-squares li.is-hit {
+  background: var(--hit);
+}
+.frg-squares li.frg-squares-more {
+  width: auto;
+  background: none;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 26px;
+}
+.frg-card-gear img {
+  object-fit: contain !important;
+}
+
+@media (max-width: 760px) {
+  .frg-other {
+    display: none;
+  }
+  .frg-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .frg-row .ctd-thumb {
+    width: 56px;
+  }
+  .frg-clues,
+  .frg-row-ok {
+    grid-column: 1 / -1;
+  }
+  /* two a line, so a maker or a role keeps its whole name */
+  .frg-clue {
+    flex: 1 1 calc(50% - 2px);
+    min-width: 0;
+    max-width: none;
+  }
+  .frg-steps-bar i {
+    width: 14px;
+  }
+}
+
+/* the tries and the way to give up, over the guesses: as wide as them */
+.frg-play .ctd-status {
+  justify-content: space-between;
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
