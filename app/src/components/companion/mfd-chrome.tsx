@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Icon } from '@/components/icon'
 import { DownloadLink } from '@/components/companion-client'
+import { RepoLink } from '@/components/repo-link'
 import { useLang, useT } from '@/i18n/client'
 import { DEFAULT_LANG, LANGS, LANG_INFO, type Lang } from '@/i18n/config'
 import type { Os } from '@/lib/desktop/setup'
@@ -83,6 +84,8 @@ export function MfdHeader({ version, downloadHref, os }: { version: string | nul
               {t('Installer')}
             </a>
           )}
+
+          <RepoLink repo="app" label={t('Le code de l’app sur GitHub')} className="mfd-repo" />
         </div>
       </div>
     </header>

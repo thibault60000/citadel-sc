@@ -159,6 +159,18 @@
 .mfd-site-link:hover {
   color: var(--ink);
 }
+.mfd-repo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: var(--ink-2);
+}
+.mfd-repo:hover {
+  color: var(--cyan);
+}
 .mfd-hd-dl {
   display: inline-flex;
   align-items: center;

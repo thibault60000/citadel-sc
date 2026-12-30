@@ -1,3 +1,4 @@
+import { REPOS } from '@/components/repo-link'
 import { msg } from '@/i18n/runtime'
 
 // newest first; keep each line short and about what a player sees, one block per release
@@ -20,6 +21,24 @@ interface Release {
 export const KIND_LABEL: Record<ChangeKind, string> = { new: msg('Nouveau'), better: msg('Amélioré'), fix: msg('Corrigé') }
 
 export const CHANGELOG: Release[] = [
+  {
+    id: '2026-12-30-mfd-open-source',
+    date: '2026-12-30',
+    title: msg('Citadel passe en open source'),
+    changes: [
+      [
+        'new',
+        msg('L’app Citadel MFD est open source, sous licence MIT : son code est sur GitHub, tu peux le lire, le modifier et construire ta propre version.'),
+        { href: REPOS.app, label: msg('Le code de l’app') },
+      ],
+      [
+        'new',
+        msg('Le code du site est public lui aussi : tu peux le lire et le lancer chez toi, avec des données d’exemple.'),
+        { href: REPOS.site, label: msg('Le code du site') },
+      ],
+      ['better', msg('Un seul nom partout : La Citadelle devient Citadel. Ton compte, ta flotte et tes réglages ne changent pas.')],
+    ],
+  },
   {
     id: '2026-12-30-tableau-de-bord',
     date: '2026-12-30',

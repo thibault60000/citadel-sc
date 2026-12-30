@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { Icon } from './icon'
 import { HeaderHere, HeaderHereFallback } from './nav'
 import { SearchPalette, SearchTrigger } from './search-palette'
+import { RepoLink } from './repo-link'
 import { ServerBanner } from './server-status'
 import { LangSwitch } from './lang-switch'
 import { currentLang, t } from '@/i18n/runtime'
@@ -26,6 +27,7 @@ export function SiteHeader() {
           <SearchTrigger />
           <LangSwitch />
           <WhatsNewButton id={LATEST.id} label={t('Nouveautés')} />
+          <RepoLink repo="site" label={t('Le code du site sur GitHub')} />
           <SearchPalette />
         </div>
       </header>

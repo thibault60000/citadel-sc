@@ -203,3 +203,29 @@
   box-shadow: 0 0 0 3px var(--bg);
   animation: none;
 }
+/* the GitHub mark (components/repo-link.tsx), a plate like the button next to it */
+.repo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line-2);
+  color: var(--ink-2);
+}
+.repo-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+@media (max-width: 900px) {
+  .repo-btn {
+    width: 38px;
+  }
+}
+/* on a phone the name stays left, the buttons go to the right edge */
+@media (max-width: 860px) {
+  .hdr .brand {
+    margin-right: auto;
+  }
+}
