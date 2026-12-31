@@ -22,6 +22,17 @@ export const KIND_LABEL: Record<ChangeKind, string> = { new: msg('Nouveau'), bet
 
 export const CHANGELOG: Release[] = [
   {
+    id: '2026-12-31-accueil',
+    date: '2026-12-31',
+    title: msg('Accueil et bandeau du haut refaits'),
+    changes: [
+      ['better', msg('La recherche prend toute la place en haut de chaque page, sur ordinateur comme sur téléphone.')],
+      ['better', msg('Citadle, Fragment et Écho sont réunis sous un seul bouton, « Jeux du jour ».')],
+      ['better', msg('L’accueil va droit au but : l’événement du moment et l’app Citadel MFD côte à côte, puis les prochains événements.')],
+      ['better', msg('Le bouton « Bug ou avis ? » ne flotte plus sur la page : il est en bas du menu de gauche, et dans « À moi » sur téléphone.')],
+    ],
+  },
+  {
     id: '2026-12-30-mfd-open-source',
     date: '2026-12-30',
     title: msg('Citadel passe en open source'),

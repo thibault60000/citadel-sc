@@ -93,7 +93,7 @@ const grab = () => {
     },
     launcher: async (p) => {
       await p.evaluate(() => document.querySelector('.gt')?.remove())
-      await p.click('.home-apps-all')
+      await p.click('.rail-tab')
     },
     langmenu: async (p) => {
       await p.evaluate(() => document.querySelector('.gt')?.remove())

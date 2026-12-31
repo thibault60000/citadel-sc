@@ -121,7 +121,7 @@ export const STEPS: Step[] = [
       { href: '/map', label: 'Carte', icon: 'i-orbit' },
       { href: '/minerals', label: 'Minage', icon: 'i-pick' },
     ],
-    target: '.hdr-inner > .hdr-search, .mdock-search',
+    target: '.hdr-search',
     tag: 'La recherche',
     Scene: Search,
   },

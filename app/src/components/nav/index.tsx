@@ -6,7 +6,7 @@ import { readList, RECENT, writeList } from './pins'
 import { SideNav } from './side-nav'
 import { useHere, useKind } from './use-here'
 
-export { HeaderHere, HeaderHereFallback, PhoneHere, PhoneHereFallback } from './here'
+export { PhoneHere, PhoneHereFallback } from './here'
 
 // the site's navigation (design/HANGAR.md §5): on a computer a rail of categories and the panel of their pages, on a
 // phone the bar at the bottom and its menu. The stylesheet (styles/side-nav.css) shows one or the other

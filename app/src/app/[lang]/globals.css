@@ -345,9 +345,6 @@ p {
   color: var(--cyan-ink);
 }
 @media (max-width: 860px) {
-  .hdr-inner > .hdr-search {
-    display: none;
-  }
   body {
     padding-bottom: calc(66px + env(safe-area-inset-bottom));
   }
@@ -364,29 +361,7 @@ p {
   body .fabs {
     bottom: calc(80px + env(safe-area-inset-bottom));
   }
-  /* the search lives in the bar at the bottom */
-  .hdr-inner .hdr-search-mini {
-    display: none;
-  }
 }
-.hdr-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 8px 0 13px;
-  border-radius: 0;
-  font: inherit;
-  font-size: 14px;
-  cursor: text;
-  transition:
-    border-color 0.2s,
-    background 0.2s;
-}
-.hdr-search span {
-  flex: 1;
-  text-align: left;
-}
-.hdr-search kbd,
 .sp kbd {
   white-space: nowrap;
   padding: 2px 7px;
@@ -398,23 +373,6 @@ p {
   font-size: 11px;
   color: var(--ink-2);
 }
-.hdr-search-mini {
-  display: none;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 0;
-  color: var(--ink);
-  cursor: pointer;
-}
-@media (max-width: 860px) {
-  .hdr-search-mini {
-    display: grid;
-    order: 1;
-    margin-left: auto;
-  }
-}
-
 /* ==========================================================================
    building blocks
    ========================================================================== */
@@ -4631,24 +4589,6 @@ a.bp-card:hover {
   color: var(--ink);
   cursor: pointer;
 }
-/* between the phone bar and a wide screen the header is full: the install button keeps its icon only */
-@media (min-width: 861px) and (max-width: 1000px) {
-  .hdr-inner {
-    gap: 14px;
-  }
-  /* the shortcut hint has no room left in the narrow search pill */
-  .hdr-search kbd {
-    display: none;
-  }
-  .hdr-search {
-    width: 160px;
-  }
-}
-@media (max-width: 860px) {
-  .hdr-inner {
-    gap: 8px;
-  }
-}
 /* the header is full below this width: the tour stays in the footer, the menu and the search */
 .ftr-fan {
   display: flex;
@@ -8849,41 +8789,10 @@ a.spot--item:hover span {
    bug report (pill, panel, element inspector)
    ========================================================================== */
 /* bottom left: the comparator and the cart sit bottom right, the header and the back links stay clear */
-.bug-pill {
-  position: fixed;
-  left: calc(var(--nav-w, 0px) + 16px);
-  bottom: 20px;
-  z-index: 70;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 13px 0 11px;
-  border-radius: 0;
-  border: 1px solid rgba(var(--red-rgb), 0.35);
-  background: rgba(var(--surface-rgb), 0.86);
-  color: var(--ink-2);
-  font: 600 13px/1 var(--font-body);
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition:
-    border-color 0.15s,
-    color 0.15s,
-    background 0.15s;
-}
-.bug-pill svg {
-  color: var(--red-ink);
-}
-.bug-pill:hover,
-.bug-pill.is-open {
-  color: var(--ink);
-  border-color: rgba(var(--red-rgb), 0.7);
-  background: rgba(40, 20, 26, 0.9);
-}
 .bug-panel {
   position: fixed;
   left: calc(var(--nav-w, 0px) + 16px);
-  bottom: 64px;
+  bottom: 16px;
   z-index: 71;
   width: min(380px, calc(100vw - 32px));
   max-height: calc(100vh - 140px);
@@ -10847,14 +10756,10 @@ body:has(.lay-root.is-editing) :is(.fab-slot, .bug-pill) {
 .hdr {
   border-bottom: 2px solid var(--line);
 }
-.hdr-inner {
-  height: 68px;
-}
 .brand {
   font-size: 24px;
   font-weight: 800;
 }
-.hdr-search kbd,
 .sp kbd {
   padding: 1px 6px;
   border: 1px solid var(--line-2);
@@ -10863,22 +10768,6 @@ body:has(.lay-root.is-editing) :is(.fab-slot, .bug-pill) {
   color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: 11px;
-}
-/* a narrow header: the page you are on is already underlined in the favourites bar */
-.hdr-search {
-  width: 300px;
-  height: 44px;
-  border: 2px solid var(--line-2);
-  background: var(--bg);
-  color: var(--ink-2);
-}
-.hdr-search:hover {
-  border-color: var(--ink-2);
-  background: var(--bg);
-}
-.hdr-search-mini {
-  border: 2px solid var(--line-2);
-  background: none;
 }
 /* an empty comparator or cart: the icon alone, quiet in the corner; its label comes back once it holds something */
 .fab.is-empty .fab-text {
@@ -11039,14 +10928,6 @@ a.card:hover .ship-stats div {
     font-size: clamp(40px, 12vw, 56px);
   }
 }
-.hdr .lsw-btn {
-  height: 44px;
-  border: 2px solid var(--line-2);
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
 /* Hangar 404 (design/HANGAR.md): no console box nor scan lines, the radar in the scanner blue of the ship pages, the
    « 404 » solid in ink, one red tag for the lost signal (rule 3: danger is a red fill) */
 .nf-hero {

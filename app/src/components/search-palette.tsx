@@ -46,15 +46,11 @@ export function SearchTrigger() {
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), [])
   const open = () => window.dispatchEvent(new CustomEvent('open-search'))
   return (
-    <>
-      <button type="button" className="hdr-search" onClick={open} onPointerEnter={() => void load()} onFocus={() => void load()} aria-label={t('Rechercher')}>
-        <Icon name="i-search" size={16} />
-        <span>{t('Rechercher…')}</span>
-        <kbd>{mac ? '⌘' : 'Ctrl'} K</kbd>
-      </button>
-      <button type="button" className="hdr-search-mini" onClick={open} aria-label={t('Rechercher')}>
-        <Icon name="i-search" size={20} />
-      </button>
-    </>
+    <button type="button" className="hdr-search" onClick={open} onPointerEnter={() => void load()} onFocus={() => void load()} aria-label={t('Rechercher')}>
+      <Icon name="i-search" size={21} />
+      <span>{t('Un vaisseau, une arme, un contrat…')}</span>
+      <kbd>{mac ? '⌘' : 'Ctrl'} K</kbd>
+      <b>{t('Chercher')}</b>
+    </button>
   )
 }

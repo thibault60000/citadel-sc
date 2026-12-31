@@ -12,7 +12,7 @@ Reference mockups: the design canvas, pages « Hangar v2 », « Vraies données 
 1. **Yellow is what you touch.** The main button (one per area), links, the selection, keyboard focus, and the logo.
    Never as decoration: no yellow titles or icons.
 2. **Color tells the category.** Nine categories (`app/src/lib/apps.ts`), one color each (tokens below). An element takes
-   the color of the category it leads to (rail, panel, home block, favorite, group of results, phone menu), **always with
+   the color of the category it leads to (rail, panel, favorite, group of results, phone menu), **always with
    its icon and name**: nobody remembers nine colors on their own. A ship's career is a neutral label with a pictogram,
    not a color.
 3. **A label tells the state.** Warning = yellow outline, danger = red fill, uncertain = dotted (a price to check in game
@@ -83,12 +83,12 @@ in ink. The icons keep at least 3:1 on the plates, in dark and light.
 
 ## 5. Navigation
 
-- **Desktop**: a 104 px rail (« À moi », the nine categories, then App, « Aide », « Compte ») and a 264 px panel with the
+- **Desktop**: a 104 px rail (« À moi », the nine categories, then App, « Aide », « Compte », « Bug, avis ») and a 264 px panel with the
   pages of the chosen category, their sub-pages and a filter over all pages. The panel is docked from 1440 px wide and
   can be folded (button or M key, the choice is remembered). Picking a page folds it, the rail reopens it. Below 1440 px
   it opens over the page. Between 1600 and 1880 px, the extended page width waits until the panel is folded
-  (`app/src/lib/wide.ts`). The header keeps the current page, the daily games, the search (Ctrl K), the language and
-  « Nouveautés » (what's new).
+  (`app/src/lib/wide.ts`). The header holds the search (Ctrl K), which takes the room, the daily games
+  under one button, then « Nouveautés » (what's new), the language and GitHub at the right end.
 - **« À moi »** (my things): dashboard, fleet, cart, Wikelo inventory, blueprints, favorites (in the order you choose),
   recent pages.
 - **Phone** (up to 860 px): a bottom bar with **« Accueil » · « Menu » · « Chercher » · « À moi »** (home, menu, search, my

@@ -8,6 +8,7 @@ import { DOCK_MEDIA, onDock, PHONE_MEDIA, readDock, writeDock } from '@/lib/nav-
 import { applyWide, TIGHT_MEDIA } from '@/lib/wide'
 import { siteName } from '@/i18n/config'
 import { useHref, useLang, useT } from '@/i18n/client'
+import { openBugReport, UI } from '../bug-ui'
 import { Icon, type IconName } from '../icon'
 import { AccountPic, useAccount } from './account'
 import { Mine } from './mine'
@@ -168,6 +169,12 @@ export function SideNav({ path, current }: { path: string; current: PlacedApp | 
               <span className="rail-name">{t('Compte')}</span>
             </Link>
           ) : null}
+          <button type="button" className="rail-tab is-foot rail-bug" onClick={openBugReport} title={t('Signaler un bug ou donner un avis')} {...{ [UI]: '' }}>
+            <span className="rail-ico">
+              <Icon name="i-alert" size={17} />
+            </span>
+            <span className="rail-name">{t('Bug, avis')}</span>
+          </button>
         </div>
       </nav>
 

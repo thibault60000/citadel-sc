@@ -1,7 +1,6 @@
 import Link from '@/components/link'
-import { Suspense } from 'react'
 import { Icon } from './icon'
-import { HeaderHere, HeaderHereFallback } from './nav'
+import { GamesMenu } from './game-links'
 import { SearchPalette, SearchTrigger } from './search-palette'
 import { RepoLink } from './repo-link'
 import { ServerBanner } from './server-status'
@@ -10,6 +9,7 @@ import { currentLang, t } from '@/i18n/runtime'
 import { LATEST } from '@/lib/changelog'
 import { WhatsNewBanner, WhatsNewButton } from './whats-new'
 import { siteName } from '@/i18n/config'
+import '@/styles/site-header.css'
 
 export function SiteHeader() {
   return (
@@ -21,13 +21,13 @@ export function SiteHeader() {
             <Icon name="i-logo" size={28} className="brand-mark" />
             {siteName(currentLang())}
           </Link>
-          <Suspense fallback={<HeaderHereFallback />}>
-            <HeaderHere />
-          </Suspense>
           <SearchTrigger />
-          <LangSwitch />
-          <WhatsNewButton id={LATEST.id} label={t('Nouveautés')} />
-          <RepoLink repo="site" label={t('Le code du site sur GitHub')} />
+          <GamesMenu />
+          <div className="hdr-end">
+            <WhatsNewButton id={LATEST.id} label={t('Nouveautés')} />
+            <LangSwitch />
+            <RepoLink repo="site" label={t('Le code du site sur GitHub')} />
+          </div>
           <SearchPalette />
         </div>
       </header>

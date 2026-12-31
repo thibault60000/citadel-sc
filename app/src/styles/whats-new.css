@@ -1,30 +1,10 @@
 /* the « what's new » button, banner and marks (components/whats-new.tsx) */
 /* read already (lib/release-seen.ts): gone before the first paint */
-[data-wn-read] :is(.wn-banner, .wn-label, .wn-dot) {
+[data-wn-read] :is(.wn-banner, .wn-dot) {
   display: none;
 }
 .wn-btn {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 12px;
-  border-radius: 0;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-/* read: the icon alone (the title shows the name on hover) */
-.wn-btn:not(.wn-btn--new),
-[data-wn-read] .wn-btn {
-  padding: 0;
-  justify-content: center;
-}
-.wn-btn:hover {
-  color: var(--ink);
-  border-color: var(--line-2);
-}
-:where(html:not([data-wn-read])) .wn-btn--new {
-  color: var(--ink);
 }
 .wn-dot {
   position: absolute;
@@ -47,16 +27,6 @@
 @media (prefers-reduced-motion: reduce) {
   .wn-dot {
     animation: none;
-  }
-}
-@media (max-width: 900px) {
-  .wn-label {
-    display: none;
-  }
-  .wn-btn {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
   }
 }
 .wn-banner-in {
@@ -178,23 +148,7 @@
     letter-spacing: 0;
   }
 }
-/* the header button: a 2px plate like its neighbours, a square yellow mark while something is unread */
-.wn-btn {
-  height: 44px;
-  border: 2px solid var(--line-2);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.wn-btn:not(.wn-btn--new),
-[data-wn-read] .wn-btn {
-  width: 44px;
-}
-:where(html:not([data-wn-read])) .wn-btn--new {
-  border-color: var(--cyan);
-  background: none;
-}
+/* on the header button, a square yellow mark while something is unread */
 .wn-dot {
   top: -4px;
   right: -4px;
@@ -202,30 +156,4 @@
   background: var(--cyan);
   box-shadow: 0 0 0 3px var(--bg);
   animation: none;
-}
-/* the GitHub mark (components/repo-link.tsx), a plate like the button next to it */
-.repo-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--line-2);
-  color: var(--ink-2);
-}
-.repo-btn:hover {
-  color: var(--ink);
-  border-color: var(--ink-3);
-}
-@media (max-width: 900px) {
-  .repo-btn {
-    width: 38px;
-  }
-}
-/* on a phone the name stays left, the buttons go to the right edge */
-@media (max-width: 860px) {
-  .hdr .brand {
-    margin-right: auto;
-  }
 }

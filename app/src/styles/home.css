@@ -1,0 +1,179 @@
+/* the top of the home page: the event of the moment and the desktop app side by side, at the same height
+   (design/HANGAR.md) */
+.home-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-duo > :only-child {
+  grid-column: 1 / -1;
+}
+.home-duo .hero {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  min-height: 580px;
+  background: var(--bg-2);
+}
+.home-duo .hero-bg {
+  inset: 0 0 auto;
+  width: auto;
+  height: 66%;
+  margin: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* the text on the plate, which rises over the foot of the picture */
+.home-duo .hero-body {
+  max-width: none;
+  margin: 0;
+  padding: 110px 28px 30px;
+  background: linear-gradient(0deg, var(--bg-2) calc(100% - 100px), transparent);
+}
+.home-duo .hero h1 {
+  margin: 8px 0 14px;
+  font-size: clamp(50px, 5vw, 84px);
+  overflow-wrap: break-word;
+}
+.home-duo .countdown {
+  margin-top: 18px;
+}
+.home-duo .hero-actions {
+  margin-top: 20px;
+}
+
+/* the app keeps its own blue in both themes, with the corners of its widgets */
+.hmfd {
+  --mfd: #4cc4ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px 24px 30px;
+  border: 1px solid #1c4f73;
+  background: #04101b;
+  color: #eaf6ff;
+}
+.hmfd::before,
+.hmfd::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--mfd);
+  pointer-events: none;
+}
+.hmfd::before {
+  top: -2px;
+  left: -2px;
+  border-width: 3px 0 0 3px;
+}
+.hmfd::after {
+  right: -2px;
+  bottom: -2px;
+  border-width: 0 3px 3px 0;
+}
+.hmfd img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hmfd .eyebrow {
+  color: #7fd2ff;
+}
+.hmfd h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(50px, 4.6vw, 76px);
+  font-weight: 900;
+  line-height: 0.9;
+}
+.hmfd h2 em {
+  color: var(--mfd);
+  font-style: normal;
+}
+.hmfd-text > p:not(.eyebrow) {
+  max-width: 520px;
+  color: #b9d7ec;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.hmfd-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.hmfd .btn {
+  background: var(--mfd);
+  border-color: var(--mfd);
+  color: #03101c;
+}
+.hmfd .btn:hover {
+  background: #8adbff;
+  border-color: #8adbff;
+}
+.hmfd .btn--ghost {
+  background: none;
+  border: 2px solid #2f6e9a;
+  color: #d3ecff;
+}
+.hmfd .btn--ghost:hover {
+  background: #0a2338;
+  border-color: var(--mfd);
+  color: #fff;
+}
+.hmfd a:focus-visible {
+  outline-color: var(--mfd);
+}
+
+/* what comes next in one row: three cards, four on a wide screen */
+@media (min-width: 1100px) {
+  .home-next .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-wikelo .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) and (max-width: 1599.98px) {
+  .home-next .timeline > :nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (min-width: 1600px) {
+  .home-next .timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+  .home-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-duo .hero {
+    display: flex;
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .home-duo .hero-bg {
+    position: absolute;
+  }
+}
+@media (max-width: 640px) {
+  .home-duo {
+    gap: 16px;
+  }
+  .home-duo .hero {
+    min-height: 520px;
+  }
+  .home-duo .hero-body {
+    padding: 100px 18px 20px;
+  }
+  .hmfd {
+    padding: 16px 16px 22px;
+  }
+  .home-duo :is(.hero-actions, .hmfd-ctas) .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

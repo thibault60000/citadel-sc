@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 import Link from '@/components/link'
 import { appsOf } from '@/lib/apps'
 import { useT } from '@/i18n/client'
-import { HeaderGames } from '../game-links'
 import { Icon } from '../icon'
 import { openPages } from './open'
 import { toneVar } from './page-row'
@@ -12,26 +11,6 @@ import { useHere, useKind } from './use-here'
 
 // useSearchParams bails a static page out of server rendering up to its Suspense: each piece has a fallback drawn
 // from the path alone, so nothing moves at hydration
-
-// in the header of a computer: the category in its colour, the page, then the games of the day when there is room
-export const HeaderHere = () => <HereLine kind={useKind()} />
-export const HeaderHereFallback = () => <HereLine kind={null} />
-
-function HereLine({ kind }: { kind: string | null }) {
-  const t = useT()
-  const { current } = useHere(kind)
-  return (
-    <div className="dk">
-      {current ? (
-        <button type="button" className="dk-here" style={toneVar(current.sector.tone)} onClick={() => openPages(current.sector.id)}>
-          <small>{t(current.sector.label)}</small>
-          <b>{t(current.label)}</b>
-        </button>
-      ) : null}
-      <HeaderGames />
-    </div>
-  )
-}
 
 // at the top of a page on a phone: its category, back to it in the menu, and the other pages of the category
 export const PhoneHere = () => <PhoneTabs kind={useKind()} />

@@ -1,0 +1,128 @@
+/* the header (components/site-header.tsx, design/HANGAR.md §5): the search takes the room, then the daily games, and at
+   the right end the news, the language and the code. Every button has the same height */
+.hdr-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+}
+.hdr-end {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+.hdr-end :is(.lsw-btn, .wn-btn, .repo-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 52px;
+  border: 2px solid var(--line-2);
+  background: none;
+  color: var(--ink);
+}
+.hdr-end .lsw-btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.hdr-end :is(.lsw-btn, .wn-btn, .repo-btn):hover {
+  border-color: var(--ink-3);
+}
+/* it looks like a field and opens the palette */
+.hdr-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 6px 0 16px;
+  border: 2px solid var(--cyan);
+  background: var(--panel-hi);
+  color: var(--cyan-ink);
+  font: 500 17px/1 var(--font-body);
+  text-align: left;
+  cursor: text;
+}
+.hdr-search svg {
+  flex: none;
+}
+.hdr-search span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hdr-search:hover span {
+  color: var(--ink);
+}
+.hdr-search kbd {
+  color: var(--ink-2);
+  font: 12px/1 var(--font-mono);
+  white-space: nowrap;
+}
+.hdr-search b {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0 18px;
+  background: var(--cyan);
+  color: var(--on-accent);
+  font: 800 17px/1 var(--font-display);
+  text-transform: uppercase;
+}
+@media (min-width: 861px) {
+  .hdr .brand {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .hdr-search :is(kbd, b) {
+    display: none;
+  }
+}
+/* a phone: the name and the buttons, then the search on its own line, the only one that stays while scrolling */
+@media (max-width: 860px) {
+  .hdr {
+    top: -60px;
+  }
+  .hdr-inner {
+    flex-wrap: wrap;
+    gap: 8px 6px;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+  .hdr .brand {
+    margin-right: auto;
+    gap: 7px;
+    height: 44px;
+  }
+  .hdr-end {
+    gap: 6px;
+  }
+  .hdr-end :is(.lsw-btn, .wn-btn, .repo-btn) {
+    width: 44px;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+  }
+  .hdr-end .lsw-btn b {
+    display: none;
+  }
+  .hdr-search {
+    order: 1;
+    flex: 1 0 100%;
+    height: 50px;
+    padding-left: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .hdr .brand {
+    font-size: 21px;
+    letter-spacing: 0.02em;
+  }
+}

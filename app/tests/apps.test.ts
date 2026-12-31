@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
-import { APPS, appOf, appsOf, DEFAULT_PINS, SECTORS } from '../src/lib/apps'
+import { APPS, appOf, DEFAULT_PINS } from '../src/lib/apps'
 
 // pages reached another way: the header, the footer, « À moi », a button of their parent page, or kept private
 const ELSEWHERE = [
@@ -39,13 +39,9 @@ describe('navigation catalogue', () => {
     assert.deepEqual(lost, [], `not in lib/apps.ts, nobody can find them: ${lost.join(', ')}`)
   })
 
-  it('places each page once, and the home picks and default favourites exist', () => {
+  it('places each page once, and the default favourites exist', () => {
     const hrefs = APPS.map((a) => a.href)
     assert.equal(new Set(hrefs).size, hrefs.length)
-    for (const s of SECTORS) {
-      const own = appsOf(s).map((a) => a.href)
-      for (const h of s.home) assert.ok(own.includes(h), `${h} is not in ${s.id}`)
-    }
     for (const h of DEFAULT_PINS) assert.ok(hrefs.includes(h), h)
   })
 

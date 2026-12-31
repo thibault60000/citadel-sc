@@ -1,56 +1,87 @@
 /* the daily games in the navigation (components/game-links.tsx), Hangar (design/HANGAR.md) */
 
-/* the header: what is left between the page's name and the search; the games sit at its right end */
+/* the header: one button with the three marks, its menu under it */
 .hg {
   position: relative;
-  flex: 1 1 0;
-  align-self: stretch;
-  min-width: 0;
-  overflow: hidden;
+  flex: none;
 }
-.hg-ruler,
-.hg-games {
-  position: absolute;
-  top: 0;
-  bottom: 0;
+.hg-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-.hg-ruler {
-  left: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.hg-games {
-  right: 0;
-}
-.hg-game {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 11px 0 8px;
+  gap: 11px;
+  height: 52px;
+  padding: 0 16px;
   border: 2px solid var(--line-2);
+  background: none;
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-decoration: none;
+  font: 800 18px/1 var(--font-display);
   text-transform: uppercase;
-  transition: border-color 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.hg-game:hover,
-.hg-game:focus-visible {
-  border-color: var(--cyan);
+.hg-btn:hover,
+.hg-btn.is-open {
+  border-color: var(--ink-3);
+}
+.hg-chev {
+  transition: transform 0.15s;
+}
+.hg-btn.is-open .hg-chev {
+  transform: rotate(180deg);
+}
+.hg-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  width: min(340px, calc(100vw - 32px));
+  border: 2px solid var(--line-2);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+.hg-menu a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
   color: var(--ink);
 }
-.hg-games.is-marks .hg-game {
-  justify-content: center;
-  width: 36px;
-  padding: 0;
+.hg-menu a + a {
+  border-top: 1px solid var(--line);
+}
+.hg-menu a:is(:hover, :focus-visible) {
+  background: var(--panel-hi);
+}
+.hg-menu b {
+  display: block;
+  font: 800 21px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.hg-menu small {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+@media (max-width: 1180px) {
+  .hg-label {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .hg {
+    position: static;
+  }
+  .hg-btn {
+    gap: 4px;
+    height: 44px;
+    padding: 0 7px;
+  }
+  .hg-chev {
+    display: none;
+  }
+  .hg-menu {
+    top: 60px;
+    right: 16px;
+  }
 }
 .hg-mark {
   position: relative;

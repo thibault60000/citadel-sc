@@ -35,8 +35,7 @@ export function WhatsNewButton({ id, label }: { id: string; label: string }) {
   const unseen = useUnseen(id)
   return (
     <Link href="/changelog" className={`wn-btn${unseen ? ' wn-btn--new' : ''}`} aria-label={unseen ? `${label} (new)` : label} title={label}>
-      <Icon name="i-news" size={16} />
-      {unseen ? <span className="wn-label">{label}</span> : null}
+      <Icon name="i-news" size={20} />
       {unseen ? <span className="wn-dot" aria-hidden="true" /> : null}
     </Link>
   )

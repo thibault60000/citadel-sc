@@ -223,9 +223,6 @@
 }
 
 /* floating buttons and the bug button: light pills */
-:root[data-theme='light'] .bug-pill:is(:hover, .is-open) {
-  background: color-mix(in srgb, var(--red) 10%, #fff);
-}
 :root[data-theme='light'] .card-cmp .cmp-toggle.is-in {
   background: color-mix(in srgb, var(--violet) 14%, #fff);
 }

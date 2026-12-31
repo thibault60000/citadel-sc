@@ -44,7 +44,7 @@
   border: 0;
   border-top: 4px solid var(--tone);
 }
-/* the plate of a category on the home page (home-apps.css): its colour on top, its icon on a tile, a tall title */
+/* the plate of a category on the home page: its colour on top, its icon on a tile, a tall title */
 .dash-head {
   display: flex;
   flex: none;

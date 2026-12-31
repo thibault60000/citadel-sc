@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { SECTORS, type PlacedApp } from '@/lib/apps'
 import { PHONE_MEDIA } from '@/lib/nav-dock'
 import { useT } from '@/i18n/client'
+import { openBugReport } from '../bug-ui'
 import { DrawerGames } from '../game-links'
 import { Icon, type IconName } from '../icon'
 import { LangSwitch } from '../lang-switch'
@@ -157,6 +158,17 @@ function Sheet({ view, sel, onPick, here, onClose }: { view: View; sel: string; 
             >
               <Icon name="i-help" size={20} />
               <span>{t('Guide du site')}</span>
+              <Icon name="i-chevron" size={14} />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose()
+                openBugReport()
+              }}
+            >
+              <Icon name="i-alert" size={20} />
+              <span>{t('Bug ou avis ?')}</span>
               <Icon name="i-chevron" size={14} />
             </button>
             <div className="pm-lang">

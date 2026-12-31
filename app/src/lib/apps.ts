@@ -24,9 +24,6 @@ export interface Sector {
   icon: IconName
   // always shown with the icon and the name: nine colours are too many to tell apart alone (design/HANGAR.md, rule 2)
   tone: Tone
-  // `home` lists the apps the home page puts forward (components/home-apps.tsx)
-  pitch: string
-  home: string[]
   groups: Group[]
 }
 
@@ -36,8 +33,6 @@ export const SECTORS: Sector[] = [
     label: msg('Missions'),
     icon: 'i-target',
     tone: 'green',
-    pitch: msg('Choisir quoi faire ce soir et ne rien rater'),
-    home: ['/play', '/events', '/contracts'],
     groups: [
       {
         label: msg('Préparer'),
@@ -75,8 +70,6 @@ export const SECTORS: Sector[] = [
     label: msg('Carte'),
     icon: 'i-orbit',
     tone: 'sand',
-    pitch: msg('Savoir où aller et comment y entrer'),
-    home: ['/map', '/map/nyx-i/biomes', '/contested-zones'],
     groups: [
       {
         label: msg('Tout l’univers'),
@@ -100,8 +93,6 @@ export const SECTORS: Sector[] = [
     label: msg('Vaisseaux'),
     icon: 'i-ship',
     tone: 'blue',
-    pitch: msg('Choisir, équiper et suivre tes vaisseaux'),
-    home: ['/ships', '/compare', '/fleet'],
     groups: [
       {
         label: msg('Choisir'),
@@ -137,8 +128,6 @@ export const SECTORS: Sector[] = [
     label: msg('Équipement'),
     icon: 'i-helmet',
     tone: 'violet',
-    pitch: msg('Trouver, comparer et fabriquer ton matériel'),
-    home: ['/gear', '/weapons', '/crafting'],
     groups: [
       {
         label: msg('Porter'),
@@ -158,8 +147,6 @@ export const SECTORS: Sector[] = [
     label: msg('Minage'),
     icon: 'i-pick',
     tone: 'teal',
-    pitch: msg('Miner, raffiner et récupérer des épaves'),
-    home: ['/minerals', '/mining/calculator', '/mining/gear'],
     groups: [
       {
         label: msg('Minage'),
@@ -180,8 +167,6 @@ export const SECTORS: Sector[] = [
     label: msg('Commerce'),
     icon: 'i-coins',
     tone: 'amber',
-    pitch: msg('Gagner des aUEC et savoir où acheter'),
-    home: ['/routes', '/trade', '/cart'],
     groups: [
       {
         label: msg('Transporter et vendre'),
@@ -203,8 +188,6 @@ export const SECTORS: Sector[] = [
     label: msg('Boutique RSI'),
     icon: 'i-card',
     tone: 'pink',
-    pitch: msg('Acheter en argent réel au meilleur prix'),
-    home: ['/trade/promos', '/ccu-chains', '/guides/pledges'],
     groups: [
       {
         label: msg('Acheter en argent réel'),
@@ -221,8 +204,6 @@ export const SECTORS: Sector[] = [
     label: msg('Guides et actus'),
     icon: 'i-news',
     tone: 'slate',
-    pitch: msg('Apprendre le jeu et suivre ses mises à jour'),
-    home: ['/guides', '/guides/alpha-5', '/patch-notes'],
     groups: [
       {
         label: msg('Apprendre'),
@@ -249,8 +230,6 @@ export const SECTORS: Sector[] = [
     label: msg('Communauté'),
     icon: 'i-user',
     tone: 'lime',
-    pitch: msg('Jouer à plusieurs et défier les autres'),
-    home: ['/orgs', '/citadle', '/fragment'],
     groups: [
       {
         label: msg('Jouer ensemble'),
@@ -276,8 +255,6 @@ export const APP_SECTOR: Sector = {
   label: msg('App'),
   icon: 'i-download',
   tone: 'ink',
-  pitch: '',
-  home: [],
   groups: [
     {
       label: msg('Sur ton PC'),
