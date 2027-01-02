@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "better-auth": "^1.7.13",
-    "citadel-app": "https://codeload.github.com/thibault60000/citadel-app/tar.gz/5a4f3ffd017177aa7382028000de1fed0c0f2a32",
+    "citadel-app": "https://codeload.github.com/thibault60000/citadel-sc-app/tar.gz/e8eedf27c5bb4ac73d0659449f94f881a6807a3d",
     "html-to-image": "1.11.13",
     "next": "16.4.6",
     "pg": "^8.23.1",

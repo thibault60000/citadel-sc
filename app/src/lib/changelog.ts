@@ -22,6 +22,23 @@ export const KIND_LABEL: Record<ChangeKind, string> = { new: msg('Nouveau'), bet
 
 export const CHANGELOG: Release[] = [
   {
+    id: '2027-01-02-citadel-mfd-1-6-0',
+    date: '2027-01-02',
+    title: msg('Citadel MFD 1.6.0 : ton vrai équipement en 3D, Nyx corrigé et statistiques de session'),
+    changes: [
+      [
+        'new',
+        msg('Ton personnage en 3D porte ce que tu portes en jeu : armure, vêtements, sac, armes et leurs accessoires, lus dans le Game.log.'),
+        { href: '/companion', label: msg('Voir l’app') },
+      ],
+      ['new', msg('Statistiques de session et portefeuille, heure affichée dans les menus, et une page pour OBS.')],
+      ['better', msg('Le bloc Zone dit clairement si tu es en armistice ou en zone hostile, et les onglets suivent si tu es à pied ou à bord.')],
+      ['better', msg('Carte de Nyx refaite : 25 colonies de Nyx I, stations et portes à leur vraie place, et le saut direct entre Stanton et Nyx.')],
+      ['fix', msg('Le contrat suivi, l’équipement et le groupe s’affichent de nouveau quand le dossier de jeu enregistré n’existe plus.')],
+      ['fix', msg('En quantum, le vaisseau est toujours vu de dos. Les alertes vocales sont retirées, les bips restent.')],
+    ],
+  },
+  {
     id: '2026-12-31-accueil',
     date: '2026-12-31',
     title: msg('Accueil et bandeau du haut refaits'),
